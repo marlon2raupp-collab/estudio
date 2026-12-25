@@ -30,6 +30,7 @@ h1,h2,.big{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;lin
 .gos{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch}
 #online{min-height:48px;margin-left:16px;padding:0 20px;background:#1677d2;color:#fff;font:400 clamp(17px,2.7cqw,23px) "Saira Stencil One",Impact,sans-serif;white-space:nowrap;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}#online:hover{background:#0f5fae}
 #netT{font:400 clamp(20px,6cqh,28px)/1.15 "Saira Stencil One",Impact,sans-serif}#netT.wait::after{content:"";display:inline-block;width:.7em;height:.7em;margin-left:.5em;border:4px solid #ffc93c;border-top-color:var(--hot);border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+#netShare{display:flex;flex-wrap:wrap;gap:8px}#netShare[hidden]{display:none}.nb{min-height:50px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;background:#ece2cc;color:var(--ink);font-weight:700;font-size:17px;text-decoration:none}#netWa{background:#1c8f4b;color:#fff}#netGo{background:var(--hot);color:#fff;font-size:20px}#netGo[hidden]{display:none}
 #wNet ol{padding-left:1.3em}#wNet li{margin:4px 0}
 #netMsg{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 16px;background:var(--ink);color:var(--paper);font-weight:700;z-index:12;white-space:nowrap}
 .nav .go{min-height:clamp(70px,22cqh,104px);padding:0 clamp(34px,6cqw,70px);font-size:clamp(32px,5.4cqw,54px);clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%);animation:pulse 1.8s ease-in-out infinite}
@@ -172,7 +173,7 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
     <div class="in"><div><h3>Adversário</h3><div class="three" id="diff"><button class="opt" data-v="0"><b>Fácil</b><span>Erra bastante</span></button><button class="opt" data-v="1"><b>Normal</b><span>Briga justa</span></button><button class="opt" data-v="2"><b>Difícil</b><span>Rápido e certeiro</span></button></div></div>
     <div><h3>Horário</h3><div class="two" id="time"><button class="opt" data-v="0"><b>Dia</b><span>Sol e céu aberto</span></button><button class="opt" data-v="1"><b>Noite</b><span>Breu total, só lanterna</span></button></div></div></div></div></div>
   <div class="win" id="wNet" hidden><div class="box sm"><header><h2>Jogar online</h2><button class="x" aria-label="Fechar">×</button></header>
-    <div class="in"><p id="netT" role="status"></p><ol><li>Cada um abre este mesmo link no seu aparelho, com a conta do Claude.</li><li>Os dois tocam em <b>Jogar online</b>.</li><li>A partida começa sozinha quando o jogo achar vocês dois.</li></ol><p id="netN"></p></div></div></div>
+    <div class="in"><p id="netT" role="status"></p><div id="netShare" hidden><a class="nb" id="netWa" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="nb" id="netCopy">Copiar link</button></div><button class="nb" id="netGo" hidden>Entrar na sala</button><ol id="netL"><li>Cada um abre este mesmo link no seu aparelho, com a conta do Claude.</li><li>Os dois tocam em <b>Jogar online</b>.</li><li>A partida começa sozinha quando o jogo achar vocês dois.</li></ol><p id="netN"></p></div></div></div>
   <div id="netMsg" role="status" hidden></div>
   <div class="win" id="wOpt" hidden><div class="box sm"><header><h2>Opções</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><label class="sens">Sensibilidade da mira <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
@@ -952,15 +953,41 @@ const rd3=v=>Math.round(v*1000)/1000,num=(v,a,b)=>typeof v==='number'&&isFinite(
 const netSay=(t,wait,note)=>{$('netT').textContent=t;$('netT').classList.toggle('wait',!!wait);$('netN').textContent=note||''};
 const netMsg=t=>{$('netMsg').hidden=!t;if(t)$('netMsg').textContent=t};
 async function netOpen(){
-  goFull();if(net)netLeave();const n=net={foe:null,sid:random().toString(36).slice(2,10),m:0,rd:0,go:0,sh:[],shN:0,hs:[],hN:0,buf:[],sent:0,seen:0,foeSh:0,foeH:0,off:null};
+  if(!SITE||/^#sala-/.test(location.hash))goFull();$('netGo').hidden=true;$('netL').hidden=false;if(net)netLeave();const n=net={foe:null,sid:random().toString(36).slice(2,10),m:0,rd:0,go:0,sh:[],shN:0,hs:[],hN:0,buf:[],sent:0,seen:0,foeSh:0,foeH:0,off:null};
   netSay('Conectando',1);
-  if(!roomP)roomP=window.claude&&window.claude.use?window.claude.use('room').catch(()=>null):Promise.resolve(null);
+  if(SITE){roomP=siteRoom().catch(()=>null)}
+  else if(!roomP)roomP=window.claude&&window.claude.use?window.claude.use('room').catch(()=>null):Promise.resolve(null);
   const r=await roomP;if(net!==n)return;
+  if(!r&&SITE){roomP=null;netSay('Não consegui conectar',0,'Confira a internet e toque em Jogar online de novo.');net=null;return}
   if(!r){roomP=null;netSay('O online não abriu aqui',0,'Abra o jogo pelo link do Claude, com a sua conta conectada. Quem é de fora precisa ter sido convidado pelo dono do jogo.');net=null;return}
   if(!room){room=r;r.onPeers(()=>{},()=>{room=null;roomP=null;if(net){menu();openNote('A conexão caiu','Toque em Jogar online para tentar de novo.')}})}
-  n.t0=performance.now();netSay('Procurando a outra pessoa',1)}
+  n.t0=performance.now();netSay(SITE?'Esperando a outra pessoa entrar':'Procurando a outra pessoa',1)}
 function openNote(t,note){openWin('wNet');if(net){net=null}netSay(t,0,note)}
-function netLeave(){const n=net;net=null;netMsg('');if(room&&n)room.presence({g:null}).catch(()=>{});lampOn[1]=true;if(night!==!!opt.night)setNight(!!opt.night)}
+function netLeave(){const n=net;net=null;netMsg('');if(room&&n)room.presence({g:null}).catch(()=>{});lampOn[1]=true;if(night!==!!opt.night)setNight(!!opt.night);if(SITE&&room){const q=room;room=roomP=null;setTimeout(()=>q.close(),250)}$('netShare').hidden=true}
+/* fora do Claude (site): sala por código no link, ligação direta entre os dois aparelhos com PeerJS.
+   Quem chega primeiro vira o dono da sala; o outro liga pra ele. Se cair, os dois tentam de novo sozinhos. */
+const SITE=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
+async function siteRoom(){
+  if(!window.Peer)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='peerjs.min.js';e.onload=ok;e.onerror=()=>{e.remove();no(Error('peerjs'))};document.head.append(e)});
+  let code=(location.hash.match(/^#sala-([a-z0-9]{4,12})$/)||[])[1];
+  if(!code){const a=crypto.getRandomValues(new Uint8Array(6));code=[...a].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');history.replaceState(null,'','#sala-'+code)}
+  const link=location.href;$('netWa').href='https://wa.me/?text='+encodeURIComponent('Bora um x1 no Duelo Palito? Toca aqui: '+link);$('netShare').hidden=false;
+  $('netCopy').onclick=()=>{const b=$('netCopy');Promise.resolve().then(()=>navigator.clipboard.writeText(link)).then(()=>b.textContent='Link copiado',()=>{b.textContent=link}).then(()=>setTimeout(()=>b.textContent='Copiar link',4000))};
+  const HOST='duelo-palito-'+code,id=random().toString(36).slice(2,12);let peer=null,conn=null,foe=null,mine={},seq=0,last=0,shut=false,timer=0,heard=0,tried=performance.now();
+  const self=()=>({peer:id,sameTab:true,kind:'viewer',presence:mine});let me0=self();
+  const again=(ms=1500)=>{if(shut||timer)return;timer=setTimeout(()=>{timer=0;if(peer){peer.destroy();peer=null}conn=null;claim()},ms)};
+  const wire=c=>{c.on('open',()=>{if(conn&&conn!==c&&conn.open&&performance.now()-heard<4000)return c.close();conn=c;heard=performance.now();last=0;send()});
+    c.on('data',m=>{if(c!==conn||!m||typeof m!=='object'||typeof m.i!=='string')return;heard=performance.now();if(foe&&foe.peer===m.i&&!(m.q>last))return;last=num(m.q,0,1e12);foe={peer:m.i.slice(0,20),sameTab:false,kind:'viewer',presence:m.p&&typeof m.p==='object'?m.p:{}}});
+    c.on('close',()=>{if(c===conn){conn=null;if(!peer||peer.id!==HOST)again()}});c.on('error',()=>{if(c===conn||!conn)again()})};
+  const send=()=>{if(conn&&conn.open)try{conn.send({i:id,q:++seq,p:mine})}catch(e){}};
+  const setup=(p,guest)=>{peer=p;
+    p.on('open',()=>{if(guest)wire(p.connect(HOST,{serialization:'json',reliable:false}))});p.on('connection',wire);
+    p.on('disconnected',()=>{if(!shut&&p===peer&&!p.destroyed)setTimeout(()=>{if(!shut&&p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){again()}},1500)});
+    p.on('error',e=>{if(shut||p!==peer)return;if(e.type==='unavailable-id'&&!guest){p.destroy();join()}else if(!(conn&&conn.open))again()})};
+  const claim=()=>{if(!shut)setup(new Peer(HOST),false)},join=()=>{if(!shut)setup(new Peer(),true)};claim();
+  const watch=setInterval(()=>{if(peer&&peer.id!==HOST&&!timer&&performance.now()-max(heard,tried)>9000){tried=performance.now();if(conn){conn=null}again(10)}},1000);
+  return{peers:()=>foe?[me0,foe]:[me0],onPeers:()=>()=>{},presence:async q=>{mine={...mine,...q};for(const k in mine)if(mine[k]===null)delete mine[k];me0=self();send()},close(){shut=true;clearInterval(watch);clearTimeout(timer);if(peer)peer.destroy()}}}
+addEventListener('pointerup',()=>{if(SITE&&net&&net.on&&!net.full){net.full=true;audio();goFull()}});
 const good=p=>p&&p.kind!=='agent'&&!p.sameTab&&p.presence&&p.presence.g&&typeof p.presence.g==='object'?p.presence.g:null;
 function netTick(){
   const n=net;if(!n||!room)return;const now=performance.now(),all=room.peers(),mine=all.find(p=>p.sameTab);if(!mine)return;
@@ -968,7 +995,7 @@ function netTick(){
     const free=all.filter(p=>{const g=good(p);return g&&(!g.w||g.w===mine.peer)}).sort((a,b)=>(good(b).w===mine.peer)-(good(a).w===mine.peer)||(a.peer<b.peer?-1:1));
     const c=free[0];n.w=c?c.peer:null;n.os=c?good(c).sid:null;
     if(c&&good(c).w===mine.peer&&good(c).os===n.sid){n.on=true;n.host=mine.peer<c.peer;n.seen=now;netRead(good(c));netMatch()}
-    else if(now-n.t0>25000)$('netN').textContent='Ainda ninguém. Confira se a outra pessoa abriu o mesmo link e tocou em Jogar online.'}
+    else if(now-n.t0>25000)$('netN').textContent=SITE?'Ainda ninguém. A outra pessoa precisa abrir o link da sala e tocar em Entrar na sala.':'Ainda ninguém. Confira se a outra pessoa abriu o mesmo link e tocou em Jogar online.'}
   else{const p=all.find(q=>q.peer===n.w),g=good(p);
     if(g&&g.sid===n.os&&g.os===n.sid){if(p!==n.obj){n.obj=p;n.seen=now;netRead(g)}}
     else if(p&&now-n.seen>600)return netGone(); // saiu da partida
@@ -1041,7 +1068,10 @@ function frame(t){requestAnimationFrame(frame);const raw=min(.05,(t-last)/1000||
 PIC=gunPics();$('pickT').textContent=isTouch?'Trocar arma':'Trocar arma (tecla B)';
 $('slots').innerHTML=PIC.map((u,i)=>{const g=GUNS[i],bar=(n,v)=>`<span class="st">${n}<i style="--v:${v}%"></i></span>`;return`<button data-i="${i}"><img src="${u}" alt=""><b>${g.name}</b><small>${g.hint}</small>${bar('Dano',[34,24,85,100,42][i])}${bar('Ritmo',[70,100,18,10,45][i])}${bar('Mira',[80,55,25,100,72][i])}</button>`}).join('');
 charPics().forEach((u,i)=>$('who').children[i].firstElementChild.src=u);
-addEventListener('resize',resize);resize();setNight(!!opt.night);menu();document.fonts&&document.fonts.ready.then(layout);requestAnimationFrame(frame);
+addEventListener('resize',resize);resize();setNight(!!opt.night);menu();
+if(SITE){$('netL').innerHTML='<li>Mande o link da sala para a outra pessoa.</li><li>Ela toca no link e em <b>Entrar na sala</b>.</li><li>Volte para cá: a partida começa sozinha.</li>';$('netGo').onclick=()=>openWin('wNet');
+  if(/^#sala-/.test(location.hash)){win='wNet';$('wNet').hidden=false;netSay('Te chamaram para um x1',0,'Gire o celular de lado para jogar melhor.');$('netGo').hidden=false;$('netL').hidden=true}}
+document.fonts&&document.fonts.ready.then(layout);requestAnimationFrame(frame);
 window.duelo={me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,hurt,get net(){return net},BUF,key,control,startSlide,look,hold(v){aimHold=v}};
 }
 </script>
