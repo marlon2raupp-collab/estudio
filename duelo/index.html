@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Duelo Palito</title>
-<meta name="claude:search" content="Jogo de tiro 3D em primeira pessoa, 1 contra 1, entre bonecos palito, homem e mulher, numa arena de airsoft com paredes de compensado, contêineres e pneus. O jogador enfrenta um robô, escolhe entre cinco armas e vence quem fizer 5 pontos. Joga no computador ou no celular na horizontal, com botões que mudam de lugar, de dia ou de noite com lanterna. FPS, shooter, x1, stickman.">
+<meta name="claude:search" content="Jogo de tiro 3D em primeira pessoa, 1 contra 1, entre bonecos palito, homem e mulher, numa arena de airsoft com paredes de compensado, contêineres e pneus. O jogador enfrenta um robô ou outra pessoa online, escolhe entre cinco armas e vence quem fizer 5 pontos. Joga no computador ou no celular na horizontal, de dia ou de noite com lanterna. FPS, shooter, x1, multiplayer, stickman.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Semi+Condensed:wght@500;700&display=swap">
 <style>
@@ -27,7 +27,12 @@ h1,h2,.big{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;lin
 .tile b{display:block;font:400 clamp(16px,2.5cqw,21px)/1.15 "Saira Stencil One",Impact,sans-serif}
 .tile span{font-size:14px;white-space:nowrap}
 .tile:hover,.tile:focus-visible{background:#ffc93c}
-.nav .go{margin-left:auto;flex:none;min-height:clamp(70px,22cqh,104px);padding:0 clamp(34px,6cqw,70px);font-size:clamp(32px,5.4cqw,54px);clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%);animation:pulse 1.8s ease-in-out infinite}
+.gos{margin-left:auto;flex:none;display:flex;flex-direction:column;gap:6px;align-items:stretch}
+#online{min-height:48px;margin-left:16px;padding:0 20px;background:#1677d2;color:#fff;font:400 clamp(17px,2.7cqw,23px) "Saira Stencil One",Impact,sans-serif;white-space:nowrap;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}#online:hover{background:#0f5fae}
+#netT{font:400 clamp(20px,6cqh,28px)/1.15 "Saira Stencil One",Impact,sans-serif}#netT.wait::after{content:"";display:inline-block;width:.7em;height:.7em;margin-left:.5em;border:4px solid #ffc93c;border-top-color:var(--hot);border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(1turn)}}
+#wNet ol{padding-left:1.3em}#wNet li{margin:4px 0}
+#netMsg{position:absolute;left:50%;top:64px;transform:translateX(-50%);padding:6px 16px;background:var(--ink);color:var(--paper);font-weight:700;z-index:12;white-space:nowrap}
+.nav .go{min-height:clamp(70px,22cqh,104px);padding:0 clamp(34px,6cqw,70px);font-size:clamp(32px,5.4cqw,54px);clip-path:polygon(20px 0,100% 0,calc(100% - 20px) 100%,0 100%);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{50%{background:#ff6a3c;transform:scale(1.035)}}
 #err{position:absolute;left:20px;top:45%;max-width:40ch;font-weight:700}
 /* janelas */
@@ -155,7 +160,7 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
     <div class="logo"><h1>Duelo Palito</h1></div><p id="err"></p>
     <nav class="nav"><button class="tile" data-w="wChar"><b>Boneco</b><span id="tChar"></span></button><button class="tile" data-w="wGun"><b>Arma</b><span id="tGun"></span></button>
       <button class="tile" data-w="wMatch"><b>Partida</b><span id="tMatch"></span></button><button class="tile" data-w="wOpt"><b>Opções</b><span>Som e botões</span></button>
-      <button class="go" id="play">Jogar</button></nav>
+      <div class="gos"><button id="online" data-w="wNet">Jogar online</button><button class="go" id="play">Jogar</button></div></nav>
   </section>
   <section id="pause" class="panel" hidden><h2>Pausado</h2>
     <div class="row"><button class="go" id="resume">Continuar</button><button class="alt" data-w="wOpt">Opções</button><button class="alt" id="quit">Sair</button></div></section>
@@ -166,6 +171,9 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
   <div class="win" id="wMatch" hidden><div class="box sm"><header><h2>Partida</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><div><h3>Adversário</h3><div class="three" id="diff"><button class="opt" data-v="0"><b>Fácil</b><span>Erra bastante</span></button><button class="opt" data-v="1"><b>Normal</b><span>Briga justa</span></button><button class="opt" data-v="2"><b>Difícil</b><span>Rápido e certeiro</span></button></div></div>
     <div><h3>Horário</h3><div class="two" id="time"><button class="opt" data-v="0"><b>Dia</b><span>Sol e céu aberto</span></button><button class="opt" data-v="1"><b>Noite</b><span>Breu total, só lanterna</span></button></div></div></div></div></div>
+  <div class="win" id="wNet" hidden><div class="box sm"><header><h2>Jogar online</h2><button class="x" aria-label="Fechar">×</button></header>
+    <div class="in"><p id="netT" role="status"></p><ol><li>Cada um abre este mesmo link no seu aparelho, com a conta do Claude.</li><li>Os dois tocam em <b>Jogar online</b>.</li><li>A partida começa sozinha quando o jogo achar vocês dois.</li></ol><p id="netN"></p></div></div></div>
+  <div id="netMsg" role="status" hidden></div>
   <div class="win" id="wOpt" hidden><div class="box sm"><header><h2>Opções</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><label class="sens">Sensibilidade da mira <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
     <div class="two"><button class="opt" id="mute"><b>Som ligado</b></button><button class="opt" id="hudEd"><b>Mudar botões</b><span>Posição e tamanho</span></button></div>
@@ -334,7 +342,7 @@ const half=[
  s=>{bunting(9.9*s);bunting(18.6*s,4.05);tower(-12*s,26.4*s,s>0?'flagB':'flagR')},
 ];
 for(const f of half){f(1);f(-1)}
-container(0,0,6.4,2.5,'blue');container(-.4,0,3.6,2.3,'red',1.9,2.7);bunting(3.4,4.3);bunting(-3.4,4.3);
+container(0,0,6.4,2.5,'blue');container(0,0,3.6,2.3,'red',1.9,2.7);bunting(3.4,4.3);bunting(-3.4,4.3);
 for(const s of[-1,1]){box('ply',0,s*(HZ+.15),HX*2+.6,.3,4.2);box('ply',s*(HX+.15),0,.3,HZ*2,4.2);
   box('wood',0,s*(HZ+.15),HX*2+.7,.4,.14,4.2,false);box('wood',s*(HX+.15),0,.4,HZ*2,.14,4.2,false)}
 {const g=new T.PlaneGeometry(170,170);g.rotateX(-PI/2);const u=g.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getX(i)*34,u.getY(i)*34);push('dirt',g,0,0,0)}
@@ -660,14 +668,17 @@ function shoot(e,o,yaw,pitch,spread){
   }
   if(e===me){stat.shots++;if(any)stat.hits++}
   part(muz.clone().lerp(o,.55),V(cos(yaw),0,-sin(yaw)).multiplyScalar(rnd(1.5,2.4)).setY(rnd(1.5,2.4)),.014,.9,PC.brass);
-  if(any)hurt(foe,e,head||g.scope?999:min(88,dmg)*(e===bot?DIFF[opt.diff].dmg:1),head,D); // no corpo, só a sniper mata com um tiro
+  if(e===me&&net)net.sh=[...net.sh.slice(-7),[++net.shN,rd3(yaw),rd3(pitch),e.gun]];
+  if(any&&net){if(e===me&&!foe.dead&&state==='live'){const q=head||g.scope?999:min(88,dmg);net.hs=[...net.hs.slice(-13),[++net.hN,Math.round(q),+head,rd3(D.x),rd3(D.y),rd3(D.z)]];net.last=[D.clone(),head];hitMark(head)}}
+  else if(any)hurt(foe,e,head||g.scope?999:min(88,dmg)*(e===bot?DIFF[opt.diff].dmg:1),head,D); // no corpo, só a sniper mata com um tiro
   if(e===bot){bot.noise=0}else{noise2=bot.pos.distanceTo(me.pos)<34}
   return true;
 }
 let noise2=false;
+function hitMark(head){hitT=.22;$('hit').classList.toggle('head',head);tone(head?1500:900,head?900:700,.07,.35,null,'square');if(head)tone(2200,1800,.16,.3,null,'triangle',.05)}
 function hurt(e,by,dmg,head,d){
   if(e.dead||state!=='live')return;e.hp=max(0,e.hp-dmg);e.hurtAt=clock;e.fl=1;e.fd=d.clone();
-  if(by===me){hitT=.22;$('hit').classList.toggle('head',head);tone(head?1500:900,head?900:700,.07,.35,null,'square');if(head)tone(2200,1800,.16,.3,null,'triangle',.05)}
+  if(by===me)hitMark(head);
   else{hurtT=1;const f=by.pos.clone().sub(me.pos);hitDir=Math.atan2(-f.x,-f.z);dirT=1;burst(300,.12,.7);shake=1}
   if(e===bot){brain.seen=me.pos.clone();brain.lost=0}
   if(e.hp<=0){e.dead=true;e.stick.show(true);e.stick.die(d,head);if(by===me&&head)stat.heads++;score[by.team]++;endRound(by,head)}
@@ -899,8 +910,8 @@ $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 function chooseGun(i){if(state==='menu'){opt.weapon=me.gun=i;save();hudGun();lab();audio();sample('troca',.7,null)}else setGun(me,i);closeWin()}
 /* janelas do menu */
 let win=null,hold=0,PIC=[];
-function openWin(id){if(win)$(win).hidden=true;win=id;$(id).hidden=false;$('left').hidden=!(id==='wGun'&&state==='count');if(state==='count'){hadLock=false;if(locked())document.exitPointerLock()}}
-function closeWin(){if(!win)return;$(win).hidden=true;win=null;if(state==='count'&&!paused)lock()}
+function openWin(id){if(win)$(win).hidden=true;win=id;if(id==='wNet')netOpen();$(id).hidden=false;$('left').hidden=!(id==='wGun'&&state==='count');if(state==='count'){hadLock=false;if(locked())document.exitPointerLock()}}
+function closeWin(){if(!win)return;if(win==='wNet'&&net&&!net.foe)netLeave();$(win).hidden=true;win=null;if(state==='count'&&!paused)lock()}
 for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>{audio();openWin(b.dataset.w)};
 for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w||e.target.closest('.x'))closeWin()});
 $('pickB').onclick=()=>openWin('wGun');
@@ -911,27 +922,90 @@ const say=(a,b='')=>{if($('msg').textContent!==a)$('msg').textContent=a;if($('su
 
 /* ---------- partida ---------- */
 let state='menu',paused=false,timer=0,clock=0,score=[0,0],stat={},slow=1,dcam=null;const WIN=5,playing=()=>state!=='menu'&&state!=='over';
-function round(){state='count';timer=3.6;hold=8;$('picker').hidden=false;$('stage').classList.add('pick');slow=1;resetProps();recB=0;spawn(me);spawn(bot);me.stick.show(false);bot.stick.show(true);resetBrain();bot.gun=pick([0,0,1,2,3,4]);me.gun=opt.weapon;lampOn[0]=true;adsK=0;raise=1;recP=recY=0;pad.aim=false;$('bAim').classList.remove('on');dcam=null;hudGun();hudLife()}
-function start(){audio();score=[0,0];streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();
-  if(isTouch){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
+function round(){state='count';timer=3.6;hold=8;$('picker').hidden=false;$('stage').classList.add('pick');slow=1;resetProps();recB=0;spawn(me);spawn(bot);me.stick.show(false);bot.stick.show(true);resetBrain();if(net)netRound();else bot.gun=pick([0,0,1,2,3,4]);me.gun=opt.weapon;lampOn[0]=true;adsK=0;raise=1;recP=recY=0;pad.aim=false;$('bAim').classList.remove('on');dcam=null;hudGun();hudLife()}
+function goFull(){if(isTouch){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
+function start(){audio();score=[0,0];streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();goFull()}
 function endRound(by,head){state='down';timer=2.7;slow=.3;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;say(w?head?'Na cabeça!':'Eliminado!':head?'Tomou na cabeça':'Você caiu',w?streak>1?`${streak} seguidos!`:'Ponto seu':'Ponto do vermelho');
   $('cross').hidden=!w;if(!w)dcam={p:cam.position.clone(),d:dirOf(me.yaw,0)}}
 function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('endT').textContent=w?'Você venceu!':'Você perdeu';
   $('stats').innerHTML=[[score.join(' x '),'placar'],[stat.shots?Math.round(stat.hits/stat.shots*100)+'%':'0%','de acerto'],[stat.heads,'tiros na cabeça']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   [523,659,784].forEach((f,i)=>tone(w?f:f*.6,w?f:f*.5,.3,.3,null,'triangle',i*.13))}
-function menu(){closeWin();state='menu';paused=false;release();$('hud').hidden=touch.hidden=$('pause').hidden=$('end').hidden=true;$('menu').hidden=false;poster()}
+function menu(){closeWin();if(net)netLeave();state='menu';paused=false;release();$('hud').hidden=touch.hidden=$('pause').hidden=$('end').hidden=true;$('menu').hidden=false;poster()}
 function pause(v){if(!playing()||editing)return;paused=v;$('pause').hidden=!v;release();closeWin();if(v){hadLock=false;if(locked())document.exitPointerLock()}else{audio();lock()}}
 function poster(){spawn(me);spawn(bot);me.gun=opt.weapon;bot.gun=2;me.pos.set(.62,0,12.7);me.yaw=PI-.42;bot.pos.set(2.15,0,10.6);bot.yaw=PI+.35;for(const e of[me,bot]){e.stick.show(true);e.stick.rag=null}bot.duck=.3;dressUp()}
 
-$('play').onclick=start;$('again').onclick=start;$('home').onclick=menu;$('quit').onclick=menu;$('resume').onclick=()=>pause(false);
+$('play').onclick=start;$('again').onclick=()=>net?netAgain():start();$('home').onclick=menu;$('quit').onclick=menu;$('resume').onclick=()=>pause(false);
 $('mute').onclick=()=>{opt.mute=!opt.mute;if(master)master.gain.value=opt.mute?0:.6;save();lab()};
 const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':'Som ligado';[...$('diff').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.diff));[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.night));[...$('who').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.who));$('sens').value=opt.sens;$('tChar').textContent=opt.who?'Mulher':'Homem';$('tGun').textContent=GUNS[opt.weapon].name;$('tMatch').textContent=['Fácil','Normal','Difícil'][opt.diff]+(opt.night?', noite':', dia')};
 $('time').onclick=e=>{const b=e.target.closest('button');if(b){opt.night=+b.dataset.v;save();lab();setNight(!!opt.night)}};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){opt.who=+b.dataset.v;save();lab();dressUp()}};
-function dressUp(){me.stick.setFem(opt.who===1);bot.stick.setFem(opt.who!==1);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(opt.who?'#f6e9dc':'#24262b'))}
+function dressUp(){if(net&&net.foe){me.stick.setFem(opt.who===1);bot.stick.setFem(!!net.foe.f);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(opt.who?'#f6e9dc':'#24262b'));return}me.stick.setFem(opt.who===1);bot.stick.setFem(opt.who!==1);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(opt.who?'#f6e9dc':'#24262b'))}
 $('diff').onclick=e=>{const b=e.target.closest('button');if(b){opt.diff=+b.dataset.v;save();lab()}};
 $('sens').oninput=e=>{opt.sens=+e.target.value;save()};lab();
 $('help').textContent=isTouch?'Um lado da tela anda, o outro mira. Correndo, toque em Abaixar para deslizar. Pule encostado numa caixa para subir nela. Fique uns segundos sem levar tiro e a vida volta. Tiro na cabeça mata na hora, e a sniper mata em qualquer lugar. Quem fizer 5 pontos vence.':'WASD anda, mouse mira e atira, botão direito aproxima. Shift corre, C abaixa, correndo + C desliza, espaço pula, R recarrega, F liga a lanterna. Pule encostado numa caixa para subir nela. Fique uns segundos sem levar tiro e a vida volta. Tiro na cabeça mata na hora, e a sniper mata em qualquer lugar. Quem fizer 5 pontos vence.';
+
+/* ---------- online: dois aparelhos com o mesmo link aberto ----------
+   Cada um manda o próprio estado (posição, tiros, acertos, mortes) e lê o do outro. Quem leva o tiro
+   desconta a própria vida. O mapa é espelhado, então cada um se vê de azul: ao receber, gira 180 graus. */
+let net=null,room=null,roomP=null;
+const rd3=v=>Math.round(v*1000)/1000,num=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):0,arr=v=>Array.isArray(v)?v:[];
+const netSay=(t,wait,note)=>{$('netT').textContent=t;$('netT').classList.toggle('wait',!!wait);$('netN').textContent=note||''};
+const netMsg=t=>{$('netMsg').hidden=!t;if(t)$('netMsg').textContent=t};
+async function netOpen(){
+  goFull();if(net)netLeave();const n=net={foe:null,sid:random().toString(36).slice(2,10),m:0,rd:0,go:0,sh:[],shN:0,hs:[],hN:0,buf:[],sent:0,seen:0,foeSh:0,foeH:0,off:null};
+  netSay('Conectando',1);
+  if(!roomP)roomP=window.claude&&window.claude.use?window.claude.use('room').catch(()=>null):Promise.resolve(null);
+  const r=await roomP;if(net!==n)return;
+  if(!r){roomP=null;netSay('O online não abriu aqui',0,'Abra o jogo pelo link do Claude, com a sua conta conectada. Quem é de fora precisa ter sido convidado pelo dono do jogo.');net=null;return}
+  if(!room){room=r;r.onPeers(()=>{},()=>{room=null;roomP=null;if(net){menu();openNote('A conexão caiu','Toque em Jogar online para tentar de novo.')}})}
+  n.t0=performance.now();netSay('Procurando a outra pessoa',1)}
+function openNote(t,note){openWin('wNet');if(net){net=null}netSay(t,0,note)}
+function netLeave(){const n=net;net=null;netMsg('');if(room&&n)room.presence({g:null}).catch(()=>{});lampOn[1]=true;if(night!==!!opt.night)setNight(!!opt.night)}
+const good=p=>p&&p.kind!=='agent'&&!p.sameTab&&p.presence&&p.presence.g&&typeof p.presence.g==='object'?p.presence.g:null;
+function netTick(){
+  const n=net;if(!n||!room)return;const now=performance.now(),all=room.peers(),mine=all.find(p=>p.sameTab);if(!mine)return;
+  if(!n.on){ // fila: acha alguém livre ou que já me escolheu
+    const free=all.filter(p=>{const g=good(p);return g&&(!g.w||g.w===mine.peer)}).sort((a,b)=>(good(b).w===mine.peer)-(good(a).w===mine.peer)||(a.peer<b.peer?-1:1));
+    const c=free[0];n.w=c?c.peer:null;n.os=c?good(c).sid:null;
+    if(c&&good(c).w===mine.peer&&good(c).os===n.sid){n.on=true;n.host=mine.peer<c.peer;n.seen=now;netRead(good(c));netMatch()}
+    else if(now-n.t0>25000)$('netN').textContent='Ainda ninguém. Confira se a outra pessoa abriu o mesmo link e tocou em Jogar online.'}
+  else{const p=all.find(q=>q.peer===n.w),g=good(p);
+    if(g&&g.sid===n.os&&g.os===n.sid){if(p!==n.obj){n.obj=p;n.seen=now;netRead(g)}}
+    else if(p&&now-n.seen>600)return netGone(); // saiu da partida
+    const q=now-n.seen;if(q>12000)return netGone();if(state!=='over')netMsg(q>2500?'Conexão fraca, esperando a outra pessoa':'')}
+  if(now-n.sent>45){n.sent=now;room.presence({g:netState(now)}).catch(()=>{})}}
+function netGone(){menu();openNote('A outra pessoa saiu','Toque em Jogar online para chamar de novo.')}
+function netState(now){const n=net,o={sid:n.sid,w:n.w||null,os:n.os||null,f:opt.who,n:opt.night?1:0};
+  if(n.on)Object.assign(o,{m:n.m,rd:n.rd,go:state==='count'&&timer>0?0:n.rd,d:score[1],sh:n.sh,hs:n.hs,x:[Math.round(now),rd3(me.pos.x),rd3(me.pos.y),rd3(me.pos.z),rd3(me.yaw%(2*PI)),rd3(me.pitch),rd3(me.vel.x),rd3(me.vel.z),rd3(me.duck),(me.ground?1:0)|(me.slide>0?2:0)|(lampOn[0]?4:0)|(me.reload>0?8:0)|(me.dead?16:0),me.gun]});return o}
+function netMatch(){closeWinQuiet();netNight();net.m++;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;start();dressUp()}
+function closeWinQuiet(){if(win){$(win).hidden=true;win=null}}
+function netNight(){const v=net.host?!!opt.night:!!net.foe.n;if(v!==night)setNight(v)} // vale o horário de quem ficou de anfitrião
+function netAgain(){netMatch();netMsg('')}
+function netRound(){const n=net;n.rd++;n.go=0;n.buf=[];n.hs=[];n.sh=[];n.last=null;bot.pos.set(0,0,-20);bot.yaw=PI}
+const netSame=()=>{const g=net.foe;return g&&g.m===net.m&&g.rd===net.rd};
+const netReady=()=>netSame()&&g0(net.foe.go)>=net.rd,g0=v=>num(v,0,1e9);
+function netRead(g){
+  const n=net,old=n.foe;n.foe=g;if(!n.on||!n.m)return;if(old&&old.f!==g.f)dressUp();
+  if(state==='over'){netMsg(g.m>n.m?'A outra pessoa quer jogar de novo':'');return}
+  if(g.m!==n.m)return;
+  const sh=arr(g.sh),hs=arr(g.hs),top=a=>a.length?num(arr(a[a.length-1])[0],0,1e9):0;
+  if(g.rd===n.rd){
+    const x=arr(g.x).map(v=>num(v,-1e12,1e12));if(x.length>10){const now=performance.now(),d=now-x[0];n.off=n.off==null||d<n.off?d:n.off+(d-n.off)*.02;
+      n.buf.push({t:x[0],x:clamp(-x[1],-HX,HX),y:clamp(x[2],0,9),z:clamp(-x[3],-HZ,HZ),yaw:x[4]+PI,p:clamp(x[5],-1.5,1.5),vx:clamp(-x[6],-12,12),vz:clamp(-x[7],-12,12),k:clamp(x[8],0,1),fl:x[9]|0,gun:clamp(x[10]|0,0,GUNS.length-1)});if(n.buf.length>24)n.buf.shift()}
+    for(const q of hs.map(arr))if(num(q[0],0,1e9)>(n.foeH||0)&&state==='live'&&!me.dead)hurt(me,bot,num(q[1],0,999),!!q[2],V(-num(q[3],-1,1),num(q[4],-1,1),-num(q[5],-1,1)));
+    n.foeH=max(n.foeH||0,top(hs));
+    let c=0;for(const q of sh.map(arr))if(num(q[0],0,1e9)>(n.foeSh||0)&&!bot.dead&&c++<4){bot.gun=clamp(num(q[3],0,9)|0,0,GUNS.length-1);bot.ammo[bot.gun]=9;shoot(bot,eye(bot),num(q[1],-9,9)+PI,num(q[2],-1.5,1.5),GUNS[bot.gun].pel?.04:.004)}
+    n.foeSh=max(n.foeSh||0,top(sh))}
+  const d=min(99,num(g.d,0,99)|0);
+  if(d>score[0]){score[0]=d;if(!bot.dead&&g.rd===n.rd){const[l,h]=n.last||[dirOf(me.yaw,0),false];bot.dead=true;bot.stick.show(true);bot.stick.die(l,h);if(h)stat.heads++;
+      if(state==='live')endRound(me,h);else say('Os dois caíram','Ponto para cada um')}hudLife()}}
+function netMove(dt){ // mostra o outro uns 100 ms atrás, ligando os pontos recebidos
+  const n=net,B=n.buf;if(bot.dead||!B.length)return;const t=performance.now()-n.off-100;while(B.length>2&&B[1].t<=t)B.shift();
+  const a=B[0],b=B[1]||a,u=b===a?0:clamp((t-a.t)/(b.t-a.t||1),0,1),ex=clamp((t-b.t)/1000,0,.15),far=hypot(b.x-a.x,b.z-a.z)>4,k=far?1:u,L=(p,q)=>p+(q-p)*k;
+  bot.pos.set(L(a.x,b.x)+b.vx*ex,L(a.y,b.y),L(a.z,b.z)+b.vz*ex);bot.vel.set(L(a.vx,b.vx),0,L(a.vz,b.vz));bot.yaw=a.yaw+angDiff(b.yaw,a.yaw)*k;bot.pitch=L(a.p,b.p);bot.duck=L(a.k,b.k);
+  const c=u<.5?a:b;bot.gun=c.gun;bot.ground=!!(c.fl&1);lampOn[1]=!!(c.fl&4);
+  if(c.fl&2){if(!n.sl)startSlide(bot,bot.vel.x,bot.vel.z);bot.slide=.3}else bot.slide=0;n.sl=c.fl&2;
+  if(c.fl&8&&!n.re){bot.reload=0;bot.ammo[bot.gun]=0;startReload(bot)}n.re=c.fl&8}
 
 /* ---------- laço principal ---------- */
 const ST={},st=(id,p,v)=>{if(ST[id+p]!==v){ST[id+p]=v;$(id).style[p]=v}}; // só mexe na tela quando muda
@@ -940,13 +1014,14 @@ function update(rdt){
   if(state==='menu'){me.yaw=PI-.42+sin(clock*.5)*.12;me.stick.pose(me,clock);bot.stick.pose(bot,clock+1);fx(dt);const a=sin(clock*.25);cam.fov=44;cam.updateProjectionMatrix();cam.position.set(-.02+a*.18,1.16,16.3);cam.rotation.set(-.075,a*.04,0);lamps(rdt);return}
   if(state==='down'||state==='over'){slow+=(1-slow)*min(1,rdt*1.1);dt*=slow}
   if(state==='count'&&win==='wGun'){hold-=rdt;$('left').firstElementChild.style.width=max(0,hold/8*100)+'%';if(hold<=0)closeWin()}else timer-=rdt; // a contagem espera (até 8 s) enquanto escolhe a arma
-  const live=state==='live'||(state==='down'&&!me.dead);
-  if(state==='count'){say(timer>0?String(min(3,Math.ceil(timer/1.2))):'');if(timer<=0){state='live';closeWin();$('picker').hidden=true;$('stage').classList.remove('pick');layout();timer=.7;say('Valendo!')}}
+  const live=!paused&&(state==='live'||(state==='down'&&!me.dead));
+  if(state==='count'){const ok=!net||netReady();say(timer>0?String(min(3,Math.ceil(timer/1.2))):'',timer>0||ok?'':'Esperando a outra pessoa');if(timer<=0&&net&&win==='wGun')closeWin();if(timer<=0&&ok){state='live';closeWin();$('picker').hidden=true;$('stage').classList.remove('pick');layout();timer=.7;say('Valendo!')}}
   else if(state==='live'&&timer<0)say('');
-  else if(state==='down'&&timer<0){say('');if(max(...score)>=WIN){finish();return}round()}
+  else if(state==='down'&&timer<0){say('');if(max(...score)>=WIN&&(!net||score[0]!==score[1])){finish();return}round()}
   stepProps(dt);
   if(!me.dead){control(dt,live);moveBody(me,dt);tick(me,dt)}
-  if(!bot.dead){if(state==='live')think(dt);else{bot.vel.x*=.9;bot.vel.z*=.9}moveBody(bot,dt);tick(bot,dt);bot.stick.pose(bot,clock)}else bot.stick.step(dt);
+  if(net){netMove(dt);if(bot.dead)bot.stick.step(dt);else{tick(bot,dt);bot.stick.pose(bot,clock)}}
+  else if(!bot.dead){if(state==='live')think(dt);else{bot.vel.x*=.9;bot.vel.z*=.9}moveBody(bot,dt);tick(bot,dt);bot.stick.pose(bot,clock)}else bot.stick.step(dt);
   if(me.dead&&me.stick.rag)me.stick.step(dt);else if(state!=='menu')me.stick.poseQuiet();
   const W=GUNS[me.gun],fov=78+(W.zoom-78)*adsK+(me.runK||0)*4+tilt*90*(1-adsK);if(abs(cam.fov-fov)>.01){cam.fov=fov;cam.updateProjectionMatrix()}
   if(me.dead&&dcam){const t=me.stick.P.hip,w=dcam.p.clone().addScaledVector(dcam.d,-2.6);w.y+=1.1;const o=t.clone().setY(t.y+.6),d=w.sub(o),L=d.length(),h=rayWorld(o,d.divideScalar(L),L);const q=o.addScaledVector(d,h?max(.3,h.t-.25):L);cam.position.lerp(q,min(1,rdt*5));const m=new T.Matrix4().lookAt(cam.position,t,UP);cam.quaternion.slerp(new T.Quaternion().setFromRotationMatrix(m),min(1,rdt*7))}
@@ -960,14 +1035,14 @@ let odd=0;
 function draw(){if(!night&&(!isTouch||(odd^=1)))sun.shadow.needsUpdate=true; // de noite a sombra da lua fica parada
   R.clear();R.render(scene,cam);if(playing()&&!me.dead&&$('scope').hidden){R.clearDepth();R.render(vm,vcam)}}
 let last=0,sdt=.016,fN=0,acc=0;
-function frame(t){requestAnimationFrame(frame);const raw=min(.05,(t-last)/1000||.016),dt=sdt+=(raw-sdt)*(abs(raw-sdt)>.012?1:.35);last=t;if(!paused&&state!=='over'){update(dt);
+function frame(t){requestAnimationFrame(frame);const raw=min(.05,(t-last)/1000||.016),dt=sdt+=(raw-sdt)*(abs(raw-sdt)>.012?1:.35);last=t;if(net)netTick();if((!paused||net)&&state!=='over'){update(dt);
     acc+=dt;if(++fN===60){if(acc/60>.021&&quality>.5&&!document.hidden){quality*=.86;resize()}fN=0;acc=0}} // baixa a resolução em aparelho fraco
   draw()}
 PIC=gunPics();$('pickT').textContent=isTouch?'Trocar arma':'Trocar arma (tecla B)';
 $('slots').innerHTML=PIC.map((u,i)=>{const g=GUNS[i],bar=(n,v)=>`<span class="st">${n}<i style="--v:${v}%"></i></span>`;return`<button data-i="${i}"><img src="${u}" alt=""><b>${g.name}</b><small>${g.hint}</small>${bar('Dano',[34,24,85,100,42][i])}${bar('Ritmo',[70,100,18,10,45][i])}${bar('Mira',[80,55,25,100,72][i])}</button>`}).join('');
 charPics().forEach((u,i)=>$('who').children[i].firstElementChild.src=u);
 addEventListener('resize',resize);resize();setNight(!!opt.night);menu();document.fonts&&document.fonts.ready.then(layout);requestAnimationFrame(frame);
-window.duelo={me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,hurt,BUF,key,control,startSlide,look,hold(v){aimHold=v}};
+window.duelo={me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,hurt,get net(){return net},BUF,key,control,startSlide,look,hold(v){aimHold=v}};
 }
 </script>
 </body>
