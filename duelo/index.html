@@ -91,12 +91,22 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
 #slots .st i{height:6px;background:rgba(0,0,0,.16)}#slots .st i::before{content:"";display:block;height:100%;width:var(--v);background:var(--hot)}
 #slots button.on{background:var(--ink);color:var(--paper)}#slots button.on .st i{background:rgba(255,255,255,.25)}
 #gname{font-size:15px;font-weight:700}
-#cross{position:absolute;left:50%;top:50%;--g:8px}
-#cross i{position:absolute;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
-#cross i:nth-child(1){width:2px;height:9px;left:-1px;bottom:var(--g)}
-#cross i:nth-child(2){width:2px;height:9px;left:-1px;top:var(--g)}
-#cross i:nth-child(3){width:9px;height:2px;top:-1px;right:var(--g)}
-#cross i:nth-child(4){width:9px;height:2px;top:-1px;left:var(--g)}
+#cross{position:absolute;left:50%;top:50%}
+.mira{--g:8px;--l:9px;--w:2px;--c:#fff;--k:rgba(0,0,0,.55);opacity:var(--o,1)}
+.mira i{position:absolute;background:var(--c);box-shadow:0 0 0 1px var(--k)}
+.mira i:nth-child(-n+2){width:var(--w);height:var(--l);left:calc(var(--w)/-2)}.mira i:nth-child(1){bottom:var(--g)}.mira i:nth-child(2){top:var(--g)}
+.mira i:nth-child(3),.mira i:nth-child(4){height:var(--w);width:var(--l);top:calc(var(--w)/-2)}.mira i:nth-child(3){right:var(--g)}.mira i:nth-child(4){left:var(--g)}
+.mira i:nth-child(5){--d:calc(var(--w) + 1px);width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;display:none}
+.mira i:nth-child(6){--d:calc(var(--g)*2 + var(--l));width:var(--d);height:var(--d);left:calc(var(--d)/-2);top:calc(var(--d)/-2);border-radius:50%;background:none;border:var(--w) solid var(--c);box-shadow:0 0 0 1px var(--k),inset 0 0 0 1px var(--k);display:none}
+.mira.f1 i:nth-child(1),.mira.f2 i:nth-child(-n+4),.mira.f3 i:nth-child(-n+4){display:none}
+.mira.f3 i:nth-child(6),.mira.f2 i:nth-child(5),.mira.pt i:nth-child(5){display:block}.mira.f2{--w:var(--l2)}
+#miraW{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:6px 20px}#miraP{position:sticky;top:10px;align-self:start}
+#miraV{position:relative;height:min(46cqh,190px);overflow:hidden;background:linear-gradient(90deg,#8fcdee 0 34%,#d9a561 34% 67%,#1b1d24 67%)}#miraV .mira{position:absolute;left:50%;top:50%}#miraV .mira+.mira{left:17%}#miraV .mira+.mira+.mira{left:83%}
+#miraC{display:flex;flex-direction:column;gap:8px}#miraC .sens{justify-content:space-between}#miraC .sens input{width:min(210px,52%)}
+#miraF{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#miraF .opt{min-height:48px;padding:4px;text-align:center;font-weight:700}
+#miraK{display:flex;flex-wrap:wrap;gap:6px}#miraK button,#miraK label{width:44px;height:44px;border:3px solid var(--paper);outline:2px solid #cdbf9f;background:var(--q)}#miraK button[aria-pressed=true],#miraK label.on{outline:4px solid var(--ink)}
+#miraK label{position:relative;background:conic-gradient(red,#ff0,#0f0,#0ff,#00f,#f0f,red);cursor:pointer}#miraK input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#miraK label:focus-within{outline:4px solid var(--hot)}
+#miraC .two .opt{min-height:48px}#miraR{margin-top:8px;min-height:46px;width:100%;background:#ece2cc;font-weight:700}
 #hit{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;opacity:0}
 #hit path{stroke:#fff;stroke-width:3;fill:none}
 #hit.head path{stroke:var(--hot);stroke-width:4.5}
@@ -156,7 +166,7 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
   </div>
   <div id="hud" hidden>
     <div id="scope" hidden><svg viewBox="-100 -100 200 200" fill="none" stroke="#0b0d10"><circle r="82.6" stroke="#23272e" stroke-width="3"/><circle r="80.6" stroke="#7fb4d8" stroke-opacity=".3" stroke-width=".7"/><g stroke-width=".55"><path d="M-81 0H-3M3 0H81M0 -81V-3M0 3V81"/><path d="M-35 -1.6V1.6M-1.6 -35H1.6"/><path d="M-28 -2.6V2.6M-2.6 -28H2.6"/><path d="M-21 -1.6V1.6M-1.6 -21H1.6"/><path d="M-14 -2.6V2.6M-2.6 -14H2.6"/><path d="M-7 -1.6V1.6M-1.6 -7H1.6"/><path d="M7 -1.6V1.6M-1.6 7H1.6"/><path d="M14 -2.6V2.6M-2.6 14H2.6"/><path d="M21 -1.6V1.6M-1.6 21H1.6"/><path d="M28 -2.6V2.6M-2.6 28H2.6"/><path d="M35 -1.6V1.6M-1.6 35H1.6"/></g><path stroke-width="2.6" d="M-81 0H-42M42 0H81M0 42V81"/><circle r="1" fill="#ff2a10" stroke="none"/></svg></div><div id="hurt"></div><div id="dir"></div>
-    <div id="smk"></div><div id="perigo" hidden><i></i><img id="pImg" alt="Granada perto"></div><div id="cross"><i></i><i></i><i></i><i></i></div>
+    <div id="smk"></div><div id="perigo" hidden><i></i><img id="pImg" alt="Granada perto"></div><div id="cross" class="mira"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <svg id="hit" viewBox="0 0 34 34"><path d="M3 3l9 9M31 3l-9 9M3 31l9-9M31 31l-9-9"/></svg>
     <div id="score" data-mv><span id="s0">0</span><i>até 5</i><span id="s1">0</span></div>
     <div id="msg" class="big"></div><div id="sub"></div>
@@ -167,7 +177,7 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
   <section id="menu">
     <div class="logo"><h1>Duelo Palito</h1></div><p id="err"></p>
     <nav class="nav"><button class="tile" data-w="wChar"><b>Boneco</b><span id="tChar"></span></button><button class="tile" data-w="wGun"><b>Arma</b><span id="tGun"></span></button>
-      <button class="tile" data-w="wMatch"><b>Partida</b><span id="tMatch"></span></button><button class="tile" data-w="wOpt"><b>Opções</b><span>Som e botões</span></button>
+      <button class="tile" data-w="wMatch"><b>Partida</b><span id="tMatch"></span></button><button class="tile" data-w="wOpt"><b>Opções</b><span>Mira, som e botões</span></button>
       <div class="gos"><button id="online" data-w="wNet">Jogar online</button><button class="go" id="play">Jogar</button></div></nav>
   </section>
   <section id="pause" class="panel" hidden><h2>Pausado</h2>
@@ -184,8 +194,17 @@ input[type=range]{width:130px;accent-color:var(--hot);height:44px}
   <div id="netMsg" role="status" hidden></div>
   <div class="win" id="wOpt" hidden><div class="box sm"><header><h2>Opções</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><label class="sens">Sensibilidade da mira <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
-    <div class="two"><button class="opt" id="mute"><b>Som ligado</b></button><button class="opt" id="hudEd"><b>Mudar botões</b><span>Posição e tamanho</span></button></div>
+    <div class="three"><button class="opt" id="mute"><b>Som ligado</b></button><button class="opt" id="bMira"><b>Mudar mira</b><span>Tamanho, cor e formato</span></button><button class="opt" id="hudEd"><b>Mudar botões</b><span>Posição e tamanho</span></button></div>
     <div><h3>Como jogar</h3><p id="help"></p></div></div></div></div>
+  <div class="win" id="wMira" hidden><div class="box"><header><h2>Sua mira</h2><button class="x" aria-label="Fechar">×</button></header>
+    <div class="in" id="miraW"><div id="miraP"><div id="miraV" aria-hidden="true"></div><button id="miraR">Voltar ao padrão</button></div>
+    <div id="miraC"><div id="miraF"><button class="opt" data-v="0">Cruz</button><button class="opt" data-v="1">Em T</button><button class="opt" data-v="2">Ponto</button><button class="opt" data-v="3">Círculo</button></div>
+    <div id="miraK"></div>
+    <label class="sens">Tamanho <input type="range" data-m="l" min="2" max="24" step="1"></label>
+    <label class="sens">Espaço no meio <input type="range" data-m="g" min="0" max="2" step="0.1"></label>
+    <label class="sens">Grossura <input type="range" data-m="w" min="1" max="6" step="1"></label>
+    <label class="sens">Transparência <input type="range" data-m="o" min="0" max="0.8" step="0.05"></label>
+    <div class="three"><button class="opt" data-b="pt"><b>Ponto no meio</b><span></span></button><button class="opt" data-b="ct"><b>Contorno</b><span></span></button><button class="opt" data-b="mv"><b>Abrir ao andar</b><span></span></button></div></div></div></div></div>
   <div id="edit" hidden><p id="edT"></p><label>Tamanho <input type="range" id="edS" min="0.6" max="1.8" step="0.05" value="1"></label>
     <button id="edM">Inverter lados</button><button id="edR">Restaurar</button><button class="ok" id="edOk">Salvar</button></div>
   <section id="end" class="panel" hidden><h2 id="endT"></h2><div id="stats"></div>
@@ -210,6 +229,7 @@ const GLOW=[]; // materiais que têm brilho próprio de dia e apagam à noite
 const opt={diff:1,sens:1,mute:false,weapon:0,who:0,night:0,hud:{}};
 try{Object.assign(opt,JSON.parse(localStorage.getItem('duelo')||'{}'))}catch(e){}
 if(!opt.v6){opt.v6=1;for(const k of['bReload','bKnife','bHE','bSmk','bPause','ammo','life'])delete opt.hud[k]} // os botões mudaram de lugar
+const MIRA={f:0,c:'#ffffff',l:9,g:1,w:2,o:0,pt:0,ct:1,mv:1};opt.mira={...MIRA,...opt.mira};
 const save=()=>{try{localStorage.setItem('duelo',JSON.stringify(opt))}catch(e){}};
 
 /* ---------- armas ---------- */
@@ -1007,7 +1027,7 @@ addEventListener('mouseup',e=>{if(e.button===0)trig=false;if(e.button===2)aimHol
 addEventListener('contextmenu',e=>e.preventDefault());
 let wheelT=0;addEventListener('wheel',e=>{if(!playing()||paused)return;if(state==='count')return setGun(me,(me.gun+(e.deltaY>0?1:4))%5);if(clock-wheelT>.25){wheelT=clock;toggleKnife()}},{passive:true});
 addEventListener('keydown',e=>{if(!playing()||editing)return;if(['Space','Tab','ArrowUp','ArrowDown'].includes(e.code)&&!paused)e.preventDefault();if(e.repeat)return;
-  if(win&&e.code==='Escape')return closeWin();if(e.code==='KeyB'&&state==='count'&&!paused)return win?closeWin():openWin('wGun');if(e.code==='KeyP'||e.code==='Escape'){if(!(e.code==='Escape'&&hadLock))pause(!paused);return}if(paused)return;key[e.code]=true;
+  if(win&&e.code==='Escape')return backWin();if(e.code==='KeyB'&&state==='count'&&!paused)return win?closeWin():openWin('wGun');if(e.code==='KeyP'||e.code==='Escape'){if(!(e.code==='Escape'&&hadLock))pause(!paused);return}if(paused)return;key[e.code]=true;
   if(e.code==='Space')jumpQ=.15;if(e.code==='KeyC'||e.code==='ControlLeft')duckQ=.15;if(e.code==='KeyR')startReload(me);if(e.code==='KeyF')toggleLamp();if(e.code==='KeyV'||e.code==='KeyQ')toggleKnife();if(e.code==='KeyG')holdNade(0);if(e.code==='KeyH')holdNade(1);const n=/^Digit([1-5])$/.exec(e.code);if(n&&state==='count')chooseGun(n[1]-1)});
 addEventListener('keyup',e=>key[e.code]=false);
 function release(){for(const k in key)key[k]=false;me.prep=0;trig=trigEdge=aimHold=false;pad.x=pad.y=0;pad.fire=pad.aim=pad.duck=false;$('stick').hidden=true;fingers.clear();for(const b of['bAim','bDuck'])$(b).classList.remove('on')}
@@ -1037,6 +1057,18 @@ for(const n of['pointerup','pointercancel'])stage.addEventListener(n,()=>{if(gra
 $('edS').oninput=e=>{if(sel){opt.hud[sel]={...opt.hud[sel],s:+e.target.value};layout();save()}};
 $('edR').onclick=()=>{opt.hud={};choose(sel);layout();save()};
 $('edM').onclick=()=>{for(const id in MV)if(id!=='score'){const[x,y]=spot(id);opt.hud[id]={...opt.hud[id],x:1-x/SW,y:y/SH}}layout();save()};
+/* mira: formato, cor e medidas, com a prévia usando as mesmas regras da mira do jogo */
+$('miraV').innerHTML=('<div class="mira">'+'<i></i>'.repeat(6)+'</div>').repeat(3);
+$('miraK').innerHTML=[['#ffffff','Branca'],['#3dff5a','Verde'],['#ff2b2b','Vermelha'],['#ffe600','Amarela'],['#22e5ff','Azul-clara'],['#ff4fd8','Rosa'],['#111111','Preta']].map(([c,n])=>`<button data-c="${c}" style="--q:${c}" aria-label="${n}"></button>`).join('')+'<label><input type="color" aria-label="Outra cor"></label>';
+function miraUp(){const M=opt.mira;for(const e of document.querySelectorAll('.mira')){e.className='mira f'+M.f+(M.pt?' pt':'');const q=e.style;q.setProperty('--c',M.c);q.setProperty('--l',M.l+'px');q.setProperty('--w',M.w+'px');q.setProperty('--l2',Math.max(2,Math.round(M.l*.55))+'px');q.setProperty('--o',1-M.o);q.setProperty('--k',M.ct?(M.c==='#111111'?'rgba(255,255,255,.7)':'rgba(0,0,0,.55)'):'transparent');if(e.id!=='cross')q.setProperty('--g',Math.round((M.mv?14:9)*M.g)+'px')}
+  for(const b of $('miraF').children)b.setAttribute('aria-pressed',+b.dataset.v===M.f);let sw=false;for(const b of $('miraK').querySelectorAll('button')){const on=b.dataset.c===M.c;sw=sw||on;b.setAttribute('aria-pressed',on)}
+  const L=$('miraK').lastElementChild;L.classList.toggle('on',!sw);L.firstElementChild.value=M.c;
+  for(const n of $('miraC').querySelectorAll('[data-m]')){n.value=M[n.dataset.m];n.disabled=M.f===2&&(n.dataset.m==='g'||n.dataset.m==='w');n.parentNode.style.opacity=n.disabled?.4:1}
+  for(const b of $('miraC').querySelectorAll('[data-b]')){b.setAttribute('aria-pressed',!!M[b.dataset.b]);b.lastElementChild.textContent=M[b.dataset.b]?'Ligado':'Desligado'}}
+const miraSet=(k,v)=>{opt.mira[k]=v;save();miraUp()};
+$('miraF').onclick=e=>{const b=e.target.closest('button');if(b)miraSet('f',+b.dataset.v)};$('miraK').onclick=e=>{const b=e.target.closest('button');if(b)miraSet('c',b.dataset.c)};$('miraK').oninput=e=>miraSet('c',e.target.value);
+$('miraC').addEventListener('input',e=>{if(e.target.dataset.m)miraSet(e.target.dataset.m,+e.target.value)});$('miraC').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b)miraSet(b.dataset.b,opt.mira[b.dataset.b]?0:1)});
+$('miraR').onclick=()=>{opt.mira={...MIRA};save();miraUp()};$('bMira').onclick=()=>openWin('wMira');miraUp();
 $('edOk').onclick=()=>edit(false);$('hudEd').onclick=()=>{closeWin();edit(true)};
 const pt=e=>rot?{x:e.clientY,y:innerWidth-e.clientX}:{x:e.clientX,y:e.clientY};
 const fingers=new Map(),touch=$('touch');
@@ -1077,7 +1109,7 @@ function control(dt,live){
     if(shoot(me,eye(me),me.yaw,me.pitch,sp2)){const a=1-.35*adsK;recP+=g.kick*a;recY+=g.kick*rnd(-.45,.45)*a;shake=max(shake,g.kick*7);hudAmmo();buz(g.auto?8:20)}else me.cool=.25}
   if(!(want&&me.cool>0&&me.cool<.12))trigEdge=false;
   const r=min(1,dt*16);me.pitch=clamp(me.pitch+recP*r,-1.5,1.5);me.yaw+=recY*r;recB+=recP*r;recP-=recP*r;recY-=recY*r;if(me.cool<-.06||!(trig||pad.fire)){const q=recB*min(1,dt*7);me.pitch-=q*.65;recB-=q} // a mira volta sozinha depois da rajada
-  const gap=6+(g.hip*(1+min(1,sp/5)*.7+(me.ground?0:.7))*(1-.3*me.duck)+recP)*SH*.62;{const v=Math.round(gap);if(v!==ST.gap)$('cross').style.setProperty('--g',(ST.gap=v)+'px')}$('cross').hidden=adsK>.5||me.dead||(g.scope&&adsK>.1);
+  const gap=6+(g.hip*(1+min(1,sp/5)*.7+(me.ground?0:.7))*(1-.3*me.duck)+recP)*SH*.62;{const M=opt.mira,v=Math.round((M.mv?gap:9)*M.g);if(v!==ST.gap)$('cross').style.setProperty('--g',(ST.gap=v)+'px')}$('cross').hidden=adsK>.5||me.dead||(g.scope&&adsK>.1);
 }
 function tick(e,dt){e.fl=max(0,(e.fl||0)-dt*5);if(e.hp<100&&clock-(e.hurtAt||0)>5&&state==='live'){const o=Math.ceil(e.hp);e.hp=min(100,e.hp+16*dt);if(e===me&&Math.ceil(e.hp)!==o)hudLife()}e.cool-=dt;e.flash-=dt;e.swing=max(0,(e.swing||0)-dt*3.1);e.kickV=max(0,e.kickV-dt*(e.kickV*9+1.5));if(e.reload>0){e.reload-=dt;if(e.reload<=0){e.ammo[e.gun]=GUNS[e.gun].mag;if(e===me)hudAmmo()}}
   e.phase+=hypot(e.vel.x,e.vel.z)*dt*1.9;if(e===bot){const o=e.stepN|0;e.stepN=e.phase/PI;if((e.stepN|0)!==o&&e.ground)burst(MAP===MAPS[1]?210:300,.08,MAP===MAPS[1]?.8:.42,e.pos)}}
@@ -1092,7 +1124,7 @@ let win=null,hold=0,PIC=[];
 function openWin(id){if(win)$(win).hidden=true;win=id;if(id==='wNet')netOpen();$(id).hidden=false;$('left').hidden=!(id==='wGun'&&state==='count');if(state==='count'){hadLock=false;if(locked())document.exitPointerLock()}}
 function closeWin(){if(!win)return;if(win==='wNet'&&net&&!net.foe)netLeave();$(win).hidden=true;win=null;if(state==='count'&&!paused)lock()}
 for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>{audio();openWin(b.dataset.w)};
-for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w||e.target.closest('.x'))closeWin()});
+for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w||e.target.closest('.x'))backWin()});
 $('pickB').onclick=()=>openWin('wGun');
 function hudGun(){$('pickI').src=PIC[me.gun]||'';$('pickN').textContent=GUNS[me.gun].name;[...$('slots').children].forEach((b,i)=>b.classList.toggle('on',i===me.gun));hudAmmo()}
 function hudSlot(v=-1){const w=base(),f=w===KNIFE,m=$('gImg'),u=PIC[w]||'';if(m.getAttribute('src')!==u)m.src=u;$('gTip').textContent=f?'↓ arma':'← faca';
@@ -1185,6 +1217,7 @@ function netGone(){menu();openNote('A outra pessoa saiu','Toque em Jogar online 
 function netState(now){const n=net,o={sid:n.sid,w:n.w||null,os:n.os||null,f:opt.who,n:opt.night};
   if(n.on)Object.assign(o,{m:n.m,rd:n.rd,go:state==='count'&&timer>0?0:n.rd,d:score[1],sh:n.sh,hs:n.hs,nd:n.nd,x:[Math.round(now),rd3(me.pos.x),rd3(me.pos.y),rd3(me.pos.z),rd3(me.yaw%(2*PI)),rd3(me.pitch),rd3(me.vel.x),rd3(me.vel.z),rd3(me.duck),(me.ground?1:0)|(me.slide>0?2:0)|(lampOn[0]?4:0)|(me.reload>0?8:0)|(me.dead?16:0)|(me.prep>0?32:0),me.gun]});return o}
 function netMatch(){closeWinQuiet();netNight();net.m++;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;net.foeN=arr(net.foe&&net.foe.nd).reduce((m,q)=>max(m,num(arr(q)[0],0,1e9)),0);start();dressUp()}
+const backWin=()=>win==='wMira'?openWin('wOpt'):closeWin(); // da mira volta para Opções
 function closeWinQuiet(){if(win){$(win).hidden=true;win=null}}
 function netNight(){const v=max(opt.night,num(net.foe.n,0,2)|0);if(v!==lugar)setPlace(v)} // se um dos dois escolher a casa (ou a noite), vale para os dois
 function netAgain(){netMatch();netMsg('')}
