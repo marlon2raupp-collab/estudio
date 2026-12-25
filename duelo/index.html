@@ -860,7 +860,7 @@ function think(dt){
     B.nT-=dt;if(B.nT<0){B.nT=rnd(.25,.5);const k=D.err*(.4+1.5*exp(-B.see*1.1))*(1+hypot(me.vel.x,me.vel.z)*.09);B.tx=rnd(-1,1)*k;B.ty=rnd(-1,.75)*k}
     ty=yaw;const c=(opt.diff>1&&dd<16?eye(me).setY(eye(me).y-.12):chest).sub(E);tp=Math.asin(clamp(c.y/c.length(),-1,1));
   }else{
-    if(opt.diff&&B.seen&&B.lost>.7&&B.lost<4&&b.nade[0]&&random()<dt*.6){const x=B.seen.x-b.pos.x,z=B.seen.z-b.pos.z,q=hypot(x,z);if(q>6&&q<15){const y=Math.atan2(-x,-z),u=.5*Math.asin(min(1,q/14))*.75;if(!rayWorld(E,dirOf(y,u+.13),5.5))throwNade(b,0,y,u)}}
+    if(opt.diff&&B.seen&&B.lost>.7&&B.lost<4&&b.nade[0]&&random()<dt*.6){const x=B.seen.x-b.pos.x,z=B.seen.z-b.pos.z,q=hypot(x,z);if(q>6&&q<15){const y=Math.atan2(-x,-z),u=min(MAP===MAPS[1]?-.02:1,.5*Math.asin(min(1,q/14))*.75);if(!rayWorld(E,dirOf(y,u+.13),5))throwNade(b,0,y,u)}}
     B.think-=dt;B.hunt-=dt;B.cov-=dt;const wait=opt.diff&&B.seen&&(b.reload>0||b.hp<45&&B.lost<4)&&B.cov<1.6;if(wait){B.path=[];B.think=.2}
     if(B.think<=0){B.think=1.1;if(B.seen&&B.lost<7){goTo(B.seen);if(b.pos.distanceTo(B.seen)<1.6)B.seen=null}
       else if(!B.path.length&&B.hunt<0){goTo(me.pos.clone().add(V(rnd(-9,9),0,rnd(-9,9))))}
