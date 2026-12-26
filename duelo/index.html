@@ -642,13 +642,16 @@ function maoGeo(h){ // palma, quatro dedos com três juntas e polegar
   const put=g=>{L.push(g)},joint=(a,r)=>{const g=new T.SphereGeometry(r,10,8);g.translate(a.x,a.y,a.z);put(g)};
   const bone=(P,R)=>P.forEach((b,i)=>{joint(b,R[i]);if(!i)return;const a=P[i-1],d=b.clone().sub(a),l=d.length(),g=new T.CylinderGeometry(R[i],R[i-1],l,10,1,true);g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(Q.setFromUnitVectors(UP,d.divideScalar(l||1))));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);put(g)});
   const F=[.0084,.008,.0074,.0066],Y=[.0245,.0082,-.0081,-.0238],{rx,rz,ry}=h;let W,D; // medidas de mão real: palma 1,5x o pulso, dedo 1/3 do pulso
-  if(h.bar){W=at(-rx-.022,-ry-.036,.058);D=at(-rx*.2,-ry-.012,0);[...Y].map(y=>-y).forEach((z,i)=>{const s=i===3?.8:1,K=at(-rx*.25,-ry-.0105,z);bone([W.clone().lerp(K,.3),K],[.0125,.0102]);bone([K,at(rx*.8+.002,-ry*.75-.0055,z-.001),at(rx+.0086,ry*.05,z-.002),at(rx+.0062,ry*.55*s,z-.003)],F)});
-    bone([W,at(-rx*.6-.004,-ry-.012,.018)],[.0195,.0135]);bone([at(-rx-.01,-ry-.018,.032),at(-rx-.0112,-ry*.35,.01),at(-rx-.0095,ry*.4,-.012)],[.0118,.0096,.0078])}
+  const palma=(p,sx,sy,sz)=>{const g=new T.SphereGeometry(1,16,12);g.scale(sx,sy,sz);g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q));g.translate(p.x,p.y,p.z);put(g)}; // carne da palma, para não sobrar vão entre os ossos
+  if(h.bar){W=at(-rx-.016,-ry-.026,.064);D=at(-rx*.3,-ry-.008,-.004); // mão por baixo do cano: palma encostada, dedos sobem pela direita e o polegar deita para a frente na esquerda
+    [...Y].map(y=>-y).forEach((z,i)=>{const s=i===3?.8:1,K=at(-rx*.1,-ry-.0078,z);bone([W.clone().lerp(K,.35),K],[.0125,.0102]);bone([K,at(rx*.85,-ry*.9-.0045,z-.001),at(rx+.0052,-ry*.1,z-.002),at(rx+.0036,ry*.45*s,z-.003)],F)});
+    palma(at(-rx*.35-.002,-ry-.0085,.006),rx*.8+.012,.0125,.034);bone([W,at(-rx*.8-.004,-ry-.007,.026)],[.0195,.0185]);
+    bone([at(-rx*.85-.005,-ry*.9-.004,.026),at(-rx-.0068,-ry*.42-.002,.006),at(-rx-.0058,-ry*.12-.001,-.0125)],[.0158,.0122,.0104])}
   else{const kz=-rz*.35-.003;W=at(rx+.004,h.w||-.026,kz+.072);D=at(rx+.004,h.w?h.w*.25:0,kz+.012);Y.forEach((y,i)=>{const s=i===3?.8:1,z=h.b?Math.sqrt(max(.25,1-((y-h.b)/rx)**2)):1,K=at(rx*z+.0098,y,kz);bone([W.clone().lerp(K,.28),K],[.0128,.0104]);
       if(!i&&h.g){const g=V(...h.g),k=at(rx+.0088,y+.007,-rz-.006);bone([K,k,g.clone().lerp(k,.4).add(V(.006,0,0)),g],F)}
       else bone([K,at(rx*.6*z+.003,y,-rz*z-.0078),at(-rx*z-.0066,y-.001,-rz*.7*z-.002),at(-rx*z-.0068,y-.001,rz*.1*s*z)],F)});
     bone([W,at(rx*.6+.004,.002,rz*.7+.012)],[.0195,.0145]);if(h.m)bone([at(rx+.004,.012,rz+.012),at(rx+.0085,.026,rz*.3),at(rx+.0075,.031,-rz*.55),at(rx+.004,.032,-rz*1.05)],[.0125,.0104,.0088,.0074]); // na pistola os dois polegares apontam para a frente
-    else if(rz>.0252&&!h.g)bone([at(rx*.75+.005,.006,rz+.014),at(rx*.42,.02,rz+.0075),at(-rx*.28,.0265,rz*.88+.0075)],[.0122,.0098,.0078]);
+    else if(h.f)bone([at(rx*.75+.005,.006,rz+.014),at(rx*.42,.02,rz+.0075),at(-rx*.28,.0265,rz*.88+.0075)],[.0122,.0098,.0078]);
     else bone([at(rx*.7+.005,.008,rz+.018),at(-rx*.1,.0245,rz+.0105),at(-rx*.95-.0068,.0275,rz*.45),at(-rx-.0072,.029,-rz*.25)],[.0122,.0102,.0086,.0074]);
     if(h.g||h.m)joint(at(rx*.5,-.012,rz+.004),.0155)}
   const G=fuse(L,[['position',3],['normal',3]]);
@@ -1034,7 +1037,7 @@ function viewmodel(dt){
   if(rel>0){const r=clamp(rel*7,0,1)*clamp((.82-rel)*7,0,1);oL.lerp(u.magP.clone().setY(u.magP.y-md*.24).sub(u.fore),r)}
   const arm=(s,off,bolt,sh,pole,on)=>{const A=vArm[s],h=A.H[me.gun];A.H.forEach(o=>o.visible=on&&o===h);A.u.visible=A.f.visible=A.e.visible=A.b.visible=on;A.c.visible=on&&me.stick.fp.manga;if(!on)return;
     h.matrix.copy(g.matrix);if(bolt)h.matrix.multiply(u.bolt.matrix);h.matrix.multiply(_m.makeTranslation(off.x,off.y,off.z));const w=h.W.clone().applyMatrix4(h.matrix),B=w.clone().sub(h.D.clone().applyMatrix4(h.matrix)).normalize(),S=sh.clone().sub(w).normalize(),q=B.angleTo(S),e=w.clone().addScaledVector(B.lerp(S,q>.01?min(1,.3/q):1).normalize(),.3); // o punho dobra no máximo uns 17 graus
-    const R=me.stick.fp.manga?.055:.047;place(A.u,sh,e,R*1.04);place(A.f,e,w,R);A.e.position.copy(e);A.e.scale.setScalar(R*1.03);place(A.b,w.clone().lerp(e,.3),w.clone().lerp(e,.42),R*.91);if(A.c.visible){place(A.c,w.clone().lerp(e,-.03),w.clone().lerp(e,.15),R*.84)}};
+    const R=me.stick.fp.manga?.055:.047;place(A.u,sh,e,R*1.04);place(A.f,e,w,R);A.e.position.copy(e);A.e.scale.setScalar(R*1.03);place(A.b,w.clone().lerp(e,.3),w.clone().lerp(e,.42),R*.91);if(A.c.visible){place(A.c,w.clone().lerp(e,.0),w.clone().lerp(e,.17),R*.84)}};
   arm('R',oR,W.melee,V(.27,-.42,.06),V(1,-.7,0),true);arm('L',oL,false,V(-.24,-.44,-.06),V(-.8,-1,0),!W.melee||night); // de dia, com faca ou granada, a outra mão fica solta
   if(vflash.visible=me.flash>0){vflash.position.copy(u.muzzle).applyMatrix4(g.matrix);vflash.rotation.z=random()*6;vflash.scale.setScalar(rnd(.7,1.25)*(W.pel||W.scope?1.4:1)*(1-.45*adsK))}
 }
