@@ -190,7 +190,7 @@ function osso(g,f,cor,cel){const n=g.attributes.position.count,P=g.attributes.po
   g.setAttribute('uv',new T.BufferAttribute(A,2));g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));return g.attributes.color&&!cor?g:tint(g,cor||'#ffffff')}
 function espelha(g){const h=g.clone(),P=h.attributes.position,N=h.attributes.normal,I=h.attributes.skinIndex,q=h.index.array;for(let i=0;i<P.count;i++){P.setX(i,-P.getX(i));N.setX(i,-N.getX(i));for(let k=0;k<2;k++){const b=I.array[i*4+k];if(b>1)I.array[i*4+k]=b+6}}for(let i=0;i<q.length;i+=3){const a=q[i];q[i]=q[i+1];q[i+1]=a}return h}
 const wT=(x,y)=>[0,1,ss(.98,1.24,y)],wB=(x,y)=>y>OY-.02?[2,1,.55*ss(OY-.02,OY+.05,y)]:[2,3,ss(OY-BR+.055,OY-BR-.055,y)],wP=(x,y)=>y>.7?[0,5,ss(.93,.79,y)]:[5,6,ss(QY-PE+.07,QY-PE-.07,y)];
-function corpo(i,c,fem,pele,R,time){
+function corpo(i,c,fem,pele,R,time,solta){
   const o=R.o,M=MED[fem?1:0],TR=TRONCO[fem?1:0],L=[],D=[],e=o.p?FOLGA[o.p]:0,add=(g,f,k,cel)=>L.push(osso(g,f,k,cel)),lado=(g,f,k,cel)=>D.push(osso(g,f,k,cel));
   const alto=o.p==='alca'||o.p==='alcaF'?1.36:9,rm=min(o.sr||.05,.068)-.05,longa=o.s===2,rP=o.p==='fofa'?.024:e>.02?.018:.007;
   if(!o.p||o.crop||alto<9||o.k)add(loft(TR),wT,pele);else add(loft([[1.4,.09,.07],[1.45,.075,.06],[1.52,fem?.05:.062,.055]]),1,pele);
@@ -202,14 +202,14 @@ function corpo(i,c,fem,pele,R,time){
   if(o.capuz||o.n==='Moletom'){const k=typeof o.capuz==='string'?o.capuz:dk(c,.86);add(loft([[1.42,.13,.1],[1.44,.158,.128,0,.004],[1.475,.16,.134,0,.01],[1.5,.142,.12,0,.012],[1.485,.115,.09,0,.008],[1.44,.1,.075]]),1,k);add(ovo(.17,.12,.085,20).rotateX(.3).translate(0,1.385,.13),1,k)}
   if(o.x&&o.n!=='Moletom')for(const g of o.x(c)){g.scale(1.72,1,1.42).translate(0,.92,0);g.computeVertexNormals();add(g,g.boundingBox?wT:wT)}
   // braço
-  {const r=M.br,x=M.o,S=(k,y0,y1)=>{const Q=[];for(const[y,f,d]of[[OY+.062,.35,.02],[OY+.05,.75,.012],[OY+.02,1.02,.004],[OY-.06,1.04,0],[OY-.16,.98,0],[OY-BR,.94,0],[OY-BR-.1,.96,0],[OY-BR*2+.075,.86,0],[OY-BR*2+.03,.8,0]])if(y>=y1-1e-6&&y<=y0)Q.push([y,k*f,k*f,x-d-(y>OY-.1?.004:0)]);return Q.reverse()};
+  {const r=M.br,x=M.o,S=(k,y0,y1)=>{const Q=[];for(const[y,f,d]of[[OY+.062,.35,.02],[OY+.05,.75,.012],[OY+.02,1.02,.004],[OY-.06,1.04,0],[OY-.16,.98,0],[OY-BR,.94,0],[OY-BR-.1,.96,0],[OY-BR*2+.075,solta?.78:.86,0],[OY-BR*2+.03,solta?.6:.8,0]])if(y>=y1-1e-6&&y<=y0)Q.push([y,k*f,k*f,x-d-(y>OY-.1?.004:0)]);return Q.reverse()};
     lado(loft(S(r,o.s?OY-.1:9,0),2.8,14),wB,o.osso?dk(pele,1):pele);
     if(o.s){const k=r+.012+rP+rm,y1=longa?OY-BR*2+.075:OY-BR*o.s*1.1,Q=S(k,9,y1+.02),z=[y1,longa?k*.98:k*1.1,longa?k*.98:k*1.1,x];if(longa){const f=k*.8;Q.unshift([y1-.045,f*.8,f*.8,x],[y1-.047,f,f,x],[y1-.018,f*1.02,f*1.02,x],[y1-.008,k*1.02,k*1.02,x],[y1+.02,k*1.06,k*1.06,x])}else Q.unshift([y1+.012,r*.9,r*.9,x],z);lado(loft(Q,2.9,16),wB,'#ffffff','m')}
     if(R.punho&&longa)lado(loft([[OY-BR*2+.02,r*1.0,r*1.0,x],[OY-BR*2+.025,r+.03+rm,r+.03+rm,x],[OY-BR*2+.075,r+.03+rm,r+.03+rm,x],[OY-BR*2+.08,r,r,x]],2.8,16),wB,R.punho);
     if(o.pulso)lado(loft([[OY-BR*2+.05,r*.8,r*.8,x],[OY-BR*2+.05,r*1.02,r*1.02,x],[OY-BR*2+.085,r*1.02,r*1.02,x],[OY-BR*2+.085,r*.8,r*.8,x]],2.8,14),3,o.pulso);
     // mão fechada: palma, quatro dedos dobrados e polegar
-    const m=fem?.98:1.2,y=OY-BR*2,l=R.luva||pele,d=o.dedos?pele:l,u=(g,X0,Y0,Z0)=>g.scale(m,m,m).translate(x+X0*m,y+Y0*m,Z0*m);lado(u(bloco(.074,.1,.108,.36,4),.006,.004,0),4,l);if(R.luva)lado(u(bloco(.088,.03,.104,.4),0,.052,0),4,dk(l,.75));
-    for(let k=0;k<4;k++)lado(u(bloco(.05,.05-(k===3?.006:0),.0255,.42,3),-.022,-.034+(k===3?.005:0),-.04+k*.0265),4,d);lado(u(bloco(.034,.066,.034,.45,3).rotateX(-.35).rotateZ(.2),-.022,.004,-.062),4,d)}
+    const m=fem?.98:1.2,y=OY-BR*2,l=R.luva||pele,d=o.dedos?pele:l,u=(g,X0,Y0,Z0)=>g.scale(m,m,m).translate(x+X0*m,y+Y0*m,Z0*m);if(solta){const g=solta.clone(),C=g.attributes.color,Y=g.attributes.position,A=col(l),B=col(d);for(let j=0;j<C.count;j++){const k=Y.getY(j)<-.052?B:A;C.setXYZ(j,C.getX(j)*k.r,C.getY(j)*k.g,C.getZ(j)*k.b)}lado(u(g,0,.012,0),4)}else lado(u(bloco(.074,.1,.108,.36,4),.006,.004,0),4,l);if(R.luva)lado(u(bloco(.088,.03,.104,.4),0,.052,0),4,dk(l,.75));
+    if(!solta){for(let k=0;k<4;k++)lado(u(bloco(.05,.05-(k===3?.006:0),.0255,.42,3),-.022,-.034+(k===3?.005:0),-.04+k*.0265),4,d);lado(u(bloco(.034,.066,.034,.45,3).rotateX(-.35).rotateZ(.2),-.022,.004,-.062),4,d)}}
   // perna
   {const w=M.co,x=M.q,lar=o.largo?.016:o.cargo?.012:o.lr>.056?.018:.004;
     if(!(o.l===2))lado(loft([[.03,w*.62,w*.66,x],[.12,w*.64,w*.68,x],[.28,w*.76,w*.8,x,.004],[.47,w*.8,w*.82,x],[.62,w*.92,w*.95,x],[.8,w*(o.k?.86:1.04),w*(o.k?.95:1.12),x-(o.k?.016:.004)],[.9,w*(o.k?.6:.9),w*(o.k?.8:1.05),x-(o.k?.03:.012)]],3,16),wP,pele);

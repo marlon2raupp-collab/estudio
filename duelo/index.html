@@ -747,6 +747,14 @@ function pele(Pm,EL,qi,Dd,k){
   for(let l=1;l<nz-1;l++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const s=A[id(i,j,l)]<0;for(const[a,b,u,w]of[[1,0,[0,1,0],[0,0,1]],[2,0,[0,0,1],[1,0,0]],[3,0,[1,0,0],[0,1,0]]]){if(A[id(i+(a===1),j+(a===2),l+(a===3))]<0===s)continue;
       const Q=[[0,0],[1,0],[1,1],[0,1]].map(([m,n])=>M[id(i-u[0]*m-w[0]*n,j-u[1]*m-w[1]*n,l-u[2]*m-w[2]*n)]);if(Q.some(q=>q<0))continue;s?idx.push(Q[0],Q[1],Q[2],Q[0],Q[2],Q[3]):idx.push(Q[0],Q[2],Q[1],Q[0],Q[3],Q[2])}}
   const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(pos,3));G.setAttribute('normal',new T.Float32BufferAttribute(nor,3));G.setAttribute('color',new T.Float32BufferAttribute(cor,3));G.setIndex(idx);return G}
+/* mão vazia, caída ao lado do corpo (vestiário): dedos quase retos, um pouco dobrados para a palma (-X), polegar na frente (-Z) */
+let SOLTA=null;
+function maoSolta(){if(SOLTA)return SOLTA;const b=(P,R)=>P.slice(1).map((p,i)=>[P[i],p,R[i],R[i+1]]),D=[];
+  const pal=[...[-.03,-.01,.011,.031].map(z=>[V(.002,.03,z*.72),V(.004,-.034,z),.0245,.0205]),[V(0,.012,0),V(0,.066,0),.031,.0335]];
+  [[-.035,.025,.0225,.02,.0152,.17],[-.0117,.028,.0255,.022,.0156,.21],[.0117,.0265,.0238,.021,.0152,.27],[.0348,.022,.0195,.0175,.0138,.34]].forEach(([z,a,c,d,w,q])=>{ // indicador ao mindinho: cada um dobra um pouco mais
+    const P=[V(.006,-.036+abs(z)*.12,z)];let g=q*.45;for(const L of[a,c,d]){P.push(P[P.length-1].clone().add(V(-sin(g)*L*1.12,-cos(g)*L*1.12,z*.045)));g+=q}D.push(b(P,[w*1.06,w,w*.96,w*.88]))});
+  D.push(b([V(-.004,.014,-.03),V(-.012,-.014,-.0505),V(-.0165,-.042,-.0585),V(-.02,-.063,-.0575)],[.021,.0178,.0162,.0142]));
+  const g=pele(pal,[],new T.Quaternion(),D,.95);g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));return SOLTA=g}
 function maoGeo(h){ // palma, quatro dedos com três juntas e polegar
   const q=new T.Quaternion().setFromEuler(new T.Euler(h.t||0,h.f||0,0,'XYZ')),C=V(...h.c),at=(x,y,z)=>V(x,y,z).applyQuaternion(q).add(C);
   const Pm=[],Dd=[],bone=(P,R,palm)=>{const c=[];for(let i=1;i<P.length;i++)c.push([P[i-1],P[i],R[i-1],R[i]]);palm?Pm.push(...c):Dd.push(c)},joint=(a,r)=>Pm.push([a,a,r,r]),EL=[];
@@ -837,7 +845,7 @@ class Stick{
     this.head.material.color.copy(col(pele));troca(this.cab,AT.cabelo(l.h,l.k,!!AT.HATS[l.a].cobre),1,this.cabT);
     const k=new T.Color(pele),y=k.r*.3+k.g*.59+k.b*.11,rk=l.b+'|'+(l.p===0?0:y<.5?2:1);if(rk!==this.rk){this.rk=rk;AT.rosto(this.rosto.getContext('2d'),l.b===1,+rk[2]);this.face.material.map.needsUpdate=true}
     troca(this.adorno,AT.cabeca(l.a,l.g,c,this.cor,kc),0,this.adornoT);troca(this.saia,R.saia);troca(this.capa,R.capa);
-    const ck=[l.b,l.p,l.t,l.c,this.cor].join();if(ck!==this.ck){this.ck=ck;troca(this.corpo,AT.corpo(l.t,c,l.b===1,pele,R,'#'+new T.Color(this.cor).getHexString()),0,this.corpoT);AT.telaCorpo(this.tela,l.t,c,R);this.corpo.material.map.needsUpdate=true}
+    const ck=[l.b,l.p,l.t,l.c,this.cor].join();if(ck!==this.ck){this.ck=ck;troca(this.corpo,AT.corpo(l.t,c,l.b===1,pele,R,'#'+new T.Color(this.cor).getHexString(),this.solta&&maoSolta()),0,this.corpoT);AT.telaCorpo(this.tela,l.t,c,R);this.corpo.material.map.needsUpdate=true}
     this.longa=o.k==='longa';
     this.fp={manga:longa,braco:longa?R.corM:pele,mao:R.luva?(R.luva==='#17181b'?'#3a3d45':R.luva):pele}} // cores dos braços em primeira pessoa
   paint(s){this.guns.forEach((g,i)=>pintar(g,i,s[i]))}
@@ -894,6 +902,7 @@ class Stick{
       const mao=(h,el,peso,Y,Z)=>{Y.addScaledVector(el.clone().sub(h).normalize(),peso).normalize();Z=Z.clone().addScaledVector(Y,-Z.dot(Y)).normalize();return new T.Quaternion().setFromRotationMatrix(_bm.makeBasis(V().crossVectors(Y,Z),Y,Z))};
       P.mR=e.gun<5?mao(P.hR,P.eR,.8,gb.clone().multiplyScalar(.7),cabo):e.gun===5?mao(P.hR,P.eR,.6,f.clone().multiplyScalar(-.8),gb):mao(P.hR,P.eR,.8,f.clone().multiplyScalar(-.5),r.clone().negate());
       if(e.gun<4&&rel<.3)P.mL=mao(P.hL,P.eL,.7,gr.clone().multiplyScalar(-.75).addScaledVector(gu,-.25),gb);else if(e.gun===4&&rel<.3)P.mL=mao(P.hL,P.eL,.8,gb.clone().multiplyScalar(.7),cabo)}
+    else for(const s of[1,-1])P[s>0?'mR':'mL']=this.q1.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(.2+.02*sin(t*2+s),s*.5,s*.1,'YXZ'))); // mãos vazias: penduradas, com o dorso um pouco para a frente
     this.cara(e.flash>0||e.fl>.25||e.swing>0?'brabo':(t+this.pisca)%3.7<.13?'pisca':e.solto&&(t+this.pisca)%11>8.6?'feliz':'normal');
     this.head.quaternion.setFromEuler(new T.Euler(e.pitch*.8,e.yaw,0,'YXZ'));this.P=P;this.draw();this.dress();
     if(this.flash.visible=e.flash>0){this.flash.position.copy(g.userData.muzzle).applyMatrix4(g.matrix);this.flash.quaternion.copy(cam.quaternion);this.flash.rotateZ(random()*6);this.flash.scale.setScalar(rnd(.8,1.5))}
@@ -1436,7 +1445,7 @@ function fotosArmas(){GUNS.forEach((_,i)=>{const s=opt.sk[i];if(PICs[i]===s)retu
 let modelo=null,molde=null,cabine=null,chao=null,aba='t',armaV=0,giro=0,giroV=0,foco=0,fila=[],vitrine={};const pcam=new T.PerspectiveCamera(28,2,.05,30),provando=()=>win==='wChar'||win==='wPaint';
 function abreProva(){ // monta a cabine na primeira vez
   if(!cabine){cabine=new T.Scene();cabine.background=new T.Color('#ffb52e');cabine.add(new T.HemisphereLight(0xffffff,col('#c9b598'),.95));const l=new T.DirectionalLight(col('#fff1d8'),.85);l.position.set(-2,4,4);cabine.add(l);
-    chao=new T.Mesh(new T.CylinderGeometry(.62,.66,.08,48),lam('#e2571b'));chao.position.y=-.04;cabine.add(chao);const faz=()=>{const e=mk(0,'#1f86e8');e.solto=true;cabine.add(e.stick.g);return e};modelo=faz();molde=faz();molde.stick.show(false)}
+    chao=new T.Mesh(new T.CylinderGeometry(.62,.66,.08,48),lam('#e2571b'));chao.position.y=-.04;cabine.add(chao);const faz=()=>{const e=mk(0,'#1f86e8');e.solto=e.stick.solta=true;e.stick.lk=e.stick.ck='';cabine.add(e.stick.g);return e};modelo=faz();molde=faz();molde.stick.show(false)}
   giro=.35;giroV=0;fila=[];win==='wChar'?montaRoupas():montaPinturas()}
 const ABAS={t:['OUTFITS','c','CORES'],h:['HAIR','k','CABELOS'],a:['HATS','c','CORES'],g:['FACES','c','CORES'],b:[null,'p','PELES']};
 function montaRoupas(so){const l=opt.look,[lista,cor,cores]=ABAS[aba];[...$('chTab').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aba));$('who').hidden=aba!=='b';[...$('who').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===l.b));
