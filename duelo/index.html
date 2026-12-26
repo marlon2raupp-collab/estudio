@@ -605,14 +605,20 @@ function gunParts(i){
     for(const s of[-1,1]){c('dark',s*.017,-.016,-.31,.0055,.2);c('poly',s*.017,-.016,-.205,.008,.02)}
     c('mid',0,.05,.045,.012,.06,'bolt');cy('mid',.03,.048,.03,.0048,.045,'x','bolt');ball('dark',.055,.046,.03,.0115,'bolt');
     u={muzzle:V(0,.045,-.72),fore:V(0,-.03,-.275),magP:V(0,-.09,-.13),sight:.118,ez:-.24,lp}}
-  if(i===4){
-    ex('tan',[[.036,.03],[-.152,.03],[-.155,.008],[-.075,.004],[-.062,-.002],[-.004,-.006],[.006,-.03],[.016,-.075],[.022,-.112],[.066,-.106],[.056,-.05],[.05,-.014],[.062,.012]],.028,.008);for(let k=0;k<6;k++)b('poly',0,-.028-k*.0125,.031+k*.0025,.0295,.0065,.026,'body',.16);
-    ex('dark',[[.04,.031],[.042,.062],[.034,.066],[-.158,.066],[-.166,.058],[-.166,.031]],.0295,.005,'bolt');for(let k=0;k<6;k++)b('poly',0,.05,.03-k*.0075,.0305,.026,.0032,'bolt');for(let k=0;k<4;k++)b('poly',0,.05,-.13-k*.0075,.0305,.02,.0032,'bolt');
-    b('mid',.0125,.057,-.058,.009,.014,.042,'bolt');c('mid',0,.05,-.166,.0078,.012);c('tip',0,.05,-.186,.0098,.03);c('dark',0,.05,-.2015,.0058,.001);b('dark',0,.0105,-.12,.022,.008,.05);
-    for(const s of[-1,1]){b('dark',s*.0085,.0715,.026,.007,.011,.009,'bolt');b('white',s*.0085,.0735,.0312,.0028,.0028,.001,'bolt')}b('dark',0,.0715,-.15,.0042,.011,.008,'bolt');b('white',0,.0735,-.1455,.0026,.0026,.001,'bolt');
-    guard(-.004,-.002,.066);for(const s of[-1,1])cy('mid',s*.0145,.012,-.035,.003,.002,'x');b('dark',-.0148,.024,-.012,.003,.006,.024);ex('poly',[[.018,-.108],[.07,-.101],[.072,-.111],[.018,-.119]],.031,.003,'mag');b('mid',0,-.06,.034,.018,.09,.03,'mag',.13);
-    label(-.0152,.05,-.055,.05);const lp=torch(0,-.007,-.118,.82,0,.012);
-    u={muzzle:V(0,.05,-.21),fore:V(-.012,-.062,.012),magP:V(0,-.13,.045),sight:.0755,ez:-.38,lp}}
+  if(i===4){ // pistola: armação com rabeta, punho inclinado com placas, ferrolho chanfrado e trilho
+    ex('olive',[[.05,.0325],[-.15,.0325],[-.153,.006],[-.146,.002],[-.066,.002],[.0,.0],[.004,-.02],[.0125,-.06],[.0245,-.114],[.0765,-.112],[.064,-.055],[.0535,-.02],[.0545,-.008],[.069,.004],[.07,.012],[.06,.02]],.029,.006);
+    for(const s of[-1,1]){ex('poly',[[.012,-.022],[.047,-.022],[.057,-.06],[.067,-.1],[.03,-.102],[.02,-.06]],.004,.005,'body',s*.0142,.0012);for(let k=0;k<7;k++)b('dark',s*.0163,-.034-k*.0095,.033+k*.0021,.001,.0035,.026)}
+    for(let k=0;k<5;k++)b('dark',0,-.036-k*.013,.0065+k*.00285,.02,.004,.003);
+    ex('dark',[[.062,.03],[.064,.062],[.056,.073],[-.15,.073],[-.166,.064],[-.168,.03]],.032,.006,'bolt',0,.0065);
+    for(const s of[-1,1]){for(let k=0;k<6;k++)b('poly',s*.0156,.049,.05-k*.0078,.0016,.03,.0036,'bolt',-.22);for(let k=0;k<4;k++)b('poly',s*.0156,.049,-.122-k*.0078,.0016,.026,.0036,'bolt',-.22);b('mid',s*.0156,.0335,-.055,.0012,.0016,.2,'bolt')}
+    b('mid',.0095,.0665,-.05,.0135,.0135,.046,'bolt');b('dark',.0165,.0605,-.021,.0016,.005,.014,'bolt');b('mid',0,.05,.0635,.016,.026,.003,'bolt');b('dark',0,.044,.0655,.007,.009,.003,'bolt');
+    c('mid',0,.052,-.169,.0098,.008);c('dark',0,.052,-.176,.0085,.014);c('tip',0,.052,-.192,.0115,.026);c('dark',0,.052,-.2055,.0065,.001);c('mid',0,.036,-.1675,.0045,.005);
+    for(const s of[-1,1]){b('dark',s*.0092,.0775,.044,.0082,.012,.011,'bolt');b('white',s*.0092,.079,.05,.0032,.0032,.001,'bolt')}b('dark',0,.0775,-.148,.0046,.012,.01,'bolt');b('white',0,.079,-.1425,.003,.003,.001,'bolt');
+    for(let k=0;k<3;k++)b('dark',0,.0015,-.088-k*.02,.022,.007,.012);
+    guard(-.001,.003,.068);for(const s of[-1,1]){screw(s*.0142,.014,-.03);screw(s*.0142,.014,.03,.0034)}b('dark',-.0152,.0235,-.002,.003,.006,.03);b('dark',-.0152,.0225,.045,.003,.0075,.013);b('mid',-.0152,-.012,.007,.003,.008,.009);
+    ex('dark',[[.021,-.11],[.08,-.108],[.0835,-.121],[.016,-.1235]],.034,.004,'mag');b('mid',0,-.062,.0415,.018,.1,.03,'mag',-.22);
+    label(-.0162,.052,-.05,.056);const lp=torch(0,-.0115,-.118,.82,0,.012);
+    u={muzzle:V(0,.052,-.212),fore:V(-.012,-.062,.012),magP:V(0,-.135,.05),sight:.081,ez:-.38,lp}}
   if(i===5){ // faca na direita, lanterna na esquerda
     ex('poly',[[.062,-.013],[.066,.012],[-.045,.016],[-.045,-.013]],.024,.009,'bolt');for(let k=0;k<5;k++)b('dark',0,.0015,.045-k*.02,.0255,.03,.004,'bolt');b('dark',0,.002,-.052,.02,.056,.011,'bolt');b('mid',0,0,.069,.02,.022,.008,'bolt');
     ex('mid',[[-.056,-.015],[-.056,.019],[-.19,.02],[-.262,-.004],[-.225,-.015]],.0055,.004,'bolt');b('dark',0,.0125,-.125,.0062,.0035,.1,'bolt');for(let k=0;k<6;k++)b('mid',0,.0205,-.075-k*.012,.005,.005,.005,'bolt',.78);
@@ -631,29 +637,38 @@ const HOLD=[
  {R:{c:[0,-.055,.041],t:-.28,rx:.016,rz:.027,g:[.002,-.018,-.037]},L:{bar:1,c:[0,.03,-.262],rx:.024,ry:.034}},
  {R:{c:[0,-.05,.074],t:-.75,rx:.016,rz:.027,g:[.002,-.022,-.018]},L:{bar:1,c:[0,.015,-.35],rx:.029,ry:.026}},
  {R:{c:[0,-.068,.073],t:-.2,rx:.022,rz:.027,g:[.002,-.03,-.022]},L:{bar:1,c:[0,.015,-.275],rx:.023,ry:.028}},
- {R:{c:[0,-.036,.031],t:-.2,rx:.014,rz:.023,g:[.002,-.018,-.036]},L:{m:1,c:[0,-.046,.028],t:-.2,rx:.036,rz:.042}},
+ {R:{p:1,c:[0,-.045,.034],t:-.21},L:{p:2,c:[0,-.052,.034],t:-.21}}, // pistola: mãos próprias, uma por cima da outra
  {R:{c:[0,.001,-.002],t:-PI/2,rx:.0125,rz:.0145,w:-.046},L:{bar:1,c:[-.3,.035,-.04],rx:.016,ry:.016}},
  {R:{c:[0,.012,-.012],t:-.1,f:.34,rx:.034,rz:.034,b:.014},L:{bar:1,c:[-.3,.035,-.04],rx:.016,ry:.016}},
  {R:{c:[0,.012,-.012],t:-.1,f:.34,rx:.0255,rz:.0255},L:{bar:1,c:[-.3,.035,-.04],rx:.016,ry:.016}}];
 const GORDA=1.24; // mão gordinha do boneco: aumenta a mão toda sem mudar o que ela segura
-function handGeo(h){const k=GORDA,o={...h};for(const n of['rx','ry','rz','w','b'])if(o[n])o[n]/=k;if(o.g)o.g=o.g.map(v=>v/k);o.c=[0,0,0];const m=maoGeo(o);m.G.scale(k,k,k);m.G.translate(...h.c);for(const v of[m.W,m.D])v.multiplyScalar(k).add(V(...h.c));return m}
+function handGeo(h){if(h.p)return maoGeo(h);const k=GORDA,o={...h};for(const n of['rx','ry','rz','w','b'])if(o[n])o[n]/=k;if(o.g)o.g=o.g.map(v=>v/k);o.c=[0,0,0];const m=maoGeo(o);m.G.scale(k,k,k);m.G.translate(...h.c);for(const v of[m.W,m.D])v.multiplyScalar(k).add(V(...h.c));return m}
 function maoGeo(h){ // palma, quatro dedos com três juntas e polegar
-  const q=new T.Quaternion().setFromEuler(new T.Euler(h.t||0,h.f||0,0,'XYZ')),C=V(...h.c),m=h.m?-1:1,at=(x,y,z)=>V(x*m,y,z).applyQuaternion(q).add(C),L=[],Q=new T.Quaternion();
+  const q=new T.Quaternion().setFromEuler(new T.Euler(h.t||0,h.f||0,0,'XYZ')),C=V(...h.c),at=(x,y,z)=>V(x,y,z).applyQuaternion(q).add(C),L=[],Q=new T.Quaternion();
   const put=g=>{L.push(g)},joint=(a,r)=>{const g=new T.SphereGeometry(r,10,8);g.translate(a.x,a.y,a.z);put(g)};
   const bone=(P,R)=>P.forEach((b,i)=>{joint(b,R[i]);if(!i)return;const a=P[i-1],d=b.clone().sub(a),l=d.length(),g=new T.CylinderGeometry(R[i],R[i-1],l,10,1,true);g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(Q.setFromUnitVectors(UP,d.divideScalar(l||1))));g.translate((a.x+b.x)/2,(a.y+b.y)/2,(a.z+b.z)/2);put(g)});
   const F=[.0084,.008,.0074,.0066],Y=[.0245,.0082,-.0081,-.0238],{rx,rz,ry}=h;let W,D; // medidas de mão real: palma 1,5x o pulso, dedo 1/3 do pulso
   const palma=(p,sx,sy,sz)=>{const g=new T.SphereGeometry(1,16,12);g.scale(sx,sy,sz);g.applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(q));g.translate(p.x,p.y,p.z);put(g)}; // carne da palma, para não sobrar vão entre os ossos
-  if(h.bar){W=at(-rx-.016,-ry-.026,.064);D=at(-rx*.3,-ry-.008,-.004); // mão por baixo do cano: palma encostada, dedos sobem pela direita e o polegar deita para a frente na esquerda
+  const G4=GORDA,FR=F.map(v=>v*G4),zc=y=>.026-.22*(y+.012); // punho da pistola: meio do cabo em cada altura
+  if(h.p===1){W=V(.029,-.05,.103);D=V(.015,-.044,.06); // direita: palma atrás do cabo, três dedos fecham pela frente, indicador no gatilho
+    [-.02,-.0405,-.06,-.078].forEach((y,i)=>{const z=zc(y),K=V(.0262,i?y:-.013,z-.002);bone([W.clone().lerp(K,.3),K],[.0165,.0128]);
+      bone(i?[K,V(.0205,y,z-.034),V(-.012,y-.001,z-.0335),V(-.0245,y-.001,z-(i===3?.014:.009))]:[K,V(.0262,-.009,-.012),V(.0135,-.0095,-.0335),V(-.002,-.01,-.0365)],FR)});
+    palma(V(.0165,-.046,.06),.0165,.041,.027);palma(V(.0065,-.054,.071),.0255,.044,.0185);
+    bone([V(.019,-.026,.08),V(.004,-.006,.0655),V(-.0225,.0055,.042),V(-.0243,.0105,.0175)],[.0155,.0122,.0102,.009])}
+  else if(h.p===2){W=V(-.05,-.074,.082);D=V(-.031,-.052,.04); // esquerda: tapa o vão do cabo e abraça os dedos da outra mão
+    [-.0475,-.0665,-.085,-.102].forEach((y,i)=>{const z=zc(y),K=V(-.0375,y+.004,z-.018);bone([W.clone().lerp(K,.3),K],[.0165,.0128]);bone([K,V(-.03,y,z-.05),V(.007,y-.001,z-.0545),V(.0345,y-.001,z-(i===3?.042:.034))],FR)});
+    palma(V(-.0295,-.052,.048),.0195,.04,.033);
+    bone([V(-.037,-.044,.056),V(-.0335,-.021,.03),V(-.0262,-.0085,.002),V(-.0238,-.001,-.018)],[.0165,.0125,.0102,.009])}
+  else if(h.bar){W=at(-rx-.016,-ry-.026,.064);D=at(-rx*.3,-ry-.008,-.004); // mão por baixo do cano: palma encostada, dedos sobem pela direita e o polegar deita para a frente na esquerda
     [...Y].map(y=>-y).forEach((z,i)=>{const s=i===3?.8:1,K=at(-rx*.1,-ry-.0078,z);bone([W.clone().lerp(K,.35),K],[.0125,.0102]);bone([K,at(rx*.85,-ry*.9-.0045,z-.001),at(rx+.0052,-ry*.1,z-.002),at(rx+.0036,ry*.45*s,z-.003)],F)});
     palma(at(-rx*.35-.002,-ry-.0085,.006),rx*.8+.012,.0125,.034);bone([W,at(-rx*.8-.004,-ry-.007,.026)],[.0195,.0185]);
     bone([at(-rx*.85-.005,-ry*.9-.004,.026),at(-rx-.0068,-ry*.42-.002,.006),at(-rx-.0058,-ry*.12-.001,-.0125)],[.0158,.0122,.0104])}
   else{const kz=-rz*.35-.003;W=at(rx+.004,h.w||-.026,kz+.072);D=at(rx+.004,h.w?h.w*.25:0,kz+.012);Y.forEach((y,i)=>{const s=i===3?.8:1,z=h.b?Math.sqrt(max(.25,1-((y-h.b)/rx)**2)):1,K=at(rx*z+.0098,y,kz);bone([W.clone().lerp(K,.28),K],[.0128,.0104]);
       if(!i&&h.g){const g=V(...h.g),k=at(rx+.0088,y+.007,-rz-.006);bone([K,k,g.clone().lerp(k,.4).add(V(.006,0,0)),g],F)}
       else bone([K,at(rx*.6*z+.003,y,-rz*z-.0078),at(-rx*z-.0066,y-.001,-rz*.7*z-.002),at(-rx*z-.0068,y-.001,rz*.1*s*z)],F)});
-    bone([W,at(rx*.6+.004,.002,rz*.7+.012)],[.0195,.0145]);if(h.m)bone([at(rx+.004,.012,rz+.012),at(rx+.0085,.026,rz*.3),at(rx+.0075,.031,-rz*.55),at(rx+.004,.032,-rz*1.05)],[.0125,.0104,.0088,.0074]); // na pistola os dois polegares apontam para a frente
-    else if(h.f)bone([at(rx*.75+.005,.006,rz+.014),at(rx*.42,.02,rz+.0075),at(-rx*.28,.0265,rz*.88+.0075)],[.0122,.0098,.0078]);
+    bone([W,at(rx*.6+.004,.002,rz*.7+.012)],[.0195,.0145]);if(h.f)bone([at(rx*.75+.005,.006,rz+.014),at(rx*.42,.02,rz+.0075),at(-rx*.28,.0265,rz*.88+.0075)],[.0122,.0098,.0078]);
     else bone([at(rx*.7+.005,.008,rz+.018),at(-rx*.1,.0245,rz+.0105),at(-rx*.95-.0068,.0275,rz*.45),at(-rx-.0072,.029,-rz*.25)],[.0122,.0102,.0086,.0074]);
-    if(h.g||h.m)joint(at(rx*.5,-.012,rz+.004),.0155)}
+    if(h.g)joint(at(rx*.5,-.012,rz+.004),.0155)}
   const G=fuse(L,[['position',3],['normal',3]]);
   return{G,W,D}}
 function buildGun(i){const D=GUNGEO[i]=GUNGEO[i]||gunParts(i),g=new T.Group(),mag=new T.Group(),bolt=new T.Group(),lamp=new T.Group(),lens=new T.Group();lamp.add(lens);g.add(mag,bolt,lamp);
