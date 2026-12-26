@@ -932,7 +932,7 @@ const CORONHA=[.33,.318,.32,.336]; // tamanho da coronha no corpo
 const CURTA=new Map();function curta(g,i){const k0=.13,z1=[.325,.308,.321,.36][i],k=(CORONHA[i]/(i<2?1.32:1.25)-k0)/(z1-k0);for(const o of g.children){const u=o.userData;if(!u.B)continue;let G=CURTA.get(u.B);if(!G){G=u.B.clone();const P=G.attributes.position;for(let j=0;j<P.count;j++){const z=P.getZ(j);if(z>k0)P.setZ(j,k0+(z-k0)*k)}G.computeBoundingSphere();CURTA.set(u.B,G)}u.B=o.geometry=G}}
  // do cabo até o fim da coronha, no tamanho do boneco
 const POSTO=[[[-.01,.093,-.06,-.7],[-.01,.095,-.055,-.72],[-.01,.096,-.06,-.76],[-.01,.082,-.049,-.63],[.033,.493,-.045,-.366]],[[-.01,.068,-.06,-.58],[-.01,.073,-.05,-.65],[-.01,.075,-.06,-.6],[-.01,.063,-.044,-.4],[.034,.51,-.045,-.36]]]; // fuzis: onde a coronha encosta, a partir do ombro [direita, frente, altura, giro do peito]; pistola: a partir do pescoço
-const CORRE=[[[-.135,.036,-.088,.67,-.22],[-.106,.031,-.102,.65,-.25],[-.083,.016,-.056,.64,-.16],[-.132,.018,-.083,.72,-.285],[-.042,-.055,-.089,.2,-.095]],[[-.09,-.005,-.06,.515,-.093],[-.069,.014,-.074,.54,-.14],[-.086,-.02,-.038,.63,-.076],[-.119,-.034,-.057,.61,-.13],[.013,-.065,-.098,.2,-.156]]]; // correndo: quanto muda [direita, frente, altura, giro, inclinação]
+const CORRE=[[[-.179,-.072,-.058,.86,-.123],[-.175,-.058,-.079,.85,-.17],[-.166,-.072,-.037,.88,-.084],[-.183,-.066,-.048,.875,-.19],[-.042,-.055,-.089,.2,-.095]],[[-.127,-.058,-.043,.63,-.053],[-.115,-.038,-.059,.69,-.1],[-.116,-.068,-.012,.76,-.02],[-.148,-.07,-.042,.69,-.1],[.013,-.065,-.098,.2,-.156]]]; // correndo: quanto muda [direita, frente, altura, giro, inclinação]
 const CART=[[-.079,.229,-.242,-.178,1.008,-.053],[-.065,.24,-.243,-.2,1.005,-.021],[-.055,.218,-.229,-.17,1.066,-.09],[-.081,.233,-.232,-.254,.997,-.071],[.233,.204,.009,.862,-.484,.105],[.222,.274,-.245,.12,-.05,0],[.215,.273,-.22,-.39,-.04,0]]; // menu: onde fica cada arma [direita, frente, altura, giros], achado procurando os dois punhos retos, sem encostar no corpo
 const HOLD=[
  {R:{c:[0,-.055,.041],t:-.28,rx:.016,rz:.025,g:[-.004,-.0205,-.0485]},L:{bar:1,c:[0,.024,-.272],rx:.0235,ry:.0265},M:{m:1,c:[0,-.128,-.172],t:.46,rx:.0135,rz:.0245}},
@@ -1186,7 +1186,7 @@ function ondula(m,x,t,vel,capa){const g=m.geometry,P=g.attributes.position,A=P.a
   for(let i=0;i<P.count;i++){const j=i*3,u=(b.y1-b[j+1])/H,w=u*u*(1.6-.6*u),a=b.a[i],sx=sin(a),cz=cos(a);if(capa){const o=sin(t*9-u*7+b[j]*9)*(.012+.05*v)*w;A[j]=b[j]+L.x*w+sin(t*6.3-u*5)*.02*v*w;A[j+1]=b[j+1]+l*w*.3;A[j+2]=b[j+2]+max(-.01,L.z*w+o+.01*w)}
     else{const e=sx*L.x+cz*L.z,k=e<0?.22:1,o=(sin(a*5+t*8.5)*(.004+.02*v)+max(0,-L.y)*.5+l*.12)*w;A[j]=b[j]+L.x*w*k+sx*o;A[j+1]=b[j+1]+(l*.35*(e>0?1:.3)-L.y*.4)*w;A[j+2]=b[j+2]+L.z*w*k+cz*o}}
   P.needsUpdate=true}
-const _q2=new T.Quaternion(),_q3=new T.Quaternion(),_e1=new T.Euler(),_up=V(),_pa=V(),_pb=V(),_bx=V(),_by=V(),_bz=V(),_bm=new T.Matrix4();
+const _n5=V(),_q2=new T.Quaternion(),_q3=new T.Quaternion(),_e1=new T.Euler(),_up=V(),_pa=V(),_pb=V(),_bx=V(),_by=V(),_bz=V(),_bm=new T.Matrix4();
 class Stick{
   constructor(color){
     this.g=new T.Group();scene.add(this.g);this.cor=color;const add=(geo,m,par=this.g)=>{const o=new T.Mesh(geo,m);o.castShadow=true;par.add(o);return o};
@@ -1254,26 +1254,28 @@ class Stick{
     if(dt>0){const vy=(e.pos.y-S.p.y)/dt;if(S.vy<-2.6&&vy>-.8)S.qv+=min(4.6,-S.vy*.62);S.vy=S.vy*.4+vy*.6;S.t=t;S.p.copy(e.pos);
       const a=1-exp(-dt*7);S.v.x+=(e.vel.x-S.v.x)*a;S.v.z+=(e.vel.z-S.v.z)*a;const b=1-exp(-dt*14);S.l.x+=(clamp((e.vel.x-S.v.x)*.045,-.1,.1)-S.l.x)*b;S.l.z+=(clamp((e.vel.z-S.v.z)*.045,-.1,.1)-S.l.z)*b;
       for(let n=3,h=dt/3;n--;){S.rv+=(-S.r*300-S.rv*19)*h;S.r+=S.rv*h;S.qv+=(-S.q*170-S.qv*17)*h;S.q+=S.qv*h}}
-    o.r=clamp(S.r,-.4,2.4);o.v=S.rv*.05;o.q=clamp(S.q,-.05,.2);o.g=sin(e.phase)*.1*amp;o.t.set(S.l.x+e.vel.x*.011,0,S.l.z+e.vel.z*.011).addScaledVector(aim,-.045*o.r);o.b.copy(S.l).multiplyScalar(-.25);o.c.copy(S.l).multiplyScalar(-.18).addScaledVector(aim,-.02*o.r);return o}
+    o.r=clamp(S.r,-.4,2.4);o.v=S.rv*.05;o.q=clamp(S.q,-.05,.2);o.g=sin(e.phase)*.1*amp;o.t.set(S.l.x+e.vel.x*.011,0,S.l.z+e.vel.z*.011).addScaledVector(aim,-.045*o.r);o.c.copy(S.l).multiplyScalar(-.18).addScaledVector(aim,-.02*o.r);return o}
   pose(e,t){
     const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,pv=clamp(e.pitch,-1.15,1.15)*(e.gun>=5?.5:1),aim=dirOf(e.yaw,pv),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;const D=this.med;this.tw=e.solto||e.cartaz?0:e.gun<5?POSTO[this.fem?1:0][e.gun][3]:.15;
     const pt=clamp(t-(this.pt??t),0,.05),S1=e.solto||e.cartaz?0:1,mvf=sp>.2?(e.vel.x*f.x+e.vel.z*f.z)/sp:0,Fe=this.fem;this.pt=t;this.cr=(this.cr||0)+((e.ground&&!(e.slide>0)?clamp((sp-3.4)/2.4,0,1)*clamp(mvf*1.6-.2,0,1)*(1-k)*S1:0)-(this.cr||0))*(1-exp(-pt*10));const cr=this.cr,sF=sin(e.phase); // cr: o quanto está correndo para a frente
-    this.hw=cr*sF*(Fe?-.2:-.12);this.tw+=cr*sF*(Fe?.1:.17);
+    this.hw=cr*sF*(Fe?-.2:-.12);if(e.gun<4)this.tw*=1-.45*max(cr,.6*amp*S1);this.tw+=cr*sF*(Fe?.1:.17);
     const at=(x,y,z)=>p.clone().addScaledVector(r,x).addScaledVector(f,z).setY(p.y+y);
     const res=sin(e.rp&&!e.cartaz?e.rp:t*2.2)*(.008+.011*(e.fol||0)),bob=abs(sin(e.phase))*.04*amp+res*.4,P={};
     const F=this.fis(e,t,aim,r,f,amp);this.tw+=F.g;
-    P.hip=at(sin(e.phase)*.03*amp,.915-.42*k+bob-F.q*.8,-.05*k).add(F.b);P.neck=at(-sin(e.phase)*.012*amp,1.46-.5*k+bob+res-F.q,(e.solto?-.03:.06)+.1*k+.03*amp*(1-cr)).add(F.t.multiplyScalar(1-.55*cr));
-    if(cr>.01){const pulo=(abs(cos(e.phase+.5))-.6)*(Fe?.035:.05),a=Fe?.1:.17,h=at(-cos(e.phase)*(Fe?.032:.014),(Fe?.885:.872)+pulo,.05).add(F.b),n=h.clone().addScaledVector(UP,.545*cos(a)).addScaledVector(f,.545*sin(a)).addScaledVector(r,cos(e.phase)*(Fe?.022:-.012));P.hip.lerp(h,cr);P.neck.lerp(n,cr)} // o corpo inteiro inclina junto a partir do quadril, em vez de só o tronco
+    P.hip=at(sin(e.phase)*.03*amp,.915-.42*k+bob-F.q*.8,(e.solto||e.cartaz?0:.02*(1-k))-.05*k).add(F.b);P.neck=at(-sin(e.phase)*.012*amp,1.46-.5*k+bob+res-F.q,(e.solto?-.03:.045-.015*amp*(1-k))+.1*k).add(F.t.multiplyScalar(1-.55*cr));
+    if(cr>.01){const pulo=(abs(cos(e.phase+.5))-.6)*(Fe?.035:.05),a=Fe?.09:.14,h=at(-cos(e.phase)*(Fe?.032:.014),(Fe?.885:.872)+pulo,.05).add(F.b),n=h.clone().addScaledVector(UP,.545*cos(a)).addScaledVector(f,.545*sin(a)).addScaledVector(r,cos(e.phase)*(Fe?.022:-.012));P.hip.lerp(h,cr);P.neck.lerp(n,cr)} // o corpo inteiro inclina junto a partir do quadril, em vez de só o tronco
     const olha=e.solto||e.cartaz?0:clamp(e.pitch,-1.4,1.4),curv=max(0,-olha)*.3-max(0,olha)*.12,cab=olha<0?olha*.5:olha*.6; // baixo: o tronco curva para a frente, o quadril vai um pouco para trás e só então a cabeça desce
-    if(curv){const n=P.neck.clone().sub(P.hip);n.applyAxisAngle(r,-curv);P.hip.addScaledVector(f,-.12*curv);P.neck.copy(P.hip).add(n)}
+    if(curv){const n=P.neck.clone().sub(P.hip);n.applyAxisAngle(r,-curv*(1-.5*amp));P.hip.addScaledVector(f,-.12*curv*(1-amp));P.neck.copy(P.hip).add(n)}
     P.head=P.neck.clone().addScaledVector(UP,.21*cos(cab*.7)).addScaledVector(f,.03-.2*sin(cab*.7)).add(F.c);P.top=P.head;
+    const LI=_n5.copy(P.neck).sub(P.hip).setY(0).multiplyScalar(amp*(1-k)*S1*(e.ground?1:0)); // andando ou correndo o corpo é uma linha só, do pé ao pescoço: o quadril vai junto com o tronco e os pés empurram de trás
+    if(LI.lengthSq()>1e-6){const m=LI.length();if(m>.13)LI.multiplyScalar(.13/m);P.hip.addScaledVector(LI,.55);P.neck.addScaledVector(LI,.3);P.head.addScaledVector(LI,.3);LI.multiplyScalar(-.75)}
     const mv=sp>.2?V(e.vel.x/sp,0,e.vel.z/sp):f;
     for(const s of[-1,1]){const q=e.phase+(s>0?0:PI),n=s>0?'R':'L',base=e.solto||e.cartaz?at(s*(D.q+.045),0,.02):at(s*(D.q+.035),0,s*-.09-(s>0?.12*k:-.2*k));
       const lift=e.ground?max(0,cos(q))*.2*amp:.22+s*.07;
-      P['f'+n]=base.addScaledVector(mv,sin(q)*.4*amp).setY(p.y+.045+lift);P['t'+n]=P['f'+n].clone().addScaledVector(f,.13).addScaledVector(r,s*.03);
+      P['f'+n]=base.add(LI).addScaledVector(mv,sin(q)*.4*amp).setY(p.y+.045+lift);P['t'+n]=P['f'+n].clone().addScaledVector(f,.13).addScaledVector(r,s*.03);
       if(cr>.01){ // passada de corrida: apoia, empurra atrás, o calcanhar sobe e o joelho puxa na frente. Mulher: pés quase na mesma linha e calcanhar mais alto; homem: base aberta e joelho mais alto
         const c=((q+PI/2)/(2*PI)%1+1)%1,A=Fe?.36:.4,z=.05+(-cos(c*2*PI))*A,ar=c<.5?c*2:0,L=Fe?.36:.27,J=Fe?.15:.22,y=ar?sin(PI*Math.pow(ar,.62))*L*(1-ar)+sin(PI*Math.pow(ar,1.5))*J:0,po=c<.5?1.15*sin(PI*Math.pow(ar,.5))*(1-ar)+.5*(1-suave(ar*3))-.25*suave((ar-.6)/.4):-.25*(1-suave((c-.5)*6))+.5*suave((c-.78)/.22),calc=max(0,po)*.1*(c>=.5||ar<.3?1:0);
-        const F1=at(s*(Fe?.045:D.q-.004),.045+y+calc,z),T1=F1.clone().addScaledVector(f,.13*cos(po)).addScaledVector(UP,-.13*sin(po)).addScaledVector(r,s*(Fe?.004:.022));P['f'+n].lerp(F1,cr);P['t'+n].lerp(T1,cr)}}
+        const F1=at(s*(Fe?.045:D.q-.004),.045+y+calc,z).add(LI),T1=F1.clone().addScaledVector(f,.13*cos(po)).addScaledVector(UP,-.13*sin(po)).addScaledVector(r,s*(Fe?.004:.022));P['f'+n].lerp(F1,cr);P['t'+n].lerp(T1,cr)}}
     if(e.slide>0){const q=min(1,e.slide*5,(SLIDE-e.slide)*8+.2);P.hip.lerp(at(0,.3,-.1),q);P.neck.lerp(at(0,.82,-.3),q);P.head.copy(P.neck).addScaledVector(UP,.21).addScaledVector(f,.04);
       P.fR.lerp(at(.1,.08,.82),q);P.tR.copy(P.fR).addScaledVector(UP,.13);P.fL.lerp(at(-.16,.05,.3),q);P.tL.copy(P.fL).addScaledVector(f,.13);}
     if(e.fl>0){P.hip.addScaledVector(e.fd,.07*e.fl);P.neck.addScaledVector(e.fd,.19*e.fl);P.head.addScaledVector(e.fd,.29*e.fl)}
