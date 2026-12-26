@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Duelo Palito</title>
-<meta name="claude:search" content="Jogo de tiro 3D em primeira pessoa, 1 contra 1, entre bonecos palito, homem e mulher, numa arena de airsoft ou numa casa abandonada escura. O jogador enfrenta um robô ou outra pessoa online, escolhe entre cinco armas, leva faca e granadas, e vence quem fizer 5 pontos. Joga no computador ou no celular na horizontal, de dia ou de noite com lanterna. FPS, shooter, x1, multiplayer, stickman.">
+<meta name="claude:search" content="Jogo de tiro 3D em primeira pessoa, 1 contra 1, entre bonecos palito, homem e mulher, numa arena de airsoft ou numa casa abandonada, de dia ou no escuro. O jogador enfrenta um robô ou outra pessoa online, escolhe entre cinco armas, leva faca e granadas, e vence quem fizer 5 pontos. Joga no computador ou no celular na horizontal, de dia ou de noite com lanterna. FPS, shooter, x1, multiplayer, stickman.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Semi+Condensed:wght@500;700&display=swap">
 <style>
@@ -46,7 +46,7 @@ h1,h2,.big{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;lin
 .x{width:46px;height:46px;font:700 26px/1 sans-serif}
 .in{padding:clamp(10px,3cqh,20px) 20px;display:flex;flex-direction:column;gap:clamp(8px,2.6cqh,18px)}
 .in h3{font-size:16px;margin-bottom:5px}
-.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two,.three{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.four .opt{padding:8px 10px}
 .opt{min-height:56px;padding:8px 14px;text-align:left;background:#ece2cc;line-height:1.2}
 .opt b{display:block;font-size:18px}.opt span{font-size:14px}
 .opt[aria-pressed=true]{background:var(--ink);color:var(--paper)}
@@ -194,7 +194,7 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px
     <div class="in"><div id="slots"></div></div></div></div>
   <div class="win" id="wMatch" hidden><div class="box sm"><header><h2>Partida</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><div><h3>Adversário</h3><div class="three" id="diff"><button class="opt" data-v="0"><b>Fácil</b><span>Erra bastante</span></button><button class="opt" data-v="1"><b>Normal</b><span>Briga justa</span></button><button class="opt" data-v="2"><b>Difícil</b><span>Rápido e certeiro</span></button></div></div>
-    <div><h3>Mapa</h3><div class="three" id="time"><button class="opt" data-v="0"><b>Arena de dia</b><span>Sol e céu aberto</span></button><button class="opt" data-v="1"><b>Arena de noite</b><span>Breu, só lanterna</span></button><button class="opt" data-v="2"><b>Casa abandonada</b><span>Escura e cheia de cantos</span></button></div></div></div></div></div>
+    <div><h3>Mapa</h3><div class="four" id="time"><button class="opt" data-v="0"><b>Arena de dia</b><span>Sol e céu aberto</span></button><button class="opt" data-v="1"><b>Arena de noite</b><span>Breu, só lanterna</span></button><button class="opt" data-v="3"><b>Casa de dia</b><span>Sol pelas janelas</span></button><button class="opt" data-v="2"><b>Casa de noite</b><span>Assombrada</span></button></div></div></div></div></div>
   <div class="win" id="wNet" hidden><div class="box sm"><header><h2>Jogar online</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><p id="netT" role="status"></p><div id="netShare" hidden><a class="nb" id="netWa" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="nb" id="netCopy">Copiar link</button></div><button class="nb" id="netGo" hidden>Entrar na sala</button><ol id="netL"><li>Cada um abre este mesmo link no seu aparelho, com a conta do Claude.</li><li>Os dois tocam em <b>Jogar online</b>.</li><li>A partida começa sozinha quando o jogo achar vocês dois.</li></ol><p id="netN"></p></div></div></div>
   <div id="netMsg" role="status" hidden></div>
@@ -396,7 +396,7 @@ container(0,0,6.4,2.5,'blue');container(0,0,3.6,2.3,'red',1.9,2.7);bunting(3.4,4
 for(const s of[-1,1]){box('ply',0,s*(HZ+.15),HX*2+.6,.3,4.2);box('ply',s*(HX+.15),0,.3,HZ*2,4.2);
   box('wood',0,s*(HZ+.15),HX*2+.7,.4,.14,4.2,false);box('wood',s*(HX+.15),0,.4,HZ*2,.14,4.2,false)}
 {const g=new T.PlaneGeometry(170,170);g.rotateX(-PI/2);const u=g.attributes.uv;for(let i=0;i<4;i++)u.setXY(i,u.getX(i)*34,u.getY(i)*34);push('dirt',g,0,0,0)}
-const arena=new T.Group(),casa=new T.Group();scene.add(arena,casa);casa.visible=false;
+const arena=new T.Group(),casa=new T.Group();scene.add(arena,casa);casa.visible=false;const raios=new T.Group();raios.visible=false;casa.add(raios);
 function bake(to){for(const m in geo){ // junta tudo por material: poucas chamadas de desenho
   const B=fuse(geo[m],[['position',3],['normal',3],['uv',2],['color',3]]);
   const x=new T.Mesh(B,M[m]);x.castShadow=!/^(dirt|piso|forro|pane)$/.test(m);x.receiveShadow=true;x.matrixAutoUpdate=false;to.add(x);delete geo[m]}}
@@ -429,7 +429,7 @@ function paints(){paint('SAIA',-6.4,1.7,-2.86,0,2,'#8e1c14',casa);paint('SAIA',6
 (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('104px "Saira Stencil One"'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(paints,paints);
 
 /* ---------- casa abandonada: metade definida, a outra girada ---------- */
-const MAPS=[{g:arena,b:[...boxes],hx:HX,hz:HZ,bx:13,bz:14,sx:2.5,sz:20}],latasCasa=[];
+const MAPS=[{g:arena,b:[...boxes],hx:HX,hz:HZ,bx:13,bz:14,sx:2.5,sz:20}],latasCasa=[],JAN=[];
 { boxes.length=0;const CX=11,CZ=15,CH=3,DW=1.5,DH=2.15;
   for(const s of[1,-1]){const pap=s>0?'papA':'papB',B=(m,x,z,w,d,h,y=0,so=true)=>box(m,x*s,z*s,w,d,h,y,so);
     const wallL=(ax,c,a,b,doors)=>{const Q=(m,u,L,th,h,y,so)=>ax==='x'?B(m,u,c,L,th,h,y,so):B(m,c,u,th,L,h,y,so);let p=a;const seg=(p,q)=>{if(q-p>.02){Q(pap,(p+q)/2,q-p,.2,CH);Q('old',(p+q)/2,q-p,.25,.16,0,false)}};
@@ -439,7 +439,7 @@ const MAPS=[{g:arena,b:[...boxes],hx:HX,hz:HZ,bx:13,bz:14,sx:2.5,sz:20}],latasCa
     B(pap,0,CZ+.15,CX*2+.6,.3,CH);B(pap,CX+.15,0,.3,CZ*2,CH);B('old',0,CZ-.02,CX*2,.05,.16,0,false);B('old',CX-.02,0,.05,CZ*2,.16,0,false);
     const mesa=(x,z,w,d)=>{B('old',x,z,w,d,.07,.74);for(const a of[-1,1])for(const b of[-1,1])B('old',x+a*(w/2-.08),z+b*(d/2-.08),.08,.08,.74,0,false);latasCasa.push(['lata',(x+w*.28)*s,.81,z*s],['lata',(x-w*.2)*s,.81,(z+.12)*s])};
     const estante=(x,z,w,d,h=2.15)=>{B('old',x,z,w,d,h);const L=w>d;for(let y=.3;y<h-.3;y+=.44)for(const o of[-1,1])for(let k=0,n=(L?w:d)/.13|0;k<n;k++){if(random()<.3)continue;const q=-(L?w:d)/2+.1+k*.13,hh=rnd(.2,.33);B(pick(['couro','blue','dark','cone','wood']),L?x+q:x+o*(w/2+.005),L?z+o*(d/2+.005):z+q,L?.09:.05,L?.05:.09,hh,y,false)}};
-    const janela=(x,z,L)=>{const Z=(m,u,v,w,h,y,t=.05)=>L?B(m,x+u,z,w,t,h,y,false):B(m,x,z+u,t,w,h,y,false);Z('pane',0,0,1.4,1.2,1);Z('white',0,0,1.6,.1,.92,.12);Z('white',0,0,1.6,.1,2.2,.12);for(const u of[-.75,0,.75])Z('white',u,0,.08,1.3,.95,.1);
+    const janela=(x,z,L)=>{JAN.push([x*s,z*s,L?0:-Math.sign(x)*s,L?-s:0]);const Z=(m,u,v,w,h,y,t=.05)=>L?B(m,x+u,z,w,t,h,y,false):B(m,x,z+u,t,w,h,y,false);Z('pane',0,0,1.4,1.2,1);Z('white',0,0,1.6,.1,.92,.12);Z('white',0,0,1.6,.1,2.2,.12);for(const u of[-.75,0,.75])Z('white',u,0,.08,1.3,.95,.1);
       for(const[y,a]of[[1.35,.14],[1.85,-.2]]){const g=new T.BoxGeometry(L?1.9:.05,.2,L?.05:1.9);L?g.rotateZ(a):g.rotateX(a);push('old',g,(x-(L?0:.07*Math.sign(x)))*s,y,(z-(L?.07*Math.sign(z):0))*s)}};
     // cozinha
     B('white',-8.6,14.62,3.8,.75,.95);B('dark',-8.6,14.6,3.9,.8,.05,.95,false);B('white',-10.55,11,.85,.9,1.9);B('steel',-10.1,10.75,.04,.05,.7,.9,false);mesa(-7,12.3,1.7,1);janela(-7.2,14.95,true);
@@ -463,6 +463,13 @@ const MAPS=[{g:arena,b:[...boxes],hx:HX,hz:HZ,bx:13,bz:14,sx:2.5,sz:20}],latasCa
   for(const s of[1,-1])for(const[x,z,a]of[[-10.4,14.4,PI*.25],[-3.4,9.5,PI*.25],[10.5,3.7,PI*.25],[3.5,14.5,-PI*.25+PI]])pm(wg,web,x*s,2.45,z*s,a+(s<0?PI:0));
   const pg=new T.PlaneGeometry(.75,1),face=k=>new T.MeshPhongMaterial({specular:0,map:canvasTex(96,128,g=>{g.fillStyle='#3b2413';g.fillRect(0,0,96,128);g.fillStyle='#1c1712';g.fillRect(9,9,78,110);g.fillStyle='#0c0a09';g.beginPath();g.arc(48,50,20,0,7);g.fill();g.fillRect(45,68,6,50);g.strokeStyle='#0c0a09';g.lineWidth=5;g.beginPath();g.moveTo(48,80);g.lineTo(20+k*6,104);g.moveTo(48,80);g.lineTo(78,100);g.stroke();g.fillStyle='#fff';for(const e of[-8,8]){g.beginPath();g.ellipse(48+e,48,3.4,5+k*2,0,0,7);g.fill()}g.strokeStyle='#fff';g.lineWidth=2;g.beginPath();k?g.arc(48,54,9,.2,PI-.2):g.arc(48,66,7,PI+.4,-.4);g.stroke()},false)});
   const fs=[face(0),face(1)];for(const s of[1,-1]){const q=s<0?PI:0;pm(pg,fs[0],-2.38*s,1.7,4.6*s,q+PI/2);pm(pg,fs[1],.88*s,1.7,5.6*s,q-PI/2);pm(pg,fs[1],-9*s,1.75,3.12*s,q);pm(pg,fs[0],2.2*s,1.7,9.88*s,q+PI);pm(pg,fs[1],-1.9*s,1.7,10.12*s,q)}
+  // casa de dia: claridade do sol que entra pelas janelas, no ar e no chão
+  {const cruz=canvasTex(64,64,g=>{const q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'rgba(255,226,160,.95)');q.addColorStop(1,'rgba(255,226,160,.6)');g.fillStyle=q;g.fillRect(4,4,56,56);g.clearRect(30,0,4,64);g.clearRect(0,16,64,9);g.clearRect(0,40,64,9)},false),
+      ar=canvasTex(8,64,g=>{const q=g.createLinearGradient(0,0,0,64);q.addColorStop(0,'rgba(255,232,180,.4)');q.addColorStop(1,'rgba(255,232,180,.03)');g.fillStyle=q;g.fillRect(0,0,8,64)},false);
+    const G=[[],[]],quad=(k,a,b,c,d)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array([...a,...b,...c,...d]),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array([0,1,1,1,0,0,1,0]),2));g.setIndex([0,2,1,1,2,3]);G[k].push(g)};
+    for(const[x,z,nx,nz]of JAN){const P=(u,d,y)=>[x+nx*(d+.05)+nz*u,y,z+nz*(d+.05)-nx*u],a=.66,b=.82;quad(0,P(-a,.95,.024),P(a,.95,.024),P(-b,2.5,.024),P(b,2.5,.024));
+      for(const u of[-a,0,a])quad(1,P(u,0,2.15),P(u,.02,1),P(u*1.2,2.4,.03),P(u*1.2,1,.03))}
+    [cruz,ar].forEach((t,k)=>{const o=new T.Mesh(fuse(G[k],[['position',3],['uv',2]]),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,fog:false}));o.matrixAutoUpdate=false;raios.add(o)})}
   MAPS.push({g:casa,b:[...boxes],hx:CX,hz:CZ,bx:10,bz:14,sx:1.2,sz:13.3})}
 function barrelIn(x,z){barrel(x,z)}
 let MAP=MAPS[0];boxes.length=0;boxes.push(...MAP.b);
@@ -1001,19 +1008,22 @@ function setNight(v){night=v;$('stage').classList.toggle('noite',v);skyM.map=SKY
   vhemi.intensity=v?.05:.95;vsun.intensity=v?0:.9;for(const k in G)if(G[k].isMeshStandardMaterial)G[k].envMapIntensity=v?.015:.95;
   sun.visible=!v;for(const[m,e]of GLOW)m.emissive.copy(e).multiplyScalar(v?0:1);for(const l of LAMPS)l.visible=v;for(const l of spots)l.visible=v;sun.shadow.needsUpdate=true}
 let lugar=-1,flashK=0,boltT=12,boltN=0;const BLACK=new T.Color(0);
-function setPlace(v){ // 0 arena de dia, 1 arena de noite, 2 casa abandonada
-  v=v===2?2:v?1:0;const k=v===2?1:0;if(MAP!==MAPS[k]||lugar<0){MAP=MAPS[k];boxes.length=0;boxes.push(...MAP.b);grid.set(MAP.grid);arena.visible=!k;casa.visible=!!k;skyM.visible=!k;scene.background=k?BLACK:SKY;props.length=0;for(const o of PROPS){if(o.map===k)props.push(o)}resetProps();noHoles();clearNades()}
-  lugar=v;flashK=0;setNight(v>0);if(k){scene.fog.near=9;scene.fog.far=38}warm()}
+function setPlace(v){ // 0 arena de dia, 1 arena de noite, 2 casa de noite, 3 casa de dia
+  v=clamp(v|0,0,3);const k=v>1?1:0,dia=v===3;if(MAP!==MAPS[k]||lugar<0){MAP=MAPS[k];boxes.length=0;boxes.push(...MAP.b);grid.set(MAP.grid);arena.visible=!k;casa.visible=!!k;skyM.visible=!k;scene.background=k?BLACK:SKY;props.length=0;for(const o of PROPS){if(o.map===k)props.push(o)}resetProps();noHoles();clearNades()}
+  lugar=v;flashK=0;setNight(v===1||v===2);if(k&&!dia){scene.fog.near=9;scene.fog.far=38}
+  raios.visible=dia;M.pane.emissive.setRGB(...(dia?[.72,.86,.95]:[0,0,0]));sun.position.set(...(dia?[2.5,26,1.5]:[18,24,12]));
+  if(dia){hemi.intensity=1.42;hemi.color.copy(col('#fff2da'));hemi.groundColor.copy(col('#c9b598'));sun.intensity=.75;scene.fog.color.copy(col('#f3e3c3'));scene.fog.near=14;scene.fog.far=70} // luz quase a pino: sombra curta embaixo de tudo
+  warm()}
 /* prepara todos os materiais do lugar de uma vez, para a primeira explosão ou tiro não travar o jogo */
 const aquece=new T.Group();aquece.visible=false;scene.add(aquece);{const g=new T.PlaneGeometry(.1,.1);for(const m of[...Object.values(NM),new T.MeshBasicMaterial({map:smokeT,transparent:true,depthWrite:false,fog:false,opacity:0})]){const o=new T.Mesh(g,m);o.castShadow=true;aquece.add(o)}}
 function warm(){R.compile(scene,cam);R.compile(vm,vcam)}
 let heart=0,creak=3;
 function spooky(dt){ // casa: rangidos, vento, relâmpago e coração batendo quando o outro está perto
   if(MAP!==MAPS[1]||state==='menu'){flashK=0;return}
-  if((boltT-=dt)<0){boltT=rnd(16,34);boltN=.55;const w=rnd(.25,1.1);burst(70,2.6,1.5,null,'lowpass',w);burst(160,1.2,.9,null,'lowpass',w+.1);tone(55,30,2,.5,null,'sine',w)}
-  boltN=max(0,boltN-dt);flashK=boltN>0?(sin(boltN*46)>-.2?1:.15)*min(1,boltN*3):0;M.pane.emissive.setRGB(.5*flashK,.62*flashK,1*flashK);
+  if(night&&(boltT-=dt)<0){boltT=rnd(16,34);boltN=.55;const w=rnd(.25,1.1);burst(70,2.6,1.5,null,'lowpass',w);burst(160,1.2,.9,null,'lowpass',w+.1);tone(55,30,2,.5,null,'sine',w)}
+  boltN=max(0,boltN-dt);flashK=boltN>0?(sin(boltN*46)>-.2?1:.15)*min(1,boltN*3):0;if(night)M.pane.emissive.setRGB(.5*flashK,.62*flashK,1*flashK);
   if((creak-=dt)<0){creak=rnd(3,8);const p=V(rnd(-10,10),rnd(0,3),rnd(-14,14)),q=random();if(q<.5)for(let i=0;i<5;i++)tone(rnd(120,190),rnd(80,120),.07,.13,p,'sawtooth',i*rnd(.06,.09));else if(q<.8)burst(240,2.6,.16,null);else tone(1900,700,.05,.16,p)}
-  const d=me.pos.distanceTo(bot.pos);if(state==='live'&&!me.dead&&!bot.dead&&d<9&&(heart-=dt)<0){heart=.42+d*.085;const v=1.15-d*.09;tone(62,38,.13,v,null);tone(54,34,.13,v*.75,null,'sine',.15)}}
+  const d=me.pos.distanceTo(bot.pos);if(night&&state==='live'&&!me.dead&&!bot.dead&&d<9&&(heart-=dt)<0){heart=.42+d*.085;const v=1.15-d*.09;tone(62,38,.13,v,null);tone(54,34,.13,v*.75,null,'sine',.15)}}
 function toggleLamp(){if(!night||me.dead)return;lampOn[0]=!lampOn[0];click(null,0,3200)}
 let chirp=2;
 let lampK=0;
@@ -1175,11 +1185,11 @@ function finish(){state='over';release();if(document.exitPointerLock&&locked()){
   [523,659,784].forEach((f,i)=>tone(w?f:f*.6,w?f:f*.5,.3,.3,null,'triangle',i*.13))}
 function menu(){closeWin();clearNades();if(net)netLeave();state='menu';paused=false;release();$('hud').hidden=touch.hidden=$('pause').hidden=$('end').hidden=true;$('menu').hidden=false;poster()}
 function pause(v){if(!playing()||editing)return;paused=v;$('pause').hidden=!v;release();closeWin();if(v){hadLock=false;if(locked())document.exitPointerLock()}else{audio();lock()}}
-function poster(){spawn(me);spawn(bot);me.gun=opt.weapon;bot.gun=2;const c=lugar===2;me.pos.set(.62,0,c?11.1:12.7);me.yaw=PI-.42;bot.pos.set(c?2:2.15,0,c?10.4:10.6);bot.yaw=PI+.35;for(const e of[me,bot]){e.stick.show(true);e.stick.rag=null}bot.duck=.3;dressUp()}
+function poster(){spawn(me);spawn(bot);me.gun=opt.weapon;bot.gun=2;const c=lugar>1;me.pos.set(.62,0,c?11.1:12.7);me.yaw=PI-.42;bot.pos.set(c?2:2.15,0,c?10.4:10.6);bot.yaw=PI+.35;for(const e of[me,bot]){e.stick.show(true);e.stick.rag=null}bot.duck=.3;dressUp()}
 
 $('play').onclick=start;$('again').onclick=()=>net?netAgain():start();$('home').onclick=menu;$('quit').onclick=menu;$('resume').onclick=()=>pause(false);
 $('mute').onclick=()=>{opt.mute=!opt.mute;if(master)master.gain.value=opt.mute?0:.6;save();lab()};
-const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':'Som ligado';[...$('diff').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.diff));[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.night));[...$('who').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.who));$('sens').value=opt.sens;bar($('sens'));$('tChar').textContent=opt.who?'Mulher':'Homem';$('tGun').textContent=GUNS[opt.weapon].name;$('tMatch').textContent=['Fácil','Normal','Difícil'][opt.diff]+[', dia',', noite',', casa'][+opt.night||0]};
+const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':'Som ligado';[...$('diff').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.diff));[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.night));[...$('who').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.who));$('sens').value=opt.sens;bar($('sens'));$('tChar').textContent=opt.who?'Mulher':'Homem';$('tGun').textContent=GUNS[opt.weapon].name;$('tMatch').textContent=['Fácil','Normal','Difícil'][opt.diff]+[', dia',', noite',', casa à noite',', casa de dia'][+opt.night||0]};
 $('time').onclick=e=>{const b=e.target.closest('button');if(b){opt.night=+b.dataset.v;save();lab();setPlace(opt.night);poster()}};
 $('who').onclick=e=>{const b=e.target.closest('button');if(b){opt.who=+b.dataset.v;save();lab();dressUp()}};
 function dressUp(){if(net&&net.foe){me.stick.setFem(opt.who===1);bot.stick.setFem(!!net.foe.f);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(opt.who?'#f6e9dc':'#24262b'));handM.color.copy(col(opt.who?'#f3dfcd':'#4a505c'));return}me.stick.setFem(opt.who===1);bot.stick.setFem(opt.who!==1);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(opt.who?'#f6e9dc':'#24262b'));handM.color.copy(col(opt.who?'#f3dfcd':'#4a505c'))}
@@ -1249,7 +1259,7 @@ function netState(now){const n=net,o={sid:n.sid,w:n.w||null,os:n.os||null,f:opt.
 function netMatch(){closeWinQuiet();netNight();net.m++;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;net.foeN=arr(net.foe&&net.foe.nd).reduce((m,q)=>max(m,num(arr(q)[0],0,1e9)),0);start();dressUp()}
 const backWin=()=>win==='wMira'?openWin('wOpt'):closeWin(); // da mira volta para Opções
 function closeWinQuiet(){if(win){$(win).hidden=true;win=null}}
-function netNight(){const v=max(opt.night,num(net.foe.n,0,2)|0);if(v!==lugar)setPlace(v)} // se um dos dois escolher a casa (ou a noite), vale para os dois
+function netNight(){const v=max(opt.night,num(net.foe.n,0,3)|0);if(v!==lugar)setPlace(v)} // se um dos dois escolher a casa (ou a noite), vale para os dois
 function netAgain(){netMatch();netMsg('')}
 function netRound(){const n=net;n.rd++;n.go=0;n.buf=[];n.hs=[];n.sh=[];n.nd=[];n.last=null;bot.pos.set(0,0,-MAP.sz);bot.yaw=PI}
 const netSame=()=>{const g=net.foe;return g&&g.m===net.m&&g.rd===net.rd};
@@ -1282,7 +1292,7 @@ function netMove(dt){ // mostra o outro uns 100 ms atrás, ligando os pontos rec
 const ST={},st=(id,p,v)=>{if(ST[id+p]!==v){ST[id+p]=v;$(id).style[p]=v}}; // só mexe na tela quando muda
 function update(rdt){
   clock+=rdt;let dt=rdt;
-  if(state==='menu'){me.yaw=PI-.42+sin(clock*.5)*.12;me.stick.pose(me,clock);bot.stick.pose(bot,clock+1);fx(dt);const a=sin(clock*.25);cam.fov=44;cam.updateProjectionMatrix();cam.position.set(-.02+a*.18,1.16,lugar===2?14.75:16.3);cam.rotation.set(-.075,a*.04,0);lamps(rdt);return}
+  raios.children[1].visible=state!=='menu';if(state==='menu'){me.yaw=PI-.42+sin(clock*.5)*.12;me.stick.pose(me,clock);bot.stick.pose(bot,clock+1);fx(dt);const a=sin(clock*.25);cam.fov=44;cam.updateProjectionMatrix();cam.position.set(-.02+a*.18,1.16,lugar>1?14.75:16.3);cam.rotation.set(-.075,a*.04,0);lamps(rdt);return}
   if(state==='down'||state==='over'){slow+=(1-slow)*min(1,rdt*1.1);dt*=slow}
   if(state==='count'&&win==='wGun'){hold-=rdt;$('left').firstElementChild.style.width=max(0,hold/8*100)+'%';if(hold<=0)closeWin()}else timer-=rdt; // a contagem espera (até 8 s) enquanto escolhe a arma
   const live=!paused&&(state==='live'||(state==='down'&&!me.dead));
