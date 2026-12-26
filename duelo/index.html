@@ -927,12 +927,18 @@ function gunParts(i,fk=0){
 }
 const LAMPS=[];
 // onde cada mão pega: 'cabo' (dedos dão a volta no punho) ou 'barra' (mão por baixo do cano ou da lanterna)
-const CART=[[-.08,.204,-.253,-.233,1.039,-.049],[-.043,.177,-.263,-.276,1.02,-.015],[-.023,.168,-.221,-.207,1.048,-.038],[-.117,.231,-.233,-.261,1.033,-.037],[.25,.27,-.13,.66,-.36,.1],[.222,.274,-.245,.12,-.05,0],[.215,.273,-.22,-.39,-.04,0]]; // menu: onde fica cada arma [direita, frente, altura, giros], achado procurando os dois punhos retos, sem encostar no corpo
+const CORONHA=[.33,.318,.32,.336]; // tamanho da coronha no corpo
+/* na mão do boneco a coronha é mais curta: o braço dele é curto e, com a inteira, ou ela entra no ombro ou o punho quebra */
+const CURTA=new Map();function curta(g,i){const k0=.13,z1=[.325,.308,.321,.36][i],k=(CORONHA[i]/(i<2?1.32:1.25)-k0)/(z1-k0);for(const o of g.children){const u=o.userData;if(!u.B)continue;let G=CURTA.get(u.B);if(!G){G=u.B.clone();const P=G.attributes.position;for(let j=0;j<P.count;j++){const z=P.getZ(j);if(z>k0)P.setZ(j,k0+(z-k0)*k)}G.computeBoundingSphere();CURTA.set(u.B,G)}u.B=o.geometry=G}}
+ // do cabo até o fim da coronha, no tamanho do boneco
+const POSTO=[[[-.01,.093,-.06,-.7],[-.01,.095,-.055,-.72],[-.01,.096,-.06,-.76],[-.01,.082,-.049,-.63],[.033,.493,-.045,-.366]],[[-.01,.068,-.06,-.58],[-.01,.073,-.05,-.65],[-.01,.075,-.06,-.6],[-.01,.063,-.044,-.4],[.034,.51,-.045,-.36]]]; // fuzis: onde a coronha encosta, a partir do ombro [direita, frente, altura, giro do peito]; pistola: a partir do pescoço
+const CORRE=[[[-.135,.036,-.088,.67,-.22],[-.106,.031,-.102,.65,-.25],[-.083,.016,-.056,.64,-.16],[-.132,.018,-.083,.72,-.285],[-.042,-.055,-.089,.2,-.095]],[[-.09,-.005,-.06,.515,-.093],[-.069,.014,-.074,.54,-.14],[-.086,-.02,-.038,.63,-.076],[-.119,-.034,-.057,.61,-.13],[.013,-.065,-.098,.2,-.156]]]; // correndo: quanto muda [direita, frente, altura, giro, inclinação]
+const CART=[[-.079,.229,-.242,-.178,1.008,-.053],[-.065,.24,-.243,-.2,1.005,-.021],[-.055,.218,-.229,-.17,1.066,-.09],[-.081,.233,-.232,-.254,.997,-.071],[.233,.204,.009,.862,-.484,.105],[.222,.274,-.245,.12,-.05,0],[.215,.273,-.22,-.39,-.04,0]]; // menu: onde fica cada arma [direita, frente, altura, giros], achado procurando os dois punhos retos, sem encostar no corpo
 const HOLD=[
- {R:{c:[0,-.055,.041],t:-.28,rx:.016,rz:.025,g:[.002,-.02,-.03]},L:{bar:1,c:[0,.024,-.272],rx:.0235,ry:.0265},M:{m:1,c:[0,-.128,-.172],t:.46,rx:.0135,rz:.0245}},
- {R:{c:[0,-.055,.043],t:-.28,rx:.016,rz:.026,g:[.002,-.02,-.035]},L:{bar:1,c:[0,.044,-.305],rx:.0285,ry:.0305},M:{m:1,c:[0,-.142,-.141],t:.16,rx:.0125,rz:.027}},
- {R:{c:[0,-.055,.043],t:-.28,rx:.016,rz:.026,g:[.002,-.02,-.035]},L:{bar:1,c:[0,.0085,-.355],rx:.0275,ry:.0285},M:{m:1,c:[0,.012,-.034],t:PI/2-.35,rx:.0115,rz:.0115}},
- {R:{c:[0,-.068,.073],t:-.2,rx:.022,rz:.027,g:[.002,-.03,-.022]},L:{bar:1,c:[0,.015,-.275],rx:.023,ry:.028},M:{m:1,c:[0,-.088,-.127],t:0,rx:.016,rz:.038}},
+ {R:{c:[0,-.055,.041],t:-.28,rx:.016,rz:.025,g:[-.004,-.0205,-.0485]},L:{bar:1,c:[0,.024,-.272],rx:.0235,ry:.0265},M:{m:1,c:[0,-.128,-.172],t:.46,rx:.0135,rz:.0245}},
+ {R:{c:[0,-.055,.043],t:-.28,rx:.016,rz:.029,g:[-.004,-.0205,-.051]},L:{bar:1,c:[0,.044,-.305],rx:.0285,ry:.0305},M:{m:1,c:[0,-.142,-.141],t:.16,rx:.0125,rz:.027}},
+ {R:{c:[0,-.055,.043],t:-.28,rx:.016,rz:.029,g:[-.004,-.0235,-.053]},L:{bar:1,c:[0,.0085,-.355],rx:.0275,ry:.0285},M:{m:1,c:[0,.012,-.034],t:PI/2-.35,rx:.0115,rz:.0115}},
+ {R:{c:[0,-.068,.073],t:-.2,rx:.022,rz:.027,g:[-.004,-.0335,-.037]},L:{bar:1,c:[0,.015,-.275],rx:.023,ry:.028},M:{m:1,c:[0,-.088,-.127],t:0,rx:.016,rz:.038}},
  {R:{p:1,c:[0,-.045,.034],t:-.21},L:{p:2,c:[0,-.052,.034],t:-.21},M:{m:1,c:[0,-.152,.057],t:-.2,rx:.017,rz:.03}}, // pistola: mãos próprias, uma por cima da outra
  {R:{c:[0,.001,-.002],t:-PI/2,rx:.0125,rz:.0145,w:-.046},L:{bar:1,c:[-.3,.035,-.04],rx:.016,ry:.016}},
  {R:{c:[0,.012,-.012],t:-.1,f:.34,rx:.034,rz:.034,b:.014},L:{bar:1,c:[-.3,.035,-.04],rx:.016,ry:.016}},
@@ -997,7 +1003,7 @@ function facaPose(e,u){const F=FACAS[u.fk||0],A=e.fA&&F[e.fA],k=A?macia(A,e.fT):
 const PASSO=[1,2,3,4,5,6].map(i=>i/6),DEDOS=[...PASSO.map(w=>({R:{...HOLD[5].R,sp:w,ab:w*.72,po:w}})),...PASSO.map(w=>({R:{...HOLD[5].R,ab:w}})),...PASSO.map(w=>({R:{...HOLD[5].R,ab:w,ia:1,po:w*.8}}))]; // indicador na argola com o resto da mão relaxado / mão aberta. Seis passos cada, para os dedos abrirem aos poucos
 const ABRE=[6,7].flatMap(i=>[.5,1].map(w=>({R:{...HOLD[i].R,ab:w,ia:1,po:w}})));
 const GORDA=1.24; // mão gordinha do boneco: aumenta a mão toda sem mudar o que ela segura
-function handGeo(h){if(h.p)return maoGeo(h);const k=GORDA,o={...h};for(const n of['rx','ry','rz','w','b'])if(o[n])o[n]/=k;if(o.g)o.g=o.g.map(v=>v/k);o.c=[0,0,0];const m=maoGeo(o);m.G.scale(k,k,k);m.G.translate(...h.c);for(const v of[m.W,m.D])v.multiplyScalar(k).add(V(...h.c));
+function handGeo(h){if(h.p)return maoGeo(h);const k=GORDA,o={...h};for(const n of['rx','ry','rz','w','b'])if(o[n])o[n]/=k;if(o.g)o.g=o.g.map((v,j)=>(v-h.c[j])/k);o.c=[0,0,0];const m=maoGeo(o);m.G.scale(k,k,k);m.G.translate(...h.c);for(const v of[m.W,m.D])v.multiplyScalar(k).add(V(...h.c));
   if(h.m){m.G.scale(-1,1,1);const I=m.G.index.array;for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}m.W.x*=-1;m.D.x*=-1}return m}
 /* recarga: cada arma tem o seu roteiro, em segundos, casado com os cliques da gravação.
    g: arma [t, x,y,z, giro x,y,z]; h: mão esquerda a partir do pente encaixado [t, x,y,z, giro x,z]; hv: o mesmo, sem bala nenhuma (o pente vazio cai sozinho)
@@ -1009,16 +1015,16 @@ const REC=[
  {g:[[0,0,0,0,0,0,0],[.17,-.05,.075,.03,.3,.16,-.42],[.66,-.055,.09,.03,.36,.2,-.5],[.8,-.05,.085,.03,.3,.18,-.46],[1.02,-.06,.06,.05,.12,.2,-.3],[1.12,-.06,.055,.05,.1,.18,-.26],[1.5,0,0,0,0,0,0]],
   h:[[.12,0,0,0,0,0],[.17,0,-.01,0,0,0],[.3,-.03,-.17,.02,-.12,.1],[.43,-.16,-.46,.16,-.5,.2],[.5,-.16,-.46,.16,-.5,.2],[.7,-.012,-.125,.004,-.1,.05],[.8,0,0,0,0,0],[.94,-.004,-.055,0,0,0],[1.04,0,.003,0,0,0],[1.12,0,0,0,0,0]],
   hv:[[.3,-.16,-.46,.16,-.5,.2],[.46,-.16,-.46,.16,-.5,.2],[.68,-.012,-.125,.004,-.1,.05],[.8,0,0,0,0,0],[.86,0,0,0,0,0],[.99,-.075,.17,.07,-.2,-.3],[1.04,-.045,.17,.07,-.2,-.3],[1.12,-.07,.155,.06,-.2,-.3]],
-  a:.12,b:1.12,c:1.46,cai:.15,tira:.14,some:.45,pega:.47,poe:.8,solta:1.04,trava:.03,ev:[[.15,.12,0],[.8,.5,.35],[1.04,.2,.5]]},
+  a:.13,av:.27,b:1.12,c:1.46,cai:.15,tira:.14,some:.45,pega:.47,poe:.8,solta:1.04,trava:.03,ev:[[.15,.12,0],[.8,.5,.35],[1.04,.2,.5]]},
  {g:[[0,0,0,0,0,0,0],[.2,-.06,.1,.03,.2,.22,-.75],[.3,-.06,.112,.03,.22,.22,-.78],[.5,-.06,.1,.03,.2,.22,-.75],[.74,-.06,.112,.03,.22,.22,-.78],[.95,-.06,.1,.03,.2,.22,-.75],[1.2,-.06,.112,.03,.22,.22,-.78],[1.42,-.06,.1,.03,.2,.22,-.75],[1.68,-.06,.112,.03,.2,.2,-.7],[1.86,-.02,.03,.02,.12,.05,0],[1.98,-.02,.035,.04,.2,.05,.05],[2.12,-.01,.02,0,.05,.03,0],[2.3,0,0,0,0,0,0]],
   h:[0,.44,.9,1.36].flatMap(o=>[[o+.06,-.05,-.27,.1,1.1,0],[o+.2,-.012,-.1,.012,.95,0],[o+.3,0,-.03,-.03,0,0],[o+.36,-.006,-.06,-.02,0,0]]),
-  a:.12,b:1.7,c:1.85,tiros:[.3,.74,1.2,1.66],bomba:[[1.87,0],[1.98,.09],[2.02,.09],[2.12,0]],ev:[[.3,.35,.2],[.74,.35,.2],[1.2,.35,.2],[1.66,.35,.2],[1.97,-.1,-.3],[2.11,.2,.5]]},
+  a:.18,b:1.7,c:1.87,tiros:[.3,.74,1.2,1.66],bomba:[[1.87,0],[1.98,.09],[2.02,.09],[2.12,0]],ev:[[.3,.35,.2],[.74,.35,.2],[1.2,.35,.2],[1.66,.35,.2],[1.97,-.1,-.3],[2.11,.2,.5]]},
  {g:[[0,0,0,0,0,0,0],[.12,-.01,.03,.02,.08,.05,.12],[.3,-.02,.045,.05,.16,.06,.1],[.46,-.05,.1,.03,.26,.16,-.42],[.95,-.055,.11,.03,.32,.2,-.48],[1.1,-.05,.1,.03,.26,.16,-.42],[1.42,-.02,.05,.05,.14,.06,.08],[1.62,-.02,.045,.02,.08,.05,.1],[1.92,-.01,.025,.02,.04,.04,.03],[2.3,0,0,0,0,0,0]],
   h:[[.42,0,0,0,0,0],[.48,0,-.01,0,0,0],[.62,-.03,-.17,.02,-.12,.1],[.75,-.16,-.46,.16,-.5,.2],[.8,-.16,-.46,.16,-.5,.2],[1,-.01,-.13,.004,-.1,.05],[1.1,0,0,0,0,0],[1.2,0,0,0,0,0]],
   a:.42,a0:.28,b:1.2,c:1.46,cai:.47,tira:.46,some:.76,pega:.81,poe:1.1,ferro:[[.1,0,0],[.18,1,0],[.32,1,1],[1.5,1,1],[1.63,1,0],[1.8,1,0],[1.92,0,0]],dir:[[0,0],[.1,1],[.32,1],[.46,0],[1.26,0],[1.42,1],[1.95,1],[2.2,0]],ev:[[.18,-.1,.2],[.32,-.1,-.3],[.47,.12,0],[1.1,.5,.35],[1.62,.1,.45],[1.92,-.2,.15]]},
  {g:[[0,0,0,0,0,0,0],[.12,-.035,.07,.03,.3,.12,-.32],[.5,-.04,.085,.03,.36,.16,-.4],[.62,-.035,.08,.03,.28,.14,-.34],[.76,-.02,.05,.03,.16,.08,-.12],[1.02,0,0,0,0,0,0]],
   h:[[.14,-.12,-.32,.12,-.4,.2],[.26,-.12,-.32,.12,-.4,.2],[.5,-.012,-.125,.025,-.12,.05],[.62,0,0,0,0,0],[.68,0,0,0,0,0]],
-  a:.15,b:.68,c:.92,cai:.08,tira:.08,some:.3,pega:.27,poe:.62,solta:.76,trava:.036,ev:[[.08,.12,0],[.62,.5,.4],[.76,.15,.45]]}];
+  a:.22,b:.68,c:.92,cai:.08,tira:.08,some:.3,pega:.27,poe:.62,solta:.76,trava:.036,ev:[[.08,.12,0],[.62,.5,.4],[.76,.15,.45]]}];
 const FERRO=V(.055,.046,.03),FEIXO=.05,suave=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function pista(K,t){let i=1;while(i<K.length-1&&t>K[i][0])i++;const a=K[i-1],b=K[i],k=suave((t-a[0])/(b[0]-a[0]||1));return a.slice(1).map((v,j)=>v+(b[j+1]-v)*k)}
 /* mexe o pente e o ferrolho da arma e devolve onde a arma e as mãos devem estar; serve para quem joga e para o outro */
@@ -1027,9 +1033,9 @@ function mecanismo(e,u){const i=e.gun,W=GUNS[i],C=REC[i],M=u.mag,B=u.bolt,S={g:n
   const t=e.reload>0?W.rel-e.reload:-1,vz=e.vaz;let abre=0,tras=0,z=i!==2&&i!==3?.045*clamp((e.kickV-.25)*2,0,1):0;M.position.set(0,0,0);M.quaternion.set(0,0,0,1);M.visible=i!==2;
   if(C.trava&&e.ammo[i]===0&&(t<0||t<C.solta+.03))z=C.trava*(t>C.solta?1-(t-C.solta)/.03:1); // sem bala o ferrolho fica preso atrás
   if(t<0){if(W.cyc&&e.cool>0){const c=clamp((60/W.rpm-e.cool-.25)/W.cyc,0,1);if(i===2)S.bomba=z=.09*(suave(c/.26)-suave((c-.4)/.3));else{abre=suave(c/.13)-suave((c-.82)/.13);tras=suave((c-.16)/.26)-suave((c-.52)/.26);S.dir=suave(c/.1)-suave((c-.92)/.08)}}}
-  else{const c=HOLD[i].M.c,h=pista(vz&&C.hv||C.h,t);S.g=pista(C.g,t);S.w=suave((t-(C.a0||0))/(C.a-(C.a0||0)))*(1-suave((t-C.b)/(C.c-C.b)));S.off.set(h[0],h[1],h[2]);S.q.setFromEuler(_re.set(h[3],0,h[4]));
+  else{const c=HOLD[i].M.c,h=pista(vz&&C.hv||C.h,t);S.g=pista(C.g,t);S.w=suave((t-(C.a0||0))/((vz&&C.av||C.a)-(C.a0||0)))*(1-suave((t-C.b)/(C.c-C.b)));S.off.set(h[0],h[1],h[2]);S.q.setFromEuler(_re.set(h[3],0,h[4]));
     const naMao=()=>{M.quaternion.copy(S.q);M.position.set(-c[0],-c[1],-c[2]).applyQuaternion(S.q).add(S.off);M.position.x+=c[0];M.position.y+=c[1];M.position.z+=c[2];S.pente=M};
-    if(C.tiros){const n=C.tiros.find(x=>t<x-.01);if(M.visible=n!==undefined&&n-t<.33)naMao()}
+    if(C.tiros){const n=C.tiros.find(x=>t<x-.01);if(M.visible=n!==undefined&&n-t<.33&&S.w>.9)naMao()}
     else if(t<C.poe){if(t>=C.pega){naMao()}else if((vz||i===4)&&t>C.cai){const d=t-C.cai;M.visible=d<.34;M.position.set(0,-.35*d-5.5*d*d,.1*d);M.quaternion.setFromEuler(_re.set(-1.4*d,0,1.1*d))}else if(!vz&&t>C.tira){if(M.visible=t<C.some)naMao()}}
     if(C.bomba)S.bomba=z=pista(C.bomba,t)[0];if(i===0)z=pista(C.ferro,t)[0];if(i===3){[abre,tras]=pista(C.ferro,t);S.dir=pista(C.dir,t)[0]}}
   if(i===3){const a=abre*.95;B.quaternion.setFromAxisAngle(V(0,0,1),a);B.position.set(sin(a)*FEIXO,FEIXO-cos(a)*FEIXO,tras*.075);S.ferro.copy(FERRO).applyQuaternion(B.quaternion).add(B.position)}else{B.position.set(0,0,z)}
@@ -1096,7 +1102,7 @@ function maoGeo(h){ // palma, quatro dedos com três juntas e polegar
     palma(at(-rx*.35-.002,-ry-.0085,.006),rx*.8+.012,.0125,.034);bone([W,at(-rx*.8-.004,-ry-.007,.026)],[.0195,.0185],1);
     bone([at(-rx*.85-.005,-ry*.9-.004,.026),at(-rx-.0068,-ry*.42-.002,.006),at(-rx-.0058,-ry*.12-.001,-.0125)],[.0158,.0122,.0104])}
   else{const kz=-rz*.35-.003;W=at(rx+.004,h.w||-.026,kz+.072);D=at(rx+.004,h.w?h.w*.25:0,kz+.012);Y.forEach((y,i)=>{const s=i===3?.8:1,z=h.b?Math.sqrt(max(.25,1-((y-h.b)/rx)**2)):1,K=at(rx*z+.0098,y,kz);bone([W.clone().lerp(K,.28),K],[.0128,.0104],1);
-      if(!i&&h.g){const g=V(...h.g),k=at(rx+.0088,y+.007,-rz-.006);bone([K,k,g.clone().lerp(k,.4).add(V(.006,0,0)),g],F)}
+      if(!i&&h.g){const g=V(...h.g),k=K.clone().lerp(g,.42).setX(K.x+.0015),d=V(g.x+.0135,g.y+.0005,g.z+.0035);K.lerp(k,.12);bone([K,k,d,g],F) /* indicador reto pelo lado da arma, e a ponta dobra na frente do gatilho */}
       else if(h.ab&&(i||h.ia)){const w=h.ab,A=[[.0185,.69],[.0313,1.9],[.0136,3.14]],B=[[.0265,[.06,.1,.2,.34][i]],[.0215,[.2,.3,.46,.66][i]],[.017,[.34,.48,.7,.95][i]]],P=[K],e=[.3,.1,-.12,-.36][i]*w,f=i===3?.86:1; // abre em leque, cada dedo um pouco mais dobrado que o vizinho
         A.forEach(([l,g],j)=>{const m=(l+(B[j][0]*f-l)*w),q=g+(B[j][1]-g)*w;P.push(P[j].clone().add(at(-sin(q)*m,e*m,-cos(q)*m).sub(C)))});bone(P,F.map((v,j)=>v*(1-w*[0,.05,.09,.1][j])))}
       else if(h.sp&&!i){const w=h.sp,A=[at(rx*.6*z+.003,y,-rz*z-.0078),at(-rx*z-.0066,y-.001,-rz*.7*z-.002),at(-rx*z-.0068,y-.001,rz*.1*s*z)],B=[at(rx*.55,y,-rz-.0085),at(-rx*1.35-.004,y+.001,-rz-.0095),at(-rx*2.7-.008,y+.0015,-rz-.0035)];bone([K,...A.map((a,j)=>a.lerp(B[j],w))],F)}
@@ -1193,7 +1199,7 @@ class Stick{
     this.esqC=ossos(4);this.crespo={value:0};this.M={};this.cab=pele(fios(tecido({side:T.DoubleSide,vertexColors:true,skinning:true,specular:col('#33271f'),shininess:16},.08),this.crespo),this.esqC);this.cabT=pele(TR3,this.esqC);this.adorno=add(VAZIO,PINT,this.head);this.adornoT=add(VAZIO,TR2,this.head);this.adornoT.castShadow=false;
     this.maoM=tecido({vertexColors:true});this.maos={};for(const n of'RL'){const o=this.maos[n]=add(VAZIO,this.maoM),c=add(VAZIO,TR4,o);c.castShadow=false;o.matrixAutoUpdate=c.matrixAutoUpdate=false;o.visible=false;o.tr=c}this.lan={};
     this.saia=add(VAZIO,PINT);this.capa=add(VAZIO,PINT);
-    this.guns=GUNS.map((_,i)=>{const g=buildGun(i,false,0,true);g.scale.setScalar(i<2?1.32:i<4?1.25:1.5);g.visible=false;this.g.add(g);return g}); // arma maior, no tamanho da mão do boneco
+    this.guns=GUNS.map((_,i)=>{const g=buildGun(i,false,0,true);if(i<4)curta(g,i);g.scale.setScalar(i<2?1.32:i<4?1.25:1.5);g.visible=false;this.g.add(g);return g}); // arma maior, no tamanho da mão do boneco
 
     this.flash=clarao(.62);this.flash.visible=false;scene.add(this.flash);
     this.P=null;this.rag=null;this.fw=V(0,0,-1);this.sp=0;this.wear(padrao(0));
@@ -1250,7 +1256,7 @@ class Stick{
       for(let n=3,h=dt/3;n--;){S.rv+=(-S.r*300-S.rv*19)*h;S.r+=S.rv*h;S.qv+=(-S.q*170-S.qv*17)*h;S.q+=S.qv*h}}
     o.r=clamp(S.r,-.4,2.4);o.v=S.rv*.05;o.q=clamp(S.q,-.05,.2);o.g=sin(e.phase)*.1*amp;o.t.set(S.l.x+e.vel.x*.011,0,S.l.z+e.vel.z*.011).addScaledVector(aim,-.045*o.r);o.b.copy(S.l).multiplyScalar(-.25);o.c.copy(S.l).multiplyScalar(-.18).addScaledVector(aim,-.02*o.r);return o}
   pose(e,t){
-    const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,pv=clamp(e.pitch,-1.15,1.15)*(e.gun>=5?.5:1),aim=dirOf(e.yaw,pv),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;const D=this.med;this.tw=e.solto||e.cartaz?0:e.gun<4?-.5:e.gun===4?-.12:.15;
+    const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,pv=clamp(e.pitch,-1.15,1.15)*(e.gun>=5?.5:1),aim=dirOf(e.yaw,pv),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;const D=this.med;this.tw=e.solto||e.cartaz?0:e.gun<5?POSTO[this.fem?1:0][e.gun][3]:.15;
     const pt=clamp(t-(this.pt??t),0,.05),S1=e.solto||e.cartaz?0:1,mvf=sp>.2?(e.vel.x*f.x+e.vel.z*f.z)/sp:0,Fe=this.fem;this.pt=t;this.cr=(this.cr||0)+((e.ground&&!(e.slide>0)?clamp((sp-3.4)/2.4,0,1)*clamp(mvf*1.6-.2,0,1)*(1-k)*S1:0)-(this.cr||0))*(1-exp(-pt*10));const cr=this.cr,sF=sin(e.phase); // cr: o quanto está correndo para a frente
     this.hw=cr*sF*(Fe?-.2:-.12);this.tw+=cr*sF*(Fe?.1:.17);
     const at=(x,y,z)=>p.clone().addScaledVector(r,x).addScaledVector(f,z).setY(p.y+y);
@@ -1275,11 +1281,11 @@ class Stick{
     const g=this.guns[e.gun];this.guns.forEach((x,i)=>x.visible=i===e.gun&&!e.solto);
     const sh=P.neck.clone().addScaledVector(UP,-.05),u=g.userData,G=e.gun,perna=G>=5,Z=e.cartaz||e.solto||perna?{w:0,g:null,off:V(),dir:0,bomba:0}:mecanismo(e,u),rg=Z.g||[0,0,0,0,0,0],rel=Z.w;
     this.qt=max(0,(this.qt||0)-pt);if(e.flash>0||e.cool>.02||rel>0)this.qt=.45;this.bx=(this.bx||0)+((cr>.4&&!this.qt?1:0)-(this.bx||0))*(1-exp(-pt*9));const bx=this.bx*cr; // correndo sem atirar, a arma vai mais baixa, atravessada na frente do peito
-    if(perna)g.position.copy(sh).addScaledVector(r,D.o+.02).addScaledVector(aim,.31).addScaledVector(UP,-.13);
-    else if(G===4)g.position.copy(sh).addScaledVector(r,.04+.06*bx).addScaledVector(aim,.4-F.r*.07-.1*bx).addScaledVector(UP,.03-.11*bx);
-    else g.position.copy(sh).addScaledVector(r,.135-.015*bx).addScaledVector(aim,(G===2?.27:.245)-F.r*.075-.03*bx).addScaledVector(UP,-.055+F.r*.012-.07*bx);
+    const C3=POSTO[Fe?1:0][G],C4=CORRE[Fe?1:0][G];if(perna)g.position.copy(sh).addScaledVector(r,D.o+.02).addScaledVector(aim,.31).addScaledVector(UP,-.13);
+    else if(G===4)g.position.copy(sh).addScaledVector(r,C3[0]+C4[0]*bx).addScaledVector(aim,C3[1]-F.r*.07+C4[1]*bx).addScaledVector(UP,C3[2]+C4[2]*bx);
+    else g.position.copy(P.sR).addScaledVector(r,C3[0]).addScaledVector(f,C3[1]).addScaledVector(UP,C3[2]).addScaledVector(r,C4[0]*bx).addScaledVector(aim,CORONHA[G]-F.r*.075+C4[1]*bx).addScaledVector(UP,F.r*.012+C4[2]*bx);
     if(bx>.01)g.position.addScaledVector(r,sF*.022*bx).addScaledVector(UP,abs(cos(e.phase))*.018*bx);
-    g.rotation.set(pv*(Z.g?.5:1)+rg[3]*.7+F.r*(perna?0:.13)+F.v*(perna?0:.02)-.2*bx*(perna?0:1),e.yaw+rg[4]+(perna?0:G===4?.25*bx:(.62+.07*sF)*bx),rg[5]*.7,'YXZ');g.updateMatrix();
+    g.rotation.set(pv*(Z.g?.5:1)+rg[3]*.7+F.r*(perna?0:.13)+F.v*(perna?0:.02)+(perna?0:C4[4]*bx),e.yaw+rg[4]+(perna?0:(C4[3]+(G<4?.07*sF:0))*bx),rg[5]*.7,'YXZ');g.updateMatrix();
     if(this.gA!==G){if(this.gA!==undefined)this.sb=1;this.gA=G}this.sb=max(0,(this.sb||0)-pt*4);if(this.sb&&G!==KNIFE&&!e.cartaz){const a=suave(this.sb);g.position.addScaledVector(UP,-.24*a).addScaledVector(f,-.06*a);g.rotation.x-=.8*a;g.updateMatrix()}
     if(perna){const c=sF*(.25*amp+.75*cr),B=u.bolt;
       if(G===KNIFE){const F0=FACAS[u.fk||0],kf=facaPose(e,u),q=e.swing>0?golpePose(e,F0):PARADA.slice(),i=F0.rev?1:0,w=e.swing>.3||e.fA?0:1;this.fq=(this.fq||0)+(w-(this.fq||0))*(1-exp(-pt*8));for(let j=0;j<3;j++)q[j]*=1.25;q[2]+=(.105*c+.015*cr)*this.fq;q[1]+=(-.05*c-.075*cr)*this.fq;q[3]+=(i?.12-.3*c-.45*cr:.12*c+.2*cr-.12)*this.fq;if(i)q[4]+=.35*cr*this.fq;{const A=e.fA&&F0[e.fA],a=A?suave(e.fT/.3)*suave((A.t-e.fT)/.5):0,b=e.swing>0?suave((1-e.swing)/.12)*suave(e.swing/.45):0;if(A){kf[1]*=.45;kf[2]-=.05*a;kf[0]+=.03*a}poeFaca(e,u,F0,kf,q,1-max(e.fA==='saca'&&e.fT<.3?1:a,b))}this.dd=kf.mao;B.visible=true}
@@ -1291,6 +1297,7 @@ class Stick{
     if(e.cartaz){ // pose do menu: a arma atravessada na frente do peito, inteira à mostra (a pistola fica para cima, do lado do ombro)
       const C=CART[G===KNIFE&&FACAS[u.fk].rev?6:G];if(C){g.position.copy(P.neck).addScaledVector(r,C[0]).addScaledVector(f,C[1]).addScaledVector(UP,C[2]);g.rotation.set(C[3]+sin(t*2.2)*.012,e.yaw+C[4],C[5],'YXZ')}g.updateMatrix()}
     const X=g.scale.x,Q=g.quaternion,em=v=>v.applyMatrix4(g.matrix),larga=!e.solto&&(G<(e.cartaz?4:5)||(night&&!e.cartaz)),Bm={};
+    const cot=(n,s,b=Bm[n])=>{const d=V(0,-1,0).addScaledVector(r,s*(e.solto?.2:.45)).addScaledVector(f,e.solto||!b?-.9:e.cartaz?0:-.15);return ik(P['s'+n],P['h'+n],AT.BR,AT.BR,b?d.multiplyScalar(.35).add(b):d)};
     if(e.solto){for(const s of[1,-1])(P[s>0?'hR':'hL']=V()).copy(P['s'+(s>0?'R':'L')]).addScaledVector(r,s*(.075+.008*sin(t*2))).addScaledVector(f,.05+.01*sin(t*2+s)).addScaledVector(UP,-.505);for(const n of'RL')this.maos[n].visible=false}
     else for(const n of'RL'){ // as mesmas mãos da primeira pessoa: já nascem no lugar certo de cada arma, pente, ferrolho, faca e granada
       const o=this.maos[n],esq=n==='L';
@@ -1298,15 +1305,24 @@ class Stick{
         if(!esq){if(perna){m.multiply(u.bolt.matrix);if(G>=NADE)d.y=G===NADE?-.021:-.008}else if(Z.dir>0)d.copy(Z.ferro).add(_pa.set(0,-.014,.006)).sub(u.grip).multiplyScalar(Z.dir);m.multiply(_m.makeTranslation(d.x,d.y,d.z))}
         else{const M=HOLD[G].M?HOLD[G].M.c:null,L=HOLD[G].L.c;d.set(L[0],L[1],L[2]+Z.bomba);if(rel>0)d.lerp(_pa.set(M[0]+Z.off.x,M[1]+Z.off.y,M[2]+Z.off.z),rel);const c=rel>.45?M:L;
           m.multiply(_m.makeTranslation(d.x,d.y,d.z));if(rel>.45)m.multiply(_m.makeRotationFromQuaternion(Z.q));m.multiply(_m.makeTranslation(-c[0],-c[1],-c[2]))}
-        const w=P['h'+n]=h.W.clone().applyMatrix4(m),S=P['s'+n],R0=AT.BR*2.06;let l=w.distanceTo(S);
-        if(l>R0){_pb.set(0,0,0);if(esq&&rel<.2){const b=_pa.set(0,0,1).applyQuaternion(Q);for(let i=0;i<4&&l>R0;i++){_pb.addScaledVector(b,(l-R0)*1.15);l=w.clone().add(_pb).distanceTo(S)}w.add(_pb)}else{_pb.copy(S).sub(w).setLength(l-R0);w.add(_pb);if(Z.pente&&esq){const v=_pj2.copy(_pb).applyQuaternion(_q3.copy(Q).invert()).divideScalar(X);Z.pente.position.add(v)}}
-          m.elements[12]+=_pb.x;m.elements[13]+=_pb.y;m.elements[14]+=_pb.z;if(perna&&!esq){g.position.add(_pb);g.updateMatrix()}} // o braço não estica além do tamanho dele: a mão recua pela arma, ou traz o pente junto
+        const S=P['s'+n],R0=AT.BR*2.06,HG=HOLD[G],c0=esq&&rel>.45?HG.M.c:esq?HG.L.c:Z.dir<.1&&HG.R.g||HG.R.c; // a direita gira em volta do gatilho: o dedo não sai dele
+        // quanto a mão pode girar em volta do que segura para o punho ficar reto: pouco no cabo e no cano, à vontade quando está no ar, levando o pente ou no ferrolho
+        let gira=esq?.24:.13,folga=.35;if(esq){const a=HG.L.c,b=HG.M?HG.M.c:a;gira+=2*suave((min(hypot(d.x-a[0],d.y-a[1],d.z-a[2]-Z.bomba),hypot(d.x-b[0],d.y-b[1],d.z-b[2])*(rel>.45?1:9))-.03)/.13)}else if(perna){folga=e.swing>0||e.prep>0||e.fA?1.2:.55;gira=1.3}else gira+=.9*Z.dir;
+        const leva=(q,c)=>{ // gira (ou empurra) a mão, e junto com ela o pente que está na mão ou a faca
+            const T1=_m.makeTranslation(c.x,c.y,c.z).multiply(_bm.makeRotationFromQuaternion(q)).multiply(_bm.makeTranslation(-c.x,-c.y,-c.z));m.premultiply(T1);
+            if(perna&&!esq){g.matrix.premultiply(T1);g.matrix.decompose(g.position,g.quaternion,_pa)}else if(Z.pente&&esq){const gi=_q3.copy(Q).invert(),cl=c.clone().sub(g.position).applyQuaternion(gi).divideScalar(X),ql=gi.clone().multiply(q).multiply(Q);Z.pente.position.sub(cl).applyQuaternion(ql).add(cl);Z.pente.quaternion.premultiply(ql)}},
+          alcance=()=>{if(esq)this.recuo=0;const w=P['h'+n]=h.W.clone().applyMatrix4(m);let l=w.distanceTo(S);
+        if(l>R0){_pb.set(0,0,0);if(esq&&rel<.2){const b=_pa.set(0,0,1).applyQuaternion(Q);for(let i=0;i<4&&l>R0;i++){_pb.addScaledVector(b,(l-R0)*1.15);l=w.clone().add(_pb).distanceTo(S)}w.add(_pb);this.recuo=_pb.length()}else{_pb.copy(S).sub(w).setLength(l-R0);w.add(_pb);if(Z.pente&&esq){const v=_pj2.copy(_pb).applyQuaternion(_q3.copy(Q).invert()).divideScalar(X);Z.pente.position.add(v)}}
+          m.elements[12]+=_pb.x;m.elements[13]+=_pb.y;m.elements[14]+=_pb.z;if(perna&&!esq){g.position.add(_pb);g.updateMatrix()}}}; // o braço não estica além do tamanho dele: a mão recua pela arma, ou traz o pente junto
+        alcance();for(let i=0,tot=0;i<3&&!this.cru;i++){const B=h.W.clone().sub(h.D).transformDirection(m),F=cot(n,esq?-1:1,B).sub(P['h'+n]).normalize(),q=B.angleTo(F),a=min(q-folga,gira-tot);if(a<.01)break;tot+=a;leva(new T.Quaternion().setFromAxisAngle(B.clone().cross(F).normalize(),a),perna&&!esq?P['h'+n].clone():V(...c0).applyMatrix4(m));alcance()}
+        if(esq){const B=h.W.clone().sub(h.D).transformDirection(m),lb=this.lb,k=lb&&e.reload>0&&t-this.lbt<.1?lb.angleTo(B):0,q=.3*clamp((t-this.lbt)*60,.5,3); // recarregando, a mão vira aos poucos, nunca de estalo
+          if(k>q){leva(new T.Quaternion().setFromAxisAngle(B.clone().cross(lb).normalize(),k-q),V(...c0).applyMatrix4(m));alcance();B.copy(h.W).sub(h.D).transformDirection(m)}this.lb=B;this.lbt=t}
         Bm[n]=h.W.clone().sub(h.D).transformDirection(m);{const O=h.G.oval,k=(this.luva?.95:1.04)*X,q=o.ov=o.ov||{u:V(),v:V(),c:V()};q.u.copy(O.u).transformDirection(m);q.v.copy(O.v).transformDirection(m);q.a=O.a*k;q.b=O.b*k;q.c.copy(O.c);const l=O.c.length();if(l>1e-5)q.c.transformDirection(m).multiplyScalar(l*X)}}
       else if(e.cartaz){P.hL=P.sL.clone().addScaledVector(r,-.085-.006*sin(t*2)).addScaledVector(f,.06).addScaledVector(UP,-.5);this.lv=null} // no menu a mão livre fica caída ao lado do corpo
       else{const pr=e.prep>0||e.swing>0,c=-sF*(.25*amp+.75*cr),a=P.neck.clone().addScaledVector(r,-(D.o+.035-.05*cr)).addScaledVector(f,.19+.17*c+.05*cr).addScaledVector(UP,-.4+.09*c+.09*cr);const S=this.lan;
         let v=0;if(G>=NADE){const T1=S.g||0,pin=pr&&e.prep>0?suave(T1/.12)*(1-suave((T1-.2)/.2)):0,fr=e.prep>0?suave((T1-.18)/.25):e.swing>0?suave((e.swing-.45)/.5):0;a.lerp(P.neck.clone().addScaledVector(r,-.2).addScaledVector(f,.46).addScaledVector(UP,-.1),fr);if(pin)a.lerp(em(V(-.05,.07,-.03).applyMatrix4(u.bolt.matrix)),pin);v=fr}
         this.lv=(this.lv||a.clone().sub(p)).lerp(_pa.copy(a).sub(p),1-exp(-pt*22));P.hL=this.lv.clone().add(p);P.mL=null;this.lf=v}}
-    const cot=(n,s)=>{const b=Bm[n],d=V(0,-1,0).addScaledVector(r,s*(e.solto?.2:.45)).addScaledVector(f,e.solto||!b?-.9:e.cartaz?0:-.15);return ik(P['s'+n],P['h'+n],AT.BR,AT.BR,b?d.multiplyScalar(.35).add(b):d)};P.eR=cot('R',1);P.eL=cot('L',-1);this.Bm=Bm;
+    P.eR=cot('R',1);P.eL=cot('L',-1);this.Bm=Bm;
     P.mR=P.mL=null;if(e.solto||e.cartaz&&!larga)for(const s of e.solto?[1,-1]:[-1]){const n=s>0?'R':'L',m=P['m'+n]=this.q1.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(.06+.02*sin(t*2+s),s*.5,s*.03,'YXZ'))),d=P['h'+n].clone().sub(P['e'+n]).normalize(),y=V(0,-1,0).applyQuaternion(m);m.premultiply(_q2.setFromUnitVectors(y,d.lerp(y,.12).normalize()))} // mãos vazias: penduradas, com o dorso um pouco para a frente
     this.cara(e.flash>0||e.fl>.25||e.swing>0?'brabo':(t+this.pisca)%3.7<.13?'pisca':e.solto&&(t+this.pisca)%11>8.6?'feliz':'normal');
     this.head.quaternion.setFromEuler(new T.Euler(cab,e.yaw,0,'YXZ'));this.P=P;this.draw();this.dress();
@@ -2437,7 +2453,7 @@ setTimeout(fotosArmas,600);
 addEventListener('resize',resize);resize();opt.night=+opt.night||0;gfx();resize();setPlace(opt.night);menu();
 netTela();
 document.fonts&&document.fonts.ready.then(layout);$('stage').classList.add('ok');requestAnimationFrame(frame);
-window.duelo={CART,MOLE,vArm,KGAR,PAR,COR,VAI,KPOS,KREST,KBASE,clear,retrato,viewmodel,recarrega:startReload,FACAS,floreio,facaPose,trocaFaca,get sorte(){return sorte},luzEm,LUZES,PLACE:()=>lugar,GUNS,vcam,CAPS,PENTES,draw,CO,passo,poeirasVivas:()=>FUM[1].filter(o=>o.s.visible).length,salto,pousa,RATO,BICHO,CHAM,rayWorld,get raj(){return raj},gusta(){rajT=0},ouve,alcance,pocaEm,filme,espT,MOLHA,TAB,PAIN,quebra,setTempo(v){opt.tempo=v;if(net)net.tp=v;setPlace(mapaJa())},passaros,AMB,get tempo(){return tempo},chuva:()=>chuvaM,VENTO,fotos:()=>({g:gunPics()}),AT,gunPic,dressUp,sorteia,mk,openWin,provador:()=>({modelo,cabine,pcam,fila}),get robo(){return robo},set robo(v){robo=v},get quality(){return quality},gfx,POS,po,get nivel(){return gA},me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,setPlace,hurt,throwNade,equip,holdNade,swapNade,dots,ring,addN:addNade,toggleKnife,nades,clouds,spook(){boltT=0},get map(){return MAP},get net(){return net},BUF,key,control,startSlide,look,hold(v){aimHold=v}};
+window.duelo={CORONHA,CART,POSTO,CORRE,MOLE,vArm,KGAR,PAR,COR,VAI,KPOS,KREST,KBASE,clear,retrato,viewmodel,recarrega:startReload,FACAS,floreio,facaPose,trocaFaca,get sorte(){return sorte},luzEm,LUZES,PLACE:()=>lugar,GUNS,vcam,CAPS,PENTES,draw,CO,passo,poeirasVivas:()=>FUM[1].filter(o=>o.s.visible).length,salto,pousa,RATO,BICHO,CHAM,rayWorld,get raj(){return raj},gusta(){rajT=0},ouve,alcance,pocaEm,filme,espT,MOLHA,TAB,PAIN,quebra,setTempo(v){opt.tempo=v;if(net)net.tp=v;setPlace(mapaJa())},passaros,AMB,get tempo(){return tempo},chuva:()=>chuvaM,VENTO,fotos:()=>({g:gunPics()}),AT,gunPic,dressUp,sorteia,mk,openWin,provador:()=>({modelo,cabine,pcam,fila}),get robo(){return robo},set robo(v){robo=v},get quality(){return quality},gfx,POS,po,get nivel(){return gA},me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,setPlace,hurt,throwNade,equip,holdNade,swapNade,dots,ring,addN:addNade,toggleKnife,nades,clouds,spook(){boltT=0},get map(){return MAP},get net(){return net},BUF,key,control,startSlide,look,hold(v){aimHold=v}};
 }
 </script>
 </body>
