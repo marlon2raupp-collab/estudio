@@ -1216,7 +1216,7 @@ class Stick{
     this.fp={manga:longa,braco:longa?R.corM:pele,mao:R.luva?(R.luva==='#17181b'?'#3a3d45':R.luva):pele};this.luva=!!R.luva;this.maoM.color.copy(col(R.luva||pele))} // cores dos braços em primeira pessoa
   paint(s){this.guns.forEach((g,i)=>pintar(g,i,s[i]))}
   quadro(){ // ombros e quadris a partir do tronco: peito pode virar em relação ao quadril
-    const P=this.P,up=_up.copy(P.neck).sub(P.hip).normalize(),D=this.med;_bx.crossVectors(this.fw,up);if(_bx.lengthSq()<.01)_bx.set(1,0,0);_bx.normalize();_bz.crossVectors(_bx,up);this.q0=this.q0||new T.Quaternion();this.q1=this.q1||new T.Quaternion();this.q0.setFromRotationMatrix(_bm.makeBasis(_bx,up,_bz));this.q1.copy(this.q0).multiply(_e2.setFromAxisAngle(UP,this.tw||0));if(this.hw)this.q0.multiply(_e2.setFromAxisAngle(UP,this.hw));if(this.enc)this.q0.multiply(_e2.setFromAxisAngle(_n6,this.enc));
+    const P=this.P,up=_up.copy(P.neck).sub(P.hip).normalize(),D=this.med;_bx.crossVectors(this.fw,up);if(_bx.lengthSq()<.01)_bx.set(1,0,0);_bx.normalize();_bz.crossVectors(_bx,up);this.q0=this.q0||new T.Quaternion();this.q1=this.q1||new T.Quaternion();this.q0.setFromRotationMatrix(_bm.makeBasis(_bx,up,_bz));this.q1.copy(this.q0).multiply(_e2.setFromAxisAngle(UP,this.tw||0));if(this.hw)this.q0.multiply(_e2.setFromAxisAngle(UP,this.hw));if(this.tk)this.q0.multiply(_e2.setFromAxisAngle(_n6,this.tk));
     for(const s of[1,-1]){const n=s>0?'R':'L';(P['s'+n]=P['s'+n]||V()).set(s*D.o,-.075,0).applyQuaternion(this.q1).add(P.neck);(P['q'+n]=P['q'+n]||V()).set(s*D.q,-.02,0).applyQuaternion(this.q0).add(P.hip)}}
   cara(n){const k=AT.CARAS[n]||0;if(k===this.crt)return;this.crt=k;this.face.material.map.offset.set(k%3/3,k<3?.5:0)}
   sync(){const P=this.P;if(!P||!this.g.visible)return;const B=this.esq.bones,D=this.med,S=(i,a,q,len,x,y)=>{ // osso i: começa em a, gira q, estica len; (x,y) é o lugar dele no molde
@@ -1258,16 +1258,16 @@ class Stick{
   pose(e,t){
     const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,pv=clamp(e.pitch,-1.15,1.15)*(e.gun>=5?.5:1),aim=dirOf(e.yaw,pv),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;const D=this.med;this.tw=e.solto||e.cartaz?0:e.gun<5?POSTO[this.fem?1:0][e.gun][3]:.15;
     const pt=clamp(t-(this.pt??t),0,.05),S1=e.solto||e.cartaz?0:1,mvf=sp>.2?(e.vel.x*f.x+e.vel.z*f.z)/sp:0,Fe=this.fem;this.pt=t;this.cr=(this.cr||0)+((e.ground&&!(e.slide>0)?clamp((sp-3.4)/2.4,0,1)*clamp(mvf*1.6-.2,0,1)*(1-k)*S1:0)-(this.cr||0))*(1-exp(-pt*10));const cr=this.cr,sF=sin(e.phase); // cr: o quanto está correndo para a frente
-    this.hw=cr*sF*(Fe?-.2:-.12);if(e.gun<4)this.tw*=1-.45*max(cr,.6*amp*S1);this.tw+=cr*sF*(Fe?.1:.17);
+    this.hw=cr*sF*(Fe?-.2:-.12);if(e.gun<4)this.tw*=1-.45*max(cr,.6*amp*S1);this.tw+=cr*sF*(e.gun>=5?.06:Fe?.1:.17);
     const at=(x,y,z)=>p.clone().addScaledVector(r,x).addScaledVector(f,z).setY(p.y+y);
     const res=sin(e.rp&&!e.cartaz?e.rp:t*2.2)*(.008+.011*(e.fol||0)),bob=abs(sin(e.phase))*.04*amp+res*.4,P={};
-    const F=this.fis(e,t,aim,r,f,amp);this.tw+=F.g;
+    const F=this.fis(e,t,aim,r,f,amp);this.tw+=F.g*(e.gun>=5?.4:1);
     P.hip=at(sin(e.phase)*.03*amp,.915-.42*k+bob-F.q*.8,e.solto||e.cartaz?0:.02).add(F.b);P.neck=at(-sin(e.phase)*.012*amp,1.46-.5*k+bob+res-F.q,(e.solto?-.03:.045-.015*amp*(1-k))+.045*k).add(F.t.multiplyScalar(1-.55*cr));
     if(cr>.01){const pulo=(abs(cos(e.phase+.5))-.6)*(Fe?.035:.05),a=Fe?.09:.14,h=at(-cos(e.phase)*(Fe?.032:.014),(Fe?.885:.872)+pulo,.05).add(F.b),n=h.clone().addScaledVector(UP,.545*cos(a)).addScaledVector(f,.545*sin(a)).addScaledVector(r,cos(e.phase)*(Fe?.022:-.012));P.hip.lerp(h,cr);P.neck.lerp(n,cr)} // o corpo inteiro inclina junto a partir do quadril, em vez de só o tronco
     const olha=e.solto||e.cartaz?0:clamp(e.pitch,-1.4,1.4),curv=max(0,-olha)*.3-max(0,olha)*.12,cab=olha<0?olha*.5:olha*.6; // baixo: o tronco curva para a frente, o quadril vai um pouco para trás e só então a cabeça desce
     if(curv){const n=P.neck.clone().sub(P.hip);n.applyAxisAngle(r,-curv*(1-.5*max(amp,k,e.ground?0:1)));P.hip.addScaledVector(f,-.12*curv*(1-max(amp,k,e.ground?0:1)));P.neck.copy(P.hip).add(n)}
     P.head=P.neck.clone().addScaledVector(UP,.21*cos(cab*.7)).addScaledVector(f,.03-.2*sin(cab*.7)).add(F.c);P.top=P.head;
-    const LI=_n5.copy(P.neck).sub(P.hip).setY(0).multiplyScalar(min(1,sp/4)*(1-.5*k)*S1*(e.slide>0?0:1));this.enc=S1*(e.slide>0?0:1)*(.05+.09*max(min(1,sp/4),k)); // enc: o quadril encaixa embaixo do tronco // andando ou correndo o corpo é uma linha só, do pé ao pescoço: o quadril vai junto com o tronco e os pés empurram de trás
+    const LI=_n5.copy(P.neck).sub(P.hip).setY(0).multiplyScalar(min(1,sp/4)*(1-.5*k)*S1*(e.slide>0?0:1));this.tk=S1*(e.slide>0?0:1)*(.05+.09*max(min(1,sp/4),k)); // tk: o quadril encaixa embaixo do tronco // andando ou correndo o corpo é uma linha só, do pé ao pescoço: o quadril vai junto com o tronco e os pés empurram de trás
     if(LI.lengthSq()>1e-6){const m=LI.length();if(m>.13)LI.multiplyScalar(.13/m);P.hip.addScaledVector(LI,.55);P.neck.addScaledVector(LI,.3);P.head.addScaledVector(LI,.3);LI.multiplyScalar(-.75)}
     const mv=sp>.2?V(e.vel.x/sp,0,e.vel.z/sp):f;
     for(const s of[-1,1]){const q=e.phase+(s>0?0:PI),n=s>0?'R':'L',base=e.solto||e.cartaz?at(s*(D.q+.045),0,.02):at(s*(D.q+.035),0,s*-.09-(s>0?.12*k:-.2*k));
@@ -1289,8 +1289,8 @@ class Stick{
     if(bx>.01)g.position.addScaledVector(r,sF*.022*bx).addScaledVector(UP,abs(cos(e.phase))*.018*bx);
     g.rotation.set(pv*(Z.g?.5:1)+rg[3]*.7+F.r*(perna?0:.13)+F.v*(perna?0:.02)+(perna?0:C4[4]*bx),e.yaw+rg[4]+(perna?0:(C4[3]+(G<4?.07*sF:0))*bx),rg[5]*.7,'YXZ');g.updateMatrix();
     if(this.gA!==G){if(this.gA!==undefined)this.sb=1;this.gA=G}this.sb=max(0,(this.sb||0)-pt*4);if(this.sb&&G!==KNIFE&&!e.cartaz){const a=suave(this.sb);g.position.addScaledVector(UP,-.24*a).addScaledVector(f,-.06*a);g.rotation.x-=.8*a;g.updateMatrix()}
-    if(perna){const c=sF*(.25*amp+.75*cr),B=u.bolt;
-      if(G===KNIFE){const F0=FACAS[u.fk||0],kf=facaPose(e,u),q=e.swing>0?golpePose(e,F0):PARADA.slice(),i=F0.rev?1:0,w=e.swing>.3||e.fA?0:1;this.fq=(this.fq||0)+(w-(this.fq||0))*(1-exp(-pt*8));for(let j=0;j<3;j++)q[j]*=1.25;q[2]+=(.105*c+.015*cr)*this.fq;q[1]+=(-.05*c-.075*cr)*this.fq;q[3]+=(i?.12-.3*c-.45*cr:.12*c+.2*cr-.12)*this.fq;if(i)q[4]+=.35*cr*this.fq;{const A=e.fA&&F0[e.fA],a=A?suave(e.fT/.3)*suave((A.t-e.fT)/.5):0,b=e.swing>0?suave((1-e.swing)/.12)*suave(e.swing/.45):0;if(A){kf[1]*=.45;kf[2]-=.05*a;kf[0]+=.03*a}poeFaca(e,u,F0,kf,q,1-max(e.fA==='saca'&&e.fT<.3?1:a,b))}this.dd=kf.mao;B.visible=true}
+    if(perna){const c=sF*(.25*amp+.75*cr)*.17, /* faca e granada: a mão quase parada, só acompanha o passo */ B=u.bolt;
+      if(G===KNIFE){const F0=FACAS[u.fk||0],kf=facaPose(e,u),q=e.swing>0?golpePose(e,F0):PARADA.slice(),i=F0.rev?1:0,w=e.swing>.3||e.fA?0:1;this.fq=(this.fq||0)+(w-(this.fq||0))*(1-exp(-pt*8));for(let j=0;j<3;j++)q[j]*=1.25;q[2]+=(.105*c+.015*cr)*this.fq;q[1]+=(-.05*c-.075*cr)*this.fq;q[3]+=(i?.12-.3*c-.2*cr:.12*c+.2*cr-.12)*this.fq;if(i)q[4]+=.35*cr*this.fq;{const A=e.fA&&F0[e.fA],a=A?suave(e.fT/.3)*suave((A.t-e.fT)/.5):0,b=e.swing>0?suave((1-e.swing)/.12)*suave(e.swing/.45):0;if(A){kf[1]*=.45;kf[2]-=.05*a;kf[0]+=.03*a}poeFaca(e,u,F0,kf,q,1-max(e.fA==='saca'&&e.fT<.3?1:a,b))}this.dd=kf.mao;B.visible=true}
       else{const q=lancaPose(this.lan,e,LANCA[1],pt),l=e.lanca,w=e.prep>0||e.swing>0?0:1;for(const o of B.children)o.visible=e.swing>0?!!l:e!==me||!!e.nade[G-NADE];pino(u,this.lan,e);this.dd=e.swing>0&&!l?DEDOS.length+(G-NADE)*2+(e.swing>.7||e.swing<.25?1:2):0;B.position.set(q[0],q[1]-(.05*c+.075*cr)*w,q[2]+(.105*c+.015*cr)*w);B.rotation.set(q[3]+(.12*c+.2*cr)*w,q[4],q[5])}
       B.updateMatrix();
       if(G===KNIFE&&(e.fA||e.swing>0)){const o=pontaDe(u),v=V(),d=V(),T0=P.neck.clone().lerp(P.hip,.35); // a lâmina nunca atravessa a cabeça nem o peito: chegando perto, a mão abre caminho para a frente
@@ -1321,7 +1321,7 @@ class Stick{
           if(k>q){leva(new T.Quaternion().setFromAxisAngle(B.clone().cross(lb).normalize(),k-q),V(...c0).applyMatrix4(m));alcance();B.copy(h.W).sub(h.D).transformDirection(m)}this.lb=B;this.lbt=t}
         Bm[n]=h.W.clone().sub(h.D).transformDirection(m);{const O=h.G.oval,k=(this.luva?.95:1.04)*X,q=o.ov=o.ov||{u:V(),v:V(),c:V()};q.u.copy(O.u).transformDirection(m);q.v.copy(O.v).transformDirection(m);q.a=O.a*k;q.b=O.b*k;q.c.copy(O.c);const l=O.c.length();if(l>1e-5)q.c.transformDirection(m).multiplyScalar(l*X)}}
       else if(e.cartaz){P.hL=P.sL.clone().addScaledVector(r,-.085-.006*sin(t*2)).addScaledVector(f,.06).addScaledVector(UP,-.5);this.lv=null} // no menu a mão livre fica caída ao lado do corpo
-      else{const pr=e.prep>0||e.swing>0,c=-sF*(.25*amp+.75*cr),a=P.neck.clone().addScaledVector(r,-(D.o+.035-.05*cr)).addScaledVector(f,.19+.17*c+.05*cr).addScaledVector(UP,-.4+.09*c+.09*cr);const S=this.lan;
+      else{const pr=e.prep>0||e.swing>0,c=-sF*(.25*amp+.75*cr)*.55,a=P.neck.clone().addScaledVector(r,-(D.o+.035-.05*cr)).addScaledVector(f,.19+.17*c+.05*cr).addScaledVector(UP,-.4+.09*c+.09*cr);const S=this.lan;
         let v=0;if(G>=NADE){const T1=S.g||0,pin=pr&&e.prep>0?suave(T1/.12)*(1-suave((T1-.2)/.2)):0,fr=e.prep>0?suave((T1-.18)/.25):e.swing>0?suave((e.swing-.45)/.5):0;a.lerp(P.neck.clone().addScaledVector(r,-.2).addScaledVector(f,.46).addScaledVector(UP,-.1),fr);if(pin)a.lerp(em(V(-.05,.07,-.03).applyMatrix4(u.bolt.matrix)),pin);v=fr}
         this.lv=(this.lv||a.clone().sub(p)).lerp(_pa.copy(a).sub(p),1-exp(-pt*22));P.hL=this.lv.clone().add(p);P.mL=null;this.lf=v}}
     P.eR=cot('R',1);P.eL=cot('L',-1);this.Bm=Bm;
