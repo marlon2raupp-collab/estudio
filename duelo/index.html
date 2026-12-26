@@ -676,107 +676,107 @@ function gunPic(i,sk=0){ // retrato da arma
 const BRI=[];function tecido(o,b=.13){ // material com um brilho da própria cor, que apaga à noite
   const m=new T.MeshPhongMaterial({specular:0,shininess:1,...o}),u={value:b};BRI.push([u,b]);
   m.onBeforeCompile=s=>{s.uniforms.uBri=u;s.fragmentShader='uniform float uBri;\n'+s.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*uBri;')};return m}
-const LISO=tecido({}),PINT=tecido({vertexColors:true,side:T.DoubleSide}),VAZIO=new T.BufferGeometry();VAZIO.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));
-const ROSTO=new T.SphereGeometry(1.012,28,20,1.5*PI-.95,1.9,PI/2-.85,1.7),CORPO=new T.CylinderGeometry(1,1,1,12),BRANCO=canvasTex(4,4,g=>{g.fillStyle='#fff';g.fillRect(0,0,4,4)});
-const SAPATO=(()=>{const a=new T.SphereGeometry(1,14,10);a.scale(.039,.037,.092);a.translate(0,-.006,.052);const b=new T.CylinderGeometry(.043,.045,.055,14);b.translate(0,.022,-.002);return fuse([a,b],[['position',3],['normal',3]])})(),SOLA=(()=>{const a=new T.SphereGeometry(1,14,8);a.scale(.044,.013,.101);a.translate(0,-.034,.053);return a})();
+const PINT=tecido({vertexColors:true,side:T.DoubleSide}),VAZIO=new T.BufferGeometry();VAZIO.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));
+const traco=(w,skinning)=>{const m=new T.MeshBasicMaterial({color:col('#15131a'),side:T.BackSide,skinning});m.onBeforeCompile=s=>{s.uniforms.uTr={value:w};s.vertexShader='uniform float uTr;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=vec3(position)+normal*uTr;')};return m},HS=.19,TR1=traco(.0052,true),TR2=traco(.026,false),TR3=traco(.026,true); // contorno escuro; HS = meia cabeça em metros
 const cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.SphereGeometry(1,16,12),UP=V(0,1,0),_d=V();
 function place(m,a,b,r){_d.copy(b).sub(a);const L=_d.length()||1e-4;m.position.copy(a).addScaledVector(_d,.5);m.quaternion.setFromUnitVectors(UP,_d.divideScalar(L));m.scale.set(r,L,r)}
 function ik(a,b,l1,l2,pole){const n=b.clone().sub(a),D=n.length()||1e-4;n.divideScalar(D);const L=min(D,l1+l2-.001),x=(l1*l1-l2*l2+L*L)/(2*L),h=Math.sqrt(max(0,l1*l1-x*x)),p=pole.clone().addScaledVector(n,-pole.dot(n)).normalize();return a.clone().addScaledVector(n,x).addScaledVector(p,h)}
 /* visual: b corpo, p pele, t roupa, c cor da roupa, h cabelo, k cor do cabelo, a chapéu, g rosto (posição em cada lista de roupas.js) */
-const CAMPOS={b:2,p:AT.PELES.length,t:AT.OUTFITS.length,c:AT.CORES.length,h:AT.HAIR.length,k:AT.CABELOS.length,a:AT.HATS.length,g:AT.FACES.length},padrao=b=>b?{b:1,p:1,t:17,c:0,h:2,k:1,a:2,g:0}:{b:0,p:0,t:1,c:0,h:0,k:1,a:1,g:0};
+const CAMPOS={b:2,p:AT.PELES.length,t:AT.OUTFITS.length,c:AT.CORES.length,h:AT.HAIR.length,k:AT.CABELOS.length,a:AT.HATS.length,g:AT.FACES.length},padrao=b=>b?{b:1,p:10,t:23,c:8,h:17,k:15,a:0,g:0}:{b:0,p:10,t:22,c:8,h:16,k:12,a:0,g:0};
 const arruma=l=>{const d=padrao(l&&l.b?1:0),o={};for(const k in CAMPOS){const v=l&&l[k];o[k]=Number.isInteger(v)&&v>=0&&v<CAMPOS[k]?v:d[k]}return o},arrumaT=s=>GUNS.map((_,i)=>{const v=Array.isArray(s)?s[i]:0;return Number.isInteger(v)&&AT.SKINS[v]?v:0});
 function sorteia(b){const u=f=>random()<f,I=(L,f)=>pick(L.map((o,i)=>f(o,i)?i:-1).filter(i=>i>=0));
-  return{b,p:b?pick([1,2,3,4,5,6]):u(.35)?0:pick([1,2,3,4,5,6,7]),t:I(AT.OUTFITS,(o,i)=>i&&(b||!o.k)),c:random()*AT.CORES.length|0,h:b?pick([2,2,6,7,8,9,10,11,12,13,14,15]):pick([1,1,3,3,4,5,6,7,14,15]),k:u(.7)?random()*6|0:random()*AT.CABELOS.length|0,a:u(.45)?0:I(AT.HATS,(o,i)=>i&&(b||![2,9,10,17].includes(i))),g:u(.55)?0:I(AT.FACES,(o,i)=>i&&(!b||i!==7&&i!==8))}}
-opt.look=arruma(opt.look||padrao(opt.who));opt.sk=arrumaT(opt.sk);
-const _o=new T.Object3D(),_pa=V(),_pb=V(),_bx=V(),_by=V(),_bz=V(),_bm=new T.Matrix4();
+  return{b,p:u(.4)?10:pick([1,2,3,4,5,6]),t:I(AT.OUTFITS,(o,i)=>i&&(b||!o.k&&!o.crop)),c:random()*AT.CORES.length|0,h:b?pick([2,17,17,18,18,19,19,8,10,11,12,13,14,15]):pick([16,16,16,16,3,4,5,6,7,14,15]),k:u(.7)?pick([0,1,2,3,12,12,13,14]):random()*AT.CABELOS.length|0,a:u(.45)?0:I(AT.HATS,(o,i)=>i&&(b||![2,9,10,17].includes(i))),g:u(.55)?0:I(AT.FACES,(o,i)=>i&&(!b||i!==7&&i!==8))}}
+if(opt.look&&opt.bv!==2){ // boneco salvo antes do corpo novo: o de fábrica vira o novo de fábrica; o montado só troca a pele preta e a careca
+  const l=opt.look,b=l.b?1:0,F=b?{p:1,t:17,c:0,h:2,k:1,a:2,g:0}:{p:0,t:1,c:0,h:0,k:1,a:1,g:0},d=padrao(b);if(Object.keys(F).every(k=>l[k]===F[k]))opt.look=d;else if(l.p===0){l.p=d.p;if(!l.h){l.h=d.h;l.k=d.k}}}
+opt.bv=2;opt.look=arruma(opt.look||padrao(opt.who));opt.sk=arrumaT(opt.sk);
+const _q2=new T.Quaternion(),_q3=new T.Quaternion(),_e1=new T.Euler(),_up=V(),_pa=V(),_pb=V(),_bx=V(),_by=V(),_bz=V(),_bm=new T.Matrix4();
 class Stick{
   constructor(color){
     this.g=new T.Group();scene.add(this.g);this.cor=color;const add=(geo,m,par=this.g)=>{const o=new T.Mesh(geo,m);o.castShadow=true;par.add(o);return o};
-    const lot=(geo,n)=>{const o=new T.InstancedMesh(geo,LISO,n);o.castShadow=true;o.frustumCulled=false;o.instanceMatrix.setUsage(T.DynamicDrawUsage);o.setColorAt(0,LISO.color);this.g.add(o);return o};
-    this.lim=lot(CORPO,24);this.jun=lot(ball,10);this.pes=lot(SAPATO,2);this.sola=lot(SOLA,2); // corpo e mangas, juntas, sapatos
-    this.head=add(ball,tecido({},.06));this.head.scale.setScalar(.185);
-    this.tela=document.createElement('canvas');this.tela.width=this.tela.height=512;const ft=new T.CanvasTexture(this.tela);ft.encoding=T.sRGBEncoding;ft.anisotropy=4;
-    this.face=add(ROSTO,tecido({transparent:true,polygonOffset:true,polygonOffsetFactor:-1,map:ft},.12),this.head);this.face.castShadow=false;
-    const hm=tecido({side:T.DoubleSide,specular:col('#8a5a38'),shininess:22},.05);this.cab=add(VAZIO,hm,this.head);this.adorno=add(VAZIO,PINT,this.head);
-    this.tr=[.036,.055,.064,.064,.056,.043,.026,.008];{const n=8,m=10,g=new T.BufferGeometry(),I=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(n*m*3),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(n*m*3),3));for(let i=0;i<n-1;i++)for(let j=0;j<m;j++){const a=i*m+j,b=i*m+(j+1)%m;I.push(a,a+m,b,b,a+m,b+m)}g.setIndex(I);this.rabo=add(g,hm);this.rabo.frustumCulled=false} // rabo de cavalo solto
-    this.tor=add(VAZIO,tecido({side:T.DoubleSide,map:BRANCO}));this.ext=add(VAZIO,PINT);this.saia=add(VAZIO,PINT);this.capa=add(VAZIO,PINT);
-    this.arm=add(cyl,tecido({color:col(color)},.25));this.guns=GUNS.map((_,i)=>{const g=buildGun(i);g.visible=false;this.g.add(g);return g});
+    const ossos=n=>new T.Skeleton(Array.from({length:n},()=>new T.Bone()),Array.from({length:n},()=>new T.Matrix4())),pele=(m,e,par=this.g)=>{const o=new T.SkinnedMesh(VAZIO,m);o.castShadow=m.type!=='MeshBasicMaterial';o.frustumCulled=false;o.bind(e,new T.Matrix4());par.add(o);return o};
+    this.tela=document.createElement('canvas');this.tela.width=this.tela.height=1024;const rt=new T.CanvasTexture(this.tela);rt.encoding=T.sRGBEncoding;rt.anisotropy=4;
+    this.esq=ossos(14);this.corpo=pele(tecido({vertexColors:true,side:T.DoubleSide,skinning:true,map:rt}),this.esq);this.corpoT=pele(TR1,this.esq); // corpo inteiro e o contorno
+    this.head=add(AT.CABECA,tecido({},.1));this.head.scale.setScalar(HS);add(AT.CABECA,TR2,this.head).castShadow=false;
+    this.rosto=document.createElement('canvas');this.rosto.width=1152;this.rosto.height=768;const ft=new T.CanvasTexture(this.rosto);ft.encoding=T.sRGBEncoding;ft.anisotropy=4;ft.repeat.set(1/3,.5);
+    this.face=add(AT.ROSTO,tecido({transparent:true,polygonOffset:true,polygonOffsetFactor:-1,map:ft,side:T.DoubleSide},.15),this.head);this.face.castShadow=false;this.pisca=random()*5;
+    this.esqC=ossos(2);const hm=tecido({side:T.DoubleSide,color:0xffffff,specular:col('#8a5a38'),shininess:18},.06);this.cab=pele(tecido({side:T.DoubleSide,vertexColors:true,skinning:true,specular:col('#33271f'),shininess:16},.08),this.esqC);this.cabT=pele(TR3,this.esqC);this.adorno=add(VAZIO,PINT,this.head);this.adornoT=add(VAZIO,TR2,this.head);this.adornoT.castShadow=false;
+    this.saia=add(VAZIO,PINT);this.capa=add(VAZIO,PINT);
+    this.guns=GUNS.map((_,i)=>{const g=buildGun(i);g.visible=false;this.g.add(g);return g});
     this.flash=new T.Mesh(new T.PlaneGeometry(.5,.5),FLASH);this.flash.visible=false;scene.add(this.flash);
-    this.P=null;this.rag=null;this.hair=null;this.fw=V(0,0,-1);this.sp=0;this.wear(padrao(0));
+    this.P=null;this.rag=null;this.fw=V(0,0,-1);this.sp=0;this.wear(padrao(0));
   }
   wear(l){ // veste: monta as malhas da roupa, do cabelo e dos acessórios
     l=arruma(l);const ch=JSON.stringify(l);if(ch===this.lk)return;this.lk=ch;
-    const c=AT.CORES[l.c][1],kc=AT.CABELOS[l.k][1],pele=AT.PELES[l.p][1],H=AT.HAIR[l.h],R=AT.roupa(l.t,c,l.b===1),o=R.o;
-    const troca=(m,g,fixa)=>{if(m.geometry!==VAZIO&&!m.fixa)m.geometry.dispose();m.geometry=g||VAZIO;m.fixa=!!fixa;m.visible=!!g};
-    this.head.material.color.copy(col(pele));this.cab.material.color.copy(col(kc));troca(this.cab,(AT.HATS[l.a].cobre?AT.cabeloBaixo:AT.cabelo)(l.h),1);this.rabo.visible=!!H.rabo;this.hair=null;
-    const k=new T.Color(pele),y=k.r*.3+k.g*.59+k.b*.11;AT.rosto(this.tela.getContext('2d'),l.b===1,l.p===0?0:y<.5?2:1);this.face.material.map.needsUpdate=true;
-    troca(this.adorno,AT.cabeca(l.a,l.g,c,this.cor,kc));troca(this.tor,R.tronco);troca(this.ext,R.extra);troca(this.saia,R.saia);troca(this.capa,R.capa);
-    const m=this.tor.material;if(m.map!==BRANCO)m.map.dispose();m.map=AT.telaRoupa(l.t,c)||BRANCO;
-    const L=[],J=[],S=o.sr||.048,U=o.lr||.054,longa=o.s===2,calca=o.l===2,luva=R.luva||pele,x=(a,b,r,k,p=0,q=1)=>L.push({a,b,r,k:col(k),p,q}),j=(n,r,k)=>J.push({n,r,k:col(k)});
-    x('hip','neck',.045,pele);x('neck','top',.035,pele);j('hip',.045,pele);j('neck',.045,pele);
-    for(const s of'RL'){x('neck','e'+s,.036,pele);x('e'+s,'h'+s,.034,pele);x('hip','k'+s,.042,pele);x('k'+s,'f'+s,.038,pele);
-      if(o.s)x('neck','e'+s,S,R.corM,0,longa?1:o.s);if(longa)x('e'+s,'h'+s,S,R.corM,0,.84);if(R.punho&&longa)x('e'+s,'h'+s,S*1.18,R.punho,.74,.88);if(R.luva)x('e'+s,'h'+s,.043,luva,.8,1);
-      if(o.l)x('hip','k'+s,U,R.corP,0,calca?1:o.l);if(calca)x('k'+s,'f'+s,U*.95,R.corP,0,.93);if(R.punho&&calca)x('k'+s,'f'+s,U*1.12,R.punho,.8,.93);if(R.meia)x('k'+s,'f'+s,.043,R.meia,.4,1);
-      j('e'+s,R.osso?.052:longa?S:.045,R.osso||(longa?R.corM:pele));j('h'+s,.052,luva);j('k'+s,R.osso?.057:calca?U:.045,R.osso||(calca?R.corP:pele));
-      if(!R.sap){x('f'+s,'t'+s,.036,pele);j('f'+s,.045,pele)}}
-    this.longa=o.k==='longa';this.L=L;this.J=J;this.faixa=max(.05,o.s?S+.006:0);this.pes.visible=this.sola.visible=!!R.sap;
-    for(const[m,Q]of[[this.lim,L],[this.jun,J]]){m.count=Q.length;Q.forEach((q,i)=>m.setColorAt(i,q.k));m.instanceColor.needsUpdate=true}
-    if(R.sap){const a=col(R.sap),b=col(R.sap==='#f3f0e7'?'#c9ced6':'#f3f0e7');for(const i of[0,1]){this.pes.setColorAt(i,a);this.sola.setColorAt(i,b)}this.pes.instanceColor.needsUpdate=this.sola.instanceColor.needsUpdate=true}
+    const c=AT.CORES[l.c][1],kc=AT.CABELOS[l.k][1],pele=AT.PELES[l.p][1],R=AT.roupa(l.t,c,l.b===1),o=R.o,longa=o.s===2,D=this.med=AT.MED[l.b];
+    const troca=(m,g,fixa,m2)=>{if(m.geometry!==VAZIO&&!m.fixa)m.geometry.dispose();m.geometry=g||VAZIO;m.fixa=!!fixa;m.visible=!!g;if(m2){m2.geometry=m.geometry;m2.visible=!!g}};
+    this.head.material.color.copy(col(pele));troca(this.cab,AT.cabelo(l.h,l.k,!!AT.HATS[l.a].cobre),1,this.cabT);
+    const k=new T.Color(pele),y=k.r*.3+k.g*.59+k.b*.11,rk=l.b+'|'+(l.p===0?0:y<.5?2:1);if(rk!==this.rk){this.rk=rk;AT.rosto(this.rosto.getContext('2d'),l.b===1,+rk[2]);this.face.material.map.needsUpdate=true}
+    troca(this.adorno,AT.cabeca(l.a,l.g,c,this.cor,kc),0,this.adornoT);troca(this.saia,R.saia);troca(this.capa,R.capa);
+    const ck=[l.b,l.p,l.t,l.c,this.cor].join();if(ck!==this.ck){this.ck=ck;troca(this.corpo,AT.corpo(l.t,c,l.b===1,pele,R,'#'+new T.Color(this.cor).getHexString()),0,this.corpoT);AT.telaCorpo(this.tela,l.t,c,R);this.corpo.material.map.needsUpdate=true}
+    this.longa=o.k==='longa';
     this.fp={braco:longa?R.corM:l.p?pele:'#24262b',mao:R.luva?(R.luva==='#17181b'?'#3a3d45':R.luva):l.p?pele:'#4a505c'}} // cores dos braços em primeira pessoa
   paint(s){this.guns.forEach((g,i)=>pintar(g,i,s[i]))}
-  sync(){const P=this.P;if(!P||!this.g.visible)return;
-    this.L.forEach((q,i)=>{const a=P[q.a],b=P[q.b];place(_o,q.p?_pa.copy(a).lerp(b,q.p):a,q.q<1?_pb.copy(a).lerp(b,q.q):b,q.r);_o.updateMatrix();this.lim.setMatrixAt(i,_o.matrix)});this.lim.instanceMatrix.needsUpdate=true;
-    _o.quaternion.set(0,0,0,1);this.J.forEach((q,i)=>{_o.position.copy(P[q.n]);_o.scale.setScalar(q.r);_o.updateMatrix();this.jun.setMatrixAt(i,_o.matrix)});this.jun.instanceMatrix.needsUpdate=true;
-    if(this.pes.visible){['R','L'].forEach((s,i)=>{_bz.copy(P['t'+s]).sub(P['f'+s]).normalize();_by.copy(P['k'+s]).sub(P['f'+s]);if(abs(_bz.y)<.5)_by.lerp(UP,.8);_bx.crossVectors(_by,_bz).normalize();_by.crossVectors(_bz,_bx);_bm.makeBasis(_bx,_by,_bz).setPosition(P['f'+s]);this.pes.setMatrixAt(i,_bm);this.sola.setMatrixAt(i,_bm)});this.pes.instanceMatrix.needsUpdate=this.sola.instanceMatrix.needsUpdate=true}}
-  dress(){ // põe tronco, saia, capa e rabo de cavalo no lugar
-    if(!this.g.visible)return;const P=this.P,up=P.neck.clone().sub(P.hip),len=up.length();up.normalize();
-    _bx.crossVectors(this.fw,up);if(_bx.lengthSq()<.01)_bx.set(1,0,0);_bx.normalize();_bz.crossVectors(_bx,up);const q=this.tor.quaternion.setFromRotationMatrix(_bm.makeBasis(_bx,up,_bz));
-    this.tor.position.copy(P.hip);this.tor.scale.y=len/AT.LT;this.ext.position.copy(P.hip);this.ext.quaternion.copy(q);this.ext.scale.y=len/AT.LT;
+  quadro(){ // ombros e quadris a partir do tronco: peito pode virar em relação ao quadril
+    const P=this.P,up=_up.copy(P.neck).sub(P.hip).normalize(),D=this.med;_bx.crossVectors(this.fw,up);if(_bx.lengthSq()<.01)_bx.set(1,0,0);_bx.normalize();_bz.crossVectors(_bx,up);this.q0=this.q0||new T.Quaternion();this.q1=this.q1||new T.Quaternion();this.q0.setFromRotationMatrix(_bm.makeBasis(_bx,up,_bz));this.q1.copy(this.q0).multiply(_e2.setFromAxisAngle(UP,this.tw||0));
+    for(const s of[1,-1]){const n=s>0?'R':'L';(P['s'+n]=P['s'+n]||V()).set(s*D.o,-.075,0).applyQuaternion(this.q1).add(P.neck);(P['q'+n]=P['q'+n]||V()).set(s*D.q,-.02,0).applyQuaternion(this.q0).add(P.hip)}}
+  cara(n){const k=AT.CARAS[n]||0;if(k===this.crt)return;this.crt=k;this.face.material.map.offset.set(k%3/3,k<3?.5:0)}
+  sync(){const P=this.P;if(!P||!this.g.visible)return;const B=this.esq.bones,D=this.med,S=(i,a,q,len,x,y)=>{ // osso i: começa em a, gira q, estica len; (x,y) é o lugar dele no molde
+      _bm.makeTranslation(-x,-y,0);B[i].matrixWorld.compose(a,q,_pb.set(1,len,1)).multiply(_bm)},U=P.neck.distanceTo(P.hip)/.54;
+    this.quadro();S(0,P.hip,this.q0,U,0,.92);S(1,P.neck,this.q1,U,0,1.46);
+    for(const s of[1,-1]){const n=s>0?'R':'L',k=s>0?0:6,x=s*D.o,z=s*D.q;
+      const seg=(i,a,b,q,L,X,Y)=>{_pa.copy(b).sub(a);const l=_pa.length()||1e-4;_pa.divideScalar(l);_by.set(0,-1,0).applyQuaternion(q);_q2.setFromUnitVectors(_by,_pa).multiply(q);S(i,a,_q2,clamp(l/L,.6,1.5),X,Y);return q.copy(_q2)};
+      _q3.copy(this.q1);seg(2+k,P['s'+n],P['e'+n],_q3,AT.BR,x,AT.OY);seg(3+k,P['e'+n],P['h'+n],_q3,AT.BR,x,AT.OY-AT.BR);S(4+k,P['h'+n],_q3,1,x,AT.OY-2*AT.BR);
+      _q3.copy(this.q0);seg(5+k,P['q'+n],P['k'+n],_q3,AT.PE,z,AT.QY);seg(6+k,P['k'+n],P['f'+n],_q3,AT.PE,z,AT.QY-AT.PE);
+      _bz.copy(P['f'+n]).sub(P['t'+n]).normalize();_by.copy(P['k'+n]).sub(P['f'+n]);if(abs(_bz.y)<.5)_by.lerp(UP,.8);_bx.crossVectors(_by,_bz).normalize();_by.crossVectors(_bz,_bx);_q3.setFromRotationMatrix(_bm.makeBasis(_bx,_by,_bz));S(7+k,P['f'+n],_q3,1,z,.045)}
+    const C=this.esqC.bones,h=this.head;C[0].matrixWorld.compose(h.position,h.quaternion,_pb.setScalar(HS));const yaw=_e1.setFromQuaternion(h.quaternion,'YXZ').y; // o cabelo comprido fica pendurado: não inclina com a cabeça
+    _q3.setFromEuler(_e1.set(this.rag?0:-min(.55,this.sp*.075)-sin(clock*2.3)*.015,yaw,sin(clock*7)*.012*this.sp,'YXZ'));if(this.rag)_q3.copy(this.q1);C[1].matrixWorld.compose(h.position,_q3,_pb)}
+  dress(){ // põe tronco, saia e capa no lugar
+    if(!this.g.visible)return;const P=this.P,up=P.neck.clone().sub(P.hip).normalize();
+    const q=this.q1;
     if(this.capa.visible){this.capa.position.copy(P.neck).addScaledVector(up,.01);this.capa.quaternion.copy(q).multiply(_e2.setFromAxisAngle(_bx.set(1,0,0),-.1-min(.95,this.sp*.13)-sin(clock*5)*.03*(1+this.sp)))}
-    if(this.saia.visible){const lg=P.hip.clone().sub(P.kR.clone().add(P.kL).multiplyScalar(.5)).normalize().lerp(up,.45).normalize();this.saia.quaternion.setFromUnitVectors(UP,lg);this.saia.position.copy(P.hip);const sy=clamp((P.hip.y-min(P.fR.y,P.fL.y))/.86,.4,1);let w=1;if(this.longa)for(const n of['kR','kL','fR','fL']){const v=_pa.copy(P[n]).sub(P.hip),d=max(0,-v.dot(lg)),r=v.addScaledVector(lg,d).length();if(d/sy<.76)w=max(w,(r+.09)/(.1+.27*d/sy))}this.saia.scale.set(min(w,1.9),sy,min(w,1.9))} // o vestido longo abre com o passo
-    if(!this.rabo.visible)return;const b=V(0,.5,1.16).multiplyScalar(.185).applyQuaternion(this.head.quaternion).add(P.head),n=8,D=.062;
-    if(!this.hair||this.hair[0].p.distanceTo(b)>1.5){const bz=V(0,0,1).applyQuaternion(this.head.quaternion);this.hair=this.tr.map((_,k)=>{const p=b.clone().addScaledVector(bz,min(k,2)*D*.8).add(V(0,-max(0,k-1)*D,0));return{p,q:p.clone()}})}const H=this.hair,bk=V(0,.12,1).applyQuaternion(this.head.quaternion);H[0].p.copy(b);H[1].p.copy(b).addScaledVector(bk,D*.95);
-    for(let k=2;k<n;k++){const o=H[k],v=o.p.clone().sub(o.q).multiplyScalar(.88);if(v.length()>.12)v.setLength(.12);o.q.copy(o.p);o.p.add(v);o.p.y-=.0042}
-    for(let j=0;j<3;j++)for(let k=2;k<n;k++){const o=H[k],d=o.p.clone().sub(H[k-1].p);o.p.copy(H[k-1].p).addScaledVector(d.normalize(),D);const w=o.p.clone().sub(P.head),L=w.length();if(L<.25){if(w.y>0)w.y*=.3;o.p.addScaledVector(w,(.25-L)/L)}o.p.y=max(.05,o.p.y)}
-    const A=this.rabo.geometry.attributes,X=V(1,0,0).applyQuaternion(this.head.quaternion),d=V(),u=V(),w=V();for(let k=0;k<n;k++){d.copy(H[min(n-1,k+1)].p).sub(H[max(0,k-1)].p).normalize();u.copy(X).addScaledVector(d,-X.dot(d)).normalize();w.crossVectors(d,u);for(let j=0;j<10;j++){const a=j/10*2*PI,c=cos(a),s=sin(a),x=u.x*c+w.x*s,y=u.y*c+w.y*s,z=u.z*c+w.z*s,i=k*10+j,r=this.tr[k],p=H[k].p;A.position.setXYZ(i,p.x+x*r,p.y+y*r,p.z+z*r);A.normal.setXYZ(i,x,y,z)}}A.position.needsUpdate=A.normal.needsUpdate=true}
+    if(this.saia.visible){const lg=P.hip.clone().sub(P.kR.clone().add(P.kL).multiplyScalar(.5)).normalize().lerp(up,.45).normalize();this.saia.quaternion.setFromUnitVectors(UP,lg);this.saia.position.copy(P.hip);const sy=clamp((P.hip.y-min(P.fR.y,P.fL.y))/.86,.4,1);let w=1;if(this.longa)for(const n of['kR','kL','fR','fL']){const v=_pa.copy(P[n]).sub(P.hip),d=max(0,-v.dot(lg)),r=v.addScaledVector(lg,d).length();if(d/sy<.76)w=max(w,(r+.1)/(.145+.36*d/sy))}this.saia.scale.set(min(w,1.9),sy,min(w,1.9))} // o vestido longo abre com o passo
+  }
   pose(e,t){
-    const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,aim=dirOf(e.yaw,e.pitch),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;
+    const f=dirOf(e.yaw,0),r=V(cos(e.yaw),0,-sin(e.yaw)),k=e.duck,p=e.pos,aim=dirOf(e.yaw,e.pitch),sp=hypot(e.vel.x,e.vel.z),amp=min(1,sp/4)*(e.ground?1:.4);this.fw.copy(f);this.sp+=(sp-this.sp)*.12;const D=this.med,armado=!e.solto&&e.gun<5;this.tw=e.solto?0:e.gun<4?-.5:e.gun===4?-.12:.15;
     const at=(x,y,z)=>p.clone().addScaledVector(r,x).addScaledVector(f,z).setY(p.y+y);
     const bob=abs(sin(e.phase))*.04*amp+sin(t*2.2)*.008,P={};
-    P.hip=at(0,.92-.42*k+bob,-.05*k);P.neck=at(0,1.46-.5*k+bob,.06+.1*k+.05*amp);
+    P.hip=at(0,.915-.42*k+bob,-.05*k);P.neck=at(0,1.46-.5*k+bob,(e.solto?-.03:.06)+.1*k+.05*amp);
     P.head=P.neck.clone().addScaledVector(UP,.21).addScaledVector(f,.03);P.top=P.head;
     const mv=sp>.2?V(e.vel.x/sp,0,e.vel.z/sp):f;
-    for(const s of[-1,1]){const q=e.phase+(s>0?0:PI),n=s>0?'R':'L',base=at(s*.13,0,s*-.09-(s>0?.12*k:-.2*k));
+    for(const s of[-1,1]){const q=e.phase+(s>0?0:PI),n=s>0?'R':'L',base=e.solto?at(s*(D.q+.045),0,.02):at(s*(D.q+.035),0,s*-.09-(s>0?.12*k:-.2*k));
       const lift=e.ground?max(0,cos(q))*.2*amp:.22+s*.07;
-      P['f'+n]=base.addScaledVector(mv,sin(q)*.4*amp).setY(p.y+.045+lift);P['k'+n]=ik(P.hip,P['f'+n],.46,.46,f.clone().addScaledVector(r,s*.3));P['t'+n]=P['f'+n].clone().addScaledVector(f,.13)}
+      P['f'+n]=base.addScaledVector(mv,sin(q)*.4*amp).setY(p.y+.045+lift);P['t'+n]=P['f'+n].clone().addScaledVector(f,.13).addScaledVector(r,s*.03)}
     if(e.slide>0){const q=min(1,e.slide*5,(SLIDE-e.slide)*8+.2);P.hip.lerp(at(0,.3,-.1),q);P.neck.lerp(at(0,.82,-.3),q);P.head.copy(P.neck).addScaledVector(UP,.21).addScaledVector(f,.04);
-      P.fR.lerp(at(.1,.08,.82),q);P.tR.copy(P.fR).addScaledVector(UP,.13);P.fL.lerp(at(-.16,.05,.3),q);P.tL.copy(P.fL).addScaledVector(f,.13);for(const n of'RL')P['k'+n]=ik(P.hip,P['f'+n],.46,.46,UP.clone().addScaledVector(r,n==='R'?.1:-.5))}
+      P.fR.lerp(at(.1,.08,.82),q);P.tR.copy(P.fR).addScaledVector(UP,.13);P.fL.lerp(at(-.16,.05,.3),q);P.tL.copy(P.fL).addScaledVector(f,.13);}
     if(e.fl>0){P.neck.addScaledVector(e.fd,.1*e.fl);P.head.addScaledVector(e.fd,.16*e.fl)}
+    this.P=P;this.quadro();for(const s of[1,-1]){const n=s>0?'R':'L',j=e.slide>0;P['k'+n]=ik(P['q'+n],P['f'+n],.44,.44,j?UP.clone().addScaledVector(r,s*.1):f.clone().addScaledVector(r,s*(.22+.25*k)))}
     const g=this.guns[e.gun];this.guns.forEach((x,i)=>x.visible=i===e.gun&&!e.solto);
     const pist=e.gun>=4,cut=sin((e.swing||0)*PI)-(e.prep||0)*.75,sh=P.neck.clone().addScaledVector(UP,-.05);
     const rel=e.reload>0?sin(PI*(1-e.reload/GUNS[e.gun].rel)):0;
     g.position.copy(sh).addScaledVector(r,e.gun>=5?.25:pist?.05:.12).addScaledVector(aim,(e.gun>=5?.36:pist?.46:.26)-e.kickV*.08+cut*.16).addScaledVector(r,-cut*.16).addScaledVector(UP,e.gun>=5?-.1+(e.prep||0)*.38:pist?.13:.05);
     g.rotation.set(e.pitch-rel*.35+e.kickV*.12,e.yaw+cut*.7,rel*.3,'YXZ');g.updateMatrix();
-    P.hR=g.userData.grip.clone().applyMatrix4(g.matrix);P.hL=g.userData.fore.clone().lerp(g.userData.magP,rel).applyMatrix4(g.matrix);P.hL.y-=rel*.08;if(e.gun>=5&&!night)P.hL=P.neck.clone().addScaledVector(r,-.27).addScaledVector(aim,.16).setY(P.neck.y-.42);if(e.solto)for(const s of[-1,1])P[s>0?'hR':'hL']=P.neck.clone().addScaledVector(r,s*(.3+.01*sin(t*2))).addScaledVector(aim,.05).setY(P.neck.y-.56);
-    P.eR=ik(P.neck,P.hR,.34,.34,V(0,-1,0).addScaledVector(r,.7));P.eL=ik(P.neck,P.hL,.36,.36,V(0,-1,0).addScaledVector(r,-.6));
+    P.hR=g.userData.grip.clone().applyMatrix4(g.matrix);P.hL=g.userData.fore.clone().lerp(g.userData.magP,rel).applyMatrix4(g.matrix);P.hL.y-=rel*.08;if(e.gun>=5&&!night)P.hL=P.neck.clone().addScaledVector(r,-.3).addScaledVector(aim,.2).setY(P.neck.y-.4);if(e.solto)for(const s of[-1,1])P[s>0?'hR':'hL']=P.neck.clone().addScaledVector(r,s*(.3+.01*sin(t*2))).addScaledVector(aim,.05).setY(P.neck.y-.56);
+    if(e.solto)for(const s of[1,-1])P[s>0?'hR':'hL'].copy(P['s'+(s>0?'R':'L')]).addScaledVector(r,s*(.075+.008*sin(t*2))).addScaledVector(f,.05+.01*sin(t*2+s)).addScaledVector(UP,-.505);
+    P.eR=ik(P.sR,P.hR,AT.BR,AT.BR,V(0,-1,0).addScaledVector(r,e.solto?.2:.55).addScaledVector(f,e.solto?-1:0));P.eL=ik(P.sL,P.hL,AT.BR,AT.BR,V(0,-1,0).addScaledVector(r,e.solto?-.2:-.45).addScaledVector(f,e.solto?-1:0));
+    this.cara(e.flash>0||e.fl>.25||e.swing>0?'brabo':(t+this.pisca)%3.7<.13?'pisca':e.solto&&(t+this.pisca)%11>8.6?'feliz':'normal');
     this.head.quaternion.setFromEuler(new T.Euler(e.pitch*.8,e.yaw,0,'YXZ'));this.P=P;this.draw();this.dress();
     if(this.flash.visible=e.flash>0){this.flash.position.copy(g.userData.muzzle).applyMatrix4(g.matrix);this.flash.quaternion.copy(cam.quaternion);this.flash.rotateZ(random()*6);this.flash.scale.setScalar(rnd(.8,1.5))}
   }
-  draw(){if(!this.g.visible)return;const P=this.P;this.head.position.copy(P.head);place(this.arm,P.neck.clone().lerp(P.eR,.5),P.neck.clone().lerp(P.eR,.78),this.faixa)}
+  draw(){if(!this.g.visible)return;const P=this.P;this.head.position.copy(P.head);this.quadro();}
   hitTest(o,d){ // cabeça, tronco, pernas
-    const P=this.P;if(!P)return null;let t=raySeg(o,d,P.head,P.head.clone().addScaledVector(UP,.01),.22);if(t!=null)return{t,head:true};
+    const P=this.P;if(!P)return null;let t=raySeg(o,d,P.head.clone().addScaledVector(UP,-.03),P.head.clone().addScaledVector(UP,.04),.215);if(t!=null)return{t,head:true};
     let best=null;const chk=(a,b,r,m)=>{const q=raySeg(o,d,a,b,r);if(q!=null&&(!best||q<best.t))best={t:q,mul:m}};
-    chk(P.hip,P.neck,.2,1);for(const s of'RL'){chk(P.hip,P['k'+s],.13,.7);chk(P['k'+s],P['f'+s],.12,.7);chk(P.neck,P['e'+s],.09,.7)}return best}
+    chk(P.hip,P.neck,.2,1);for(const s of'RL'){chk(P['q'+s],P['k'+s],.11,.7);chk(P['k'+s],P['f'+s],.1,.7);chk(P['s'+s],P['e'+s],.075,.7);chk(P['e'+s],P['h'+s],.06,.7)}return best}
   die(imp,head){ // vira boneco de pano (verlet)
     const P=this.P,N=['head','neck','hip','eR','eL','hR','hL','kR','kL','fR','fL','tR','tL'];
     const pts={};for(const n of N)pts[n]={p:P[n].clone(),q:P[n].clone().addScaledVector(imp,-(head?({head:.075,neck:.045})[n]||.012:({neck:.05,hip:.045,head:.04})[n]||.018)).add(V(rnd(-.01,.01),-.012,rnd(-.01,.01)))};
     const L=[['head','neck'],['neck','hip'],['neck','eR'],['eR','hR'],['neck','eL'],['eL','hL'],['hip','kR'],['kR','fR'],['hip','kL'],['kL','fL'],['fR','tR'],['fL','tL'],['head','hip']].map(([a,b])=>[pts[a],pts[b],a==='head'&&b==='hip'?.62:P[a].distanceTo(P[b])]);
-    const g=this.guns.find(x=>x.visible);this.rag={pts,L,g,v:imp.clone().multiplyScalar(1.5).add(V(rnd(-1,1),2.6,rnd(-1,1))),acc:0};this.flash.visible=false}
+    const g=this.guns.find(x=>x.visible);this.cara('morto');this.rag={pts,L,g,v:imp.clone().multiplyScalar(1.5).add(V(rnd(-1,1),2.6,rnd(-1,1))),acc:0};this.flash.visible=false}
   step(dt){const R=this.rag;R.acc=min(R.acc+dt,.05);
     while(R.acc>=1/60){R.acc-=1/60;
       for(const n in R.pts){const o=R.pts[n],v=o.p.clone().sub(o.q).multiplyScalar(.985);o.q.copy(o.p);o.p.add(v);o.p.y-=.0045}
       for(let k=0;k<7;k++){for(const[a,b,l]of R.L){const d=b.p.clone().sub(a.p),D=d.length()||1e-4;if(l===.62&&D>l)continue;d.multiplyScalar((D-l)/D/2);a.p.add(d);b.p.sub(d)}
-        for(const n in R.pts){const o=R.pts[n],p=o.p,r=n==='head'?.185:.05;if(p.y<r){p.y=r;o.q.x+=(p.x-o.q.x)*.35;o.q.z+=(p.z-o.q.z)*.35}
+        for(const n in R.pts){const o=R.pts[n],p=o.p,r=n==='head'?.19:/^(neck|hip)$/.test(n)?.11:.055;if(p.y<r){p.y=r;o.q.x+=(p.x-o.q.x)*.35;o.q.z+=(p.z-o.q.z)*.35}
           for(const b of boxes)if(p.x>b.x0-r&&p.x<b.x1+r&&p.y>b.y0-r&&p.y<b.y1+r&&p.z>b.z0-r&&p.z<b.z1+r){const s=[p.x-b.x0+r,b.x1+r-p.x,p.y-b.y0+r,b.y1+r-p.y,p.z-b.z0+r,b.z1+r-p.z],i=s.indexOf(min(...s));p[i<2?'x':i<4?'y':'z']+=(i%2?1:-1)*s[i]}}}
       if(R.g&&R.v){const g=R.g;R.v.y-=.2;const h=rayWorld(g.position,R.v.clone().normalize(),R.v.length()/60+.05);if(h){if(h.n.y>.5){R.v=null;g.position.y+=-g.position.y%1+(g.position.y>1?1:0)+.03;g.rotation.set(0,g.rotation.y,PI/2,'YXZ')}else R.v.multiplyScalar(-.2)}else{g.position.addScaledVector(R.v,1/60);g.rotation.x+=.12;g.rotation.y+=.05}}
     }
@@ -1228,7 +1228,7 @@ const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':
 $('time').onclick=e=>{const b=e.target.closest('button');if(b){opt.night=+b.dataset.v;save();lab();setPlace(opt.night);poster()}};
 let robo=null;const novoRobo=()=>{const b=random()<.75?1-opt.look.b:opt.look.b;robo={l:sorteia(b),s:GUNS.map(()=>random()<.7?random()*AT.SKINS.length|0:0)}};novoRobo();
 const lookKeys=Object.keys(CAMPOS),deRede=g=>{const a=arr(g.l);return{l:a.length?arruma(Object.fromEntries(lookKeys.map((k,i)=>[k,a[i]]))):padrao(g.f?1:0),s:arrumaT(g.s)}};
-function dressUp(){const o=net&&net.foe?deRede(net.foe):robo;me.stick.wear(opt.look);me.stick.paint(opt.sk);vguns.forEach((g,i)=>pintar(g,i,opt.sk[i]));bot.stick.wear(o.l);bot.stick.paint(o.s);me.stick.hair=bot.stick.hair=null;armM.color.copy(col(me.stick.fp.braco));handM.color.copy(col(me.stick.fp.mao))}
+function dressUp(){const o=net&&net.foe?deRede(net.foe):robo;me.stick.wear(opt.look);me.stick.paint(opt.sk);vguns.forEach((g,i)=>pintar(g,i,opt.sk[i]));bot.stick.wear(o.l);bot.stick.paint(o.s);armM.color.copy(col(me.stick.fp.braco));handM.color.copy(col(me.stick.fp.mao))}
 function fotosArmas(){GUNS.forEach((_,i)=>{const s=opt.sk[i];if(PICs[i]===s)return;PICs[i]=s;PIC[i]=s?gunPic(i,s):PIC0[i]});[...$('slots').children].forEach((b,i)=>{b.firstElementChild.src=PIC[i]});$('pImg').src=PIC[NADE]}
 
 /* ---------- provador: roupas e pinturas ---------- */
@@ -1239,7 +1239,7 @@ function abreProva(){ // monta a cabine na primeira vez
   giro=.35;giroV=0;fila=[];win==='wChar'?montaRoupas():montaPinturas()}
 const ABAS={t:['OUTFITS','c','CORES'],h:['HAIR','k','CABELOS'],a:['HATS','c','CORES'],g:['FACES','c','CORES'],b:[null,'p','PELES']};
 function montaRoupas(so){const l=opt.look,[lista,cor,cores]=ABAS[aba];[...$('chTab').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===aba));$('who').hidden=aba!=='b';[...$('who').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===l.b));
-  $('chCor').innerHTML=AT[cores].map(([n,k],i)=>`<button data-v="${i}" style="--k:${k}" aria-label="${n}" title="${n}" aria-pressed="${l[cor]===i}"></button>`).join('');
+  $('chCor').innerHTML=AT[cores].map(([n,k,k2],i)=>`<button data-v="${i}" style="--k:${k2?`linear-gradient(90deg,${k} 50%,${k2} 50%)`:k}" aria-label="${n}" title="${n}" aria-pressed="${l[cor]===i}"></button>`).join('');
   const g=$('chG');g.hidden=!lista;if(!lista){fila=[];return}g.style.setProperty('--r',aba==='t'?.72:1);
   if(so!==1||g.dataset.a!==aba){g.dataset.a=aba;g.innerHTML=AT[lista].map((o,i)=>`<button data-v="${i}"><canvas width="${aba==='t'?104:132}" height="${aba==='t'?144:132}"></canvas>${o.n}</button>`).join('')}
   [...g.children].forEach((b,i)=>b.setAttribute('aria-pressed',l[aba]===i));
@@ -1263,7 +1263,7 @@ $('bPaint').onclick=()=>{armaV=opt.weapon;openWin('wPaint')};
 for(const id of['wChar','wPaint']){let g=null;const w=$(id);w.addEventListener('pointerdown',e=>{if(e.target===w){g={id:e.pointerId,x:pt(e).x};w.setPointerCapture(e.pointerId)}});w.addEventListener('pointermove',e=>{if(g&&g.id===e.pointerId){const x=pt(e).x;giro+=(x-g.x)*.011;giroV=(x-g.x)*.12;g.x=x}});for(const k of['pointerup','pointercancel'])w.addEventListener(k,()=>g=null)}
 function drawProva(dt){giro+=giroV*dt;giroV*=exp(-dt*3);for(const[u,b]of BRI)u.value=b;const ch=win==='wChar';chao.visible=ch;modelo.stick.show(ch);for(const k in vitrine)vitrine[k].visible=!ch&&+k===armaV;
   pcam.aspect=SW/SH;pcam.setViewOffset(SW,SH,SW*.3,SH*.07,SW,SH);
-  if(ch){modelo.stick.wear(opt.look);modelo.yaw=PI-giro;modelo.stick.pose(modelo,clock);modelo.stick.sync();const perto=aba==='h'||aba==='a'||aba==='g'?1:0;foco+=(perto-foco)*min(1,dt*7);const y=.98+foco*.74;pcam.position.set(0,y+.06,4.9-foco*2.6);pcam.lookAt(0,y,0)}
+  if(ch){modelo.stick.wear(opt.look);modelo.yaw=PI-giro;modelo.stick.pose(modelo,clock);modelo.stick.sync();const perto=aba==='h'||aba==='a'||aba==='g'?1:0;foco+=(perto-foco)*min(1,dt*7);const y=1.01+foco*.71;pcam.position.set(0,y+.06,5.5-foco*3);pcam.lookAt(0,y,0)}
   else{let v=vitrine[armaV];if(!v){v=vitrine[armaV]=new T.Group();const g=buildGun(armaV);LAMPS.pop();if(armaV>=5)g.remove(g.userData.lens.parent);const b=new T.Box3().setFromObject(g),c=b.getCenter(V());g.position.copy(c).negate();v.g=g;v.L=b.getSize(V());v.add(g);cabine.add(v)}
     pintar(v.g,armaV,opt.sk[armaV]);v.rotation.set(.12,giro-.5+sin(clock*.6)*.25,0);const d=max(v.L.z*.56/(Math.tan(pcam.fov*PI/360)*pcam.aspect*.4),v.L.y/Math.tan(pcam.fov*PI/360)*.8);pcam.position.set(d,0,0);pcam.lookAt(0,0,0)}
   const e=[];for(const k in G)if(G[k].isMeshStandardMaterial){e.push([G[k],G[k].envMapIntensity]);G[k].envMapIntensity=.95}

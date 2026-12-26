@@ -1,1 +1,0 @@
-cd /tmp/claude-0/s/542266381850/scratchpad/gente; for g in m f; do timeout 100 ../corpo/v/bin/python -I -c "import sys;sys.path.insert(0,'.');sys.argv=['x','$g'];exec(open('dois.py').read())" 2>&1 | tail -6 & done; wait; for m in "$@"; do timeout 60 node foto2.js d-$m.png $m & done; wait
