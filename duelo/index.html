@@ -194,7 +194,7 @@ body{background:#1c2740}
 input[type=range]::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--yel) var(--f),#3a4869 var(--f))}input[type=range]::-moz-range-track{background:linear-gradient(90deg,var(--yel) var(--f),#3a4869 var(--f))}
 input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,18,.6)}input[type=range]::-moz-range-thumb{border:0}
 .cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--nav),0 0 0 6px var(--yel)}#miraK button,#miraK label{border-radius:12px;outline:0;border-color:var(--card)}#miraK button[aria-pressed=true],#miraK label.on{outline:3px solid var(--yel)}#miraV{border-radius:14px}
-#netWa{background:#1c8f4b}#netGo{background:var(--hot)}#wNet ol,#help{color:#d5def2}#left{background:var(--card)}#left div{background:var(--yel)}#help{line-height:1.45}
+#netWa{background:#1c8f4b}#help{color:#d5def2}#left{background:var(--card)}#left div{background:var(--yel)}#help{line-height:1.45}
 .girar{top:14px;left:16px;width:84px;text-align:left;line-height:1.2;color:#5a3300}
 #pickB{background:var(--yel);box-shadow:0 5px 0 #b98412}
 #pause{background:linear-gradient(90deg,rgba(16,22,40,.94),rgba(16,22,40,.55) 60%,rgba(16,22,40,.25))}
@@ -215,6 +215,18 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 #stage:not(.ok) .icos,#stage:not(.ok) .gos,#stage:not(.ok) .onde{visibility:hidden}#stage:not(.ok) .capa::after{content:"Carregando";font-weight:700;font-size:18px;opacity:.85}#stage.ok .capa,#stage.ok .icos{animation:chega .4s cubic-bezier(.2,.8,.3,1)}@keyframes chega{from{transform:translateX(-22px);opacity:.2}}
 @media(prefers-reduced-motion:reduce){#stage.ok .capa,#stage.ok .icos{animation:none}}
 @container (max-height:345px){.fotos .opt{padding-bottom:5px}.fotos img{aspect-ratio:2.7;margin-bottom:3px}.fotos span{display:none}#stats div{padding:5px 9px;max-width:78px;font-size:12px}#stats b{font-size:23px}}
+/* sala online */
+#netT[hidden],#netN[hidden],#netIn[hidden],#netSala[hidden],#netSai[hidden]{display:none}#netIn,#netSala{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.gente[hidden]{display:none}
+#wNet .in{gap:10px;padding-top:4px}#wNet .go{min-height:54px;font-size:24px;margin-bottom:6px;width:100%}#netN{color:#d5def2}
+#netH.cod{font-size:clamp(30px,11cqh,44px);letter-spacing:.04em}#netH small{font:600 15px/1 "Saira Semi Condensed",sans-serif;letter-spacing:0;color:#b9c5e2;margin-right:10px}#netH b{font-weight:400;color:var(--yel)}
+#netCod{display:flex;gap:8px;margin-top:6px}#netCod i{flex:1;height:46px;border-radius:12px;background:#0d1322;box-shadow:inset 0 0 0 2px #3a4869;display:grid;place-items:center;font:400 30px/1 "Saira Stencil One",Impact,sans-serif;font-style:normal;color:var(--yel)}#netCod i.a{box-shadow:inset 0 0 0 3px var(--yel)}
+#netKeys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}#netKeys button{min-height:46px;border-radius:12px;background:var(--card2);color:#fff;font-weight:700;font-size:22px}#netKeys button:active{background:var(--yel);color:#16181c}#netKeys .ap{grid-row:span 2;display:grid;place-items:center}#netKeys svg{width:30px;fill:none;stroke:currentColor;stroke-width:2.400;stroke-linejoin:round;stroke-linecap:round}
+.gente{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gente div{padding:8px 12px;border-radius:12px;background:#0d1322;border-left:6px solid #1677d2}.gente #g1{border-color:var(--hot)}.gente b{display:block;font-size:16px}.gente span{font-size:14px;color:#b9c5e2}.gente .ok{background:#17402b}.gente .ok span{color:#9ff0ae}.gente .vazio{opacity:.6}
+#netPr.ok{background:linear-gradient(#3fbf63,#1c8f4b);box-shadow:0 6px 0 #0f5a2d}#netSai{justify-self:start}
+.sala #play,.sala #wMatch .in>div:first-child{display:none}.sala #online,.chamado #online{background:var(--yel);box-shadow:0 6px 0 #b98412}
+#netShare{gap:8px}#netShare .nb{flex:1;min-height:46px;padding:0 12px;white-space:nowrap}
+#wNet .box{width:min(620px,59%)}
+@container (max-height:345px){#wNet .in{gap:7px}#netSala,#netIn{gap:8px}#wNet .go{min-height:46px}.gente div{padding:5px 12px}#wNet .opt{min-height:42px;padding:5px 10px}#netT{font-size:18px}#netShare .nb,#netKeys button,#netCod i{min-height:42px;height:42px}#netKeys .ap{height:auto}}
 </style>
 </head>
 <body>
@@ -258,8 +270,15 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
   <div class="win" id="wMatch" hidden><div class="box sm"><header><h2>Partida</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><div><h3>Adversário</h3><div class="three" id="diff"><button class="opt" data-v="0"><b>Fácil</b><span>Erra bastante</span></button><button class="opt" data-v="1"><b>Normal</b><span>Briga justa</span></button><button class="opt" data-v="2"><b>Difícil</b><span>Rápido e certeiro</span></button></div></div>
     <div><h3>Mapa</h3><div class="four fotos" id="time"><button class="opt" data-v="0"><b>Arena de dia</b><span>Sol e céu aberto</span></button><button class="opt" data-v="1"><b>Arena de noite</b><span>Breu, só lanterna</span></button><button class="opt" data-v="3"><b>Casa de dia</b><span>Sol pelas janelas</span></button><button class="opt" data-v="2"><b>Casa de noite</b><span>Assombrada</span></button></div></div></div></div></div>
-  <div class="win" id="wNet" hidden><div class="box sm"><header><h2>Jogar online</h2><button class="x" aria-label="Fechar">×</button></header>
-    <div class="in"><p id="netT" role="status"></p><div id="netShare" hidden><a class="nb" id="netWa" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="nb" id="netCopy">Copiar link</button></div><button class="nb" id="netGo" hidden>Entrar na sala</button><ol id="netL"><li>Cada um abre este mesmo link no seu aparelho, com a conta do Claude.</li><li>Os dois tocam em <b>Online</b>.</li><li>A partida começa sozinha quando o jogo achar vocês dois.</li></ol><p id="netN"></p></div></div></div>
+  <div class="win lado" id="wNet" hidden><div class="box"><header><h2 id="netH">Jogar online</h2><button class="x" aria-label="Fechar">×</button></header>
+    <div class="in"><p id="netT" role="status" hidden></p><p id="netN" hidden></p>
+    <div id="netIn" hidden><button class="go" id="netCria">Criar sala</button><div><h3>Tenho um código</h3><div id="netCod" role="status" aria-label="Código digitado"><i></i><i></i><i></i><i></i></div></div>
+      <div id="netKeys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button class="ap" aria-label="Apagar"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 7h16v18H11L4 16zM15 12l8 8M23 12l-8 8"/></svg></button><button>6</button><button>7</button><button>8</button><button>9</button><button>0</button></div></div>
+    <div id="netSala" hidden><div id="netShare"><a class="nb" id="netWa" target="_blank" rel="noopener">Mandar no WhatsApp</a><button class="nb" id="netCopy">Copiar convite</button></div>
+      <div class="gente"><div id="g0"><b>Você</b><span></span></div><div id="g1"><b>Outra pessoa</b><span></span></div></div>
+      <div class="three"><button class="opt" id="nRoupa"><b>Roupa</b><span>Seu boneco</span></button><button class="opt" id="nArma"><b>Arma</b><span></span></button><button class="opt" id="nMapa"><b>Mapa</b><span></span></button></div>
+      <button class="go" id="netPr">Bora jogar</button></div>
+    <button class="mini" id="netSai" hidden>Sair da sala</button></div></div></div>
   <div id="netMsg" role="status" hidden></div>
   <div class="win" id="wOpt" hidden><div class="box sm"><header><h2>Opções</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><label class="sens">Sensibilidade da mira <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label>
@@ -1353,13 +1372,16 @@ function tick(e,dt){e.fl=max(0,(e.fl||0)-dt*5);if(e.hp<100&&clock-(e.hurtAt||0)>
 let hitT=0,hurtT=0,dirT=0,hitDir=0;
 
 $('slots').addEventListener('click',e=>{const b=e.target.closest('button');if(b)chooseGun(+b.dataset.i)});
-function chooseGun(i){if(state==='menu'){opt.weapon=me.gun=i;save();hudGun();lab();audio();sample('troca',.7,null)}else setGun(me,i);closeWin()}
+function chooseGun(i){if(state==='menu'){opt.weapon=me.gun=i;save();hudGun();lab();audio();sample('troca',.7,null)}else setGun(me,i);backWin()}
 /* janelas do menu */
 let win=null,hold=0,PIC=[],PIC0=[];const PICs=GUNS.map(()=>0);
-function vista(){const g=win==='wGraf';$('stage').classList.toggle('semcapa',g);if(g&&state==='menu')cam.setViewOffset(SW,SH,SW*.33,0,SW,SH);else if(cam.view){cam.clearViewOffset();cam.view=null}} // os bonecos ficam à vista ao lado da janela de gráficos
-function openWin(id){if(win)$(win).hidden=true;win=id;vista();if(id==='wNet')netOpen();if(id==='wGun')[...$('slots').children].forEach((b,i)=>b.classList.toggle('on',i===(state==='menu'?opt.weapon:me.gun)));$(id).hidden=false;const pv=provando();$('stage').classList.toggle('prova',pv);$('bPaint').hidden=state!=='menu';if(pv)abreProva();else if(modelo)saiProva();$('left').hidden=!(id==='wGun'&&state==='count');if(state==='count'){hadLock=false;if(locked())document.exitPointerLock()}}
+function vista(){const g=win==='wGraf'||win==='wNet';$('stage').classList.toggle('semcapa',g);if(g&&state==='menu')cam.setViewOffset(SW,SH,SW*.33,0,SW,SH);else if(cam.view){cam.clearViewOffset();cam.view=null}dupla()}
+/* na sala, os dois ficam lado a lado */
+function dupla(){if(state!=='menu'||!net)return;const j=juntos(),c=lugar>1?11.1:12.7;bot.pos.set(j?-.36:c<12?2.1:2.5,0,j?c-.5:c<12?10.4:10.6);bot.yaw=PI+(j?0:.35);bot.duck=j?0:.3;if(net.foe)bot.gun=num(net.foe.wp,0,4)|0}
+const juntos=()=>state==='menu'&&win==='wNet'&&!!net&&net.on; // os bonecos ficam à vista ao lado da janela de gráficos
+function openWin(id){if(win)$(win).hidden=true;win=id;vista();if(net&&state==='menu'&&id!=='wNet')net.pr=0;if(id==='wNet')netAbre();if(id==='wGun')[...$('slots').children].forEach((b,i)=>b.classList.toggle('on',i===(state==='menu'?opt.weapon:me.gun)));$(id).hidden=false;const pv=provando();$('stage').classList.toggle('prova',pv);$('bPaint').hidden=state!=='menu';if(pv)abreProva();else if(modelo)saiProva();$('left').hidden=!(id==='wGun'&&state==='count');if(state==='count'){hadLock=false;if(locked())document.exitPointerLock()}}
 const saiProva=()=>{fila=[];$('stage').classList.remove('prova');dressUp();fotosArmas()};
-function closeWin(){if(!win)return;const pv=provando();if(win==='wNet'&&net&&!net.foe)netLeave();$(win).hidden=true;win=null;vista();if(pv)saiProva();if(state==='count'&&!paused)lock()}
+function closeWin(){if(!win)return;const pv=provando();$(win).hidden=true;win=null;vista();if(pv)saiProva();if(state==='count'&&!paused)lock()}
 for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>{audio();openWin(b.dataset.w)};
 for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w&&!w.matches('.dock')||e.target.closest('.x,.pronto'))backWin()});
 /* fechar responde ao dedo, sem esperar o clique: depois de arrastar, ou se o dedo escorrega, o navegador não manda o clique */
@@ -1381,16 +1403,17 @@ function goFull(){if(isTouch){try{const p=document.documentElement.requestFullsc
 function start(){maos(99);audio();if(!net){novoRobo();dressUp()}score=[0,0];streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();goFull()}
 function endRound(by,head){state='down';timer=2.7;slow=.3;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;const Y={faca:['Na faca!','Morreu na faca'],costas:['Pelas costas!','Facada pelas costas'],bomba:['Explodiu!','Você explodiu']}[why];why='';say(Y?Y[w?0:1]:w?head?'Na cabeça!':'Eliminado!':head?'Tomou na cabeça':'Você caiu',w?streak>1?`${streak} seguidos!`:'Ponto seu':'Ponto do vermelho');
   $('cross').hidden=!w;if(!w)dcam={p:cam.position.clone(),d:dirOf(me.yaw,0)}}
-function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('end').classList.toggle('ganhou',w);if(w){opt.vit=(opt.vit|0)+1;save()}$('scope').hidden=true;poster(w?0:1);$('endT').innerHTML=w?'Você <em>venceu!</em>':'Você <em>perdeu</em>';
+function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('end').classList.toggle('ganhou',w);$('home').textContent=net?'Voltar à sala':'Menu';if(w){opt.vit=(opt.vit|0)+1;save()}$('scope').hidden=true;poster(w?0:1);$('endT').innerHTML=w?'Você <em>venceu!</em>':'Você <em>perdeu</em>';
   $('stats').innerHTML=[[score.join(' x '),'placar'],[stat.shots?Math.round(stat.hits/stat.shots*100)+'%':'0%','de acerto'],[stat.heads,'tiros na cabeça'],[opt.vit|0,'vitórias no total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   [523,659,784].forEach((f,i)=>tone(w?f:f*.6,w?f:f*.5,.3,.3,null,'triangle',i*.13))}
-function menu(){closeWin();clearNades();if(net)netLeave();state='menu';paused=false;release();$('hud').hidden=touch.hidden=$('pause').hidden=$('end').hidden=true;$('menu').hidden=false;if(gPend)gfx(1);poster()}
-function pause(v){if(!playing()||editing)return;paused=v;$('pause').hidden=!v;release();closeWin();if(v){hadLock=false;if(locked())document.exitPointerLock()}else{audio();lock()}}
-function poster(v=0){estrela=v;spawn(me);spawn(bot);me.gun=opt.weapon;if(state==='menu')bot.gun=2;else bot.gun=min(bot.gun,4);const c=lugar>1,A=v?bot:me,B=v?me:bot;A.pos.set(.62,0,c?11.1:12.7);A.yaw=PI;B.pos.set(c?2.1:2.5,0,c?10.4:10.6);B.yaw=PI+.35;for(const e of[me,bot]){e.stick.show(true);e.stick.rag=null}B.duck=.3;dressUp();sombras()}
+function menu(){closeWin();clearNades();state='menu';if(net)net.pr=0;lampOn[1]=true;paused=false;release();$('hud').hidden=touch.hidden=$('pause').hidden=$('end').hidden=true;$('menu').hidden=false;if(gPend)gfx(1);if(lugar!==mapaJa())setPlace(mapaJa());poster();if(net)openWin('wNet')}
+function pause(v){if(!playing()||editing)return;paused=v;$('pause').hidden=!v;$('quit').textContent=net?'Voltar à sala':'Sair';release();closeWin();if(v){hadLock=false;if(locked())document.exitPointerLock()}else{audio();lock()}}
+function poster(v=0){estrela=v;spawn(me);spawn(bot);me.gun=opt.weapon;if(state==='menu')bot.gun=2;else bot.gun=min(bot.gun,4);const c=lugar>1,A=v?bot:me,B=v?me:bot;A.pos.set(.62,0,c?11.1:12.7);A.yaw=PI;B.pos.set(c?2.1:2.5,0,c?10.4:10.6);B.yaw=PI+.35;for(const e of[me,bot]){e.stick.show(true);e.stick.rag=null}B.duck=.3;dressUp();sombras();if(state==='menu'&&net&&!net.on)bot.stick.show(false);dupla()}
 
-$('play').onclick=start;$('again').onclick=()=>net?netAgain():start();$('home').onclick=menu;$('quit').onclick=menu;$('resume').onclick=()=>pause(false);
+$('play').onclick=()=>net?openWin('wNet'):start();$('again').onclick=()=>net?netAgain():start();$('home').onclick=menu;$('quit').onclick=menu;$('resume').onclick=()=>pause(false);
 $('mute').onclick=()=>{opt.mute=!opt.mute;if(master)master.gain.value=opt.mute?0:.6;save();lab()};
-const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':'Som ligado';[...$('diff').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.diff));[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.night));$('sens').value=opt.sens;bar($('sens'));fotoMenu();$('mute').lastElementChild.textContent=opt.mute?'Ligar de novo':'Tocar para tirar';$('tMatch').innerHTML=`<b>${['Arena de dia','Arena de noite','Casa de noite','Casa de dia'][+opt.night||0]}</b>Robô ${['fácil','normal','difícil'][opt.diff]}`;if(window.MAPAS)$('tMap').src=MAPAS[+opt.night||0];$('tGraf').textContent={a:'Automático',0:'Leve',1:'Médio',2:'Alto',3:'Máximo'}[opt.gfx.p]||'Do seu jeito'};
+let net=null;const mapaJa=()=>net?net.mapa:+opt.night||0;
+const lab=()=>{$('mute').firstElementChild.textContent=opt.mute?'Som desligado':'Som ligado';[...$('diff').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===opt.diff));[...$('time').children].forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===mapaJa()));$('sens').value=opt.sens;bar($('sens'));fotoMenu();$('mute').lastElementChild.textContent=opt.mute?'Ligar de novo':'Tocar para tirar';$('tMatch').innerHTML=`<b>${['Arena de dia','Arena de noite','Casa de noite','Casa de dia'][mapaJa()]}</b>${net?'Mapa da sala':'Robô '+['fácil','normal','difícil'][opt.diff]}`;if(window.MAPAS)$('tMap').src=MAPAS[mapaJa()];$('tGraf').textContent={a:'Automático',0:'Leve',1:'Médio',2:'Alto',3:'Máximo'}[opt.gfx.p]||'Do seu jeito'};
 function fotoMenu(){const u=PIC[opt.weapon],e=$('tGun');if(u&&e.src!==u)e.src=u}
 if(window.MAPAS)for(const b of $('time').children)b.insertAdjacentHTML('afterbegin',`<img src="${MAPAS[b.dataset.v]}" alt="">`);
 { // janela de gráficos
@@ -1403,7 +1426,7 @@ if(window.MAPAS)for(const b of $('time').children)b.insertAdjacentHTML('afterbeg
   let tr=0;$('gR').addEventListener('input',e=>{const v=+e.target.value;clearTimeout(tr);tr=setTimeout(()=>meu('r',v),120)});
   $('bGraf').onclick=()=>{openWin('wGraf');at()};$('fps').hidden=!opt.gfx.ver;addEventListener('resize',()=>{if(win==='wGraf'){vista();at()}})}
 //;
-$('time').onclick=e=>{const b=e.target.closest('button');if(b){opt.night=+b.dataset.v;save();lab();setPlace(opt.night);poster()}};
+$('time').onclick=e=>{const b=e.target.closest('button');if(b){opt.night=+b.dataset.v;save();if(net){net.mapa=opt.night;net.mv++;net.pr=0}lab();setPlace(opt.night);poster()}};
 let robo=null;const novoRobo=()=>{const b=random()<.75?1-opt.look.b:opt.look.b;robo={l:sorteia(b),s:GUNS.map(()=>random()<.7?random()*AT.SKINS.length|0:0)}};novoRobo();
 const lookKeys=Object.keys(CAMPOS),deRede=g=>{const a=arr(g.l);return{l:a.length?arruma(Object.fromEntries(lookKeys.map((k,i)=>[k,a[i]]))):padrao(g.f?1:0),s:arrumaT(g.s)}};
 function dressUp(){const o=net&&net.foe?deRede(net.foe):robo;me.stick.wear(opt.look);me.stick.paint(opt.sk);vguns.forEach((g,i)=>pintar(g,i,opt.sk[i]));bot.stick.wear(o.l);bot.stick.paint(o.s);armM.color.copy(col(me.stick.fp.braco));handM.color.copy(col(me.stick.fp.mao));armas()}
@@ -1455,45 +1478,81 @@ $('help').textContent=isTouch?'Um lado da tela anda, o outro mira. Correndo, toq
 /* ---------- online: dois aparelhos com o mesmo link aberto ----------
    Cada um manda o próprio estado (posição, tiros, acertos, mortes) e lê o do outro. Quem leva o tiro
    desconta a própria vida. O mapa é espelhado, então cada um se vê de azul: ao receber, gira 180 graus. */
-let net=null,room=null,roomP=null;
+let room=null,roomP=null;
 const rd3=v=>Math.round(v*1000)/1000,num=(v,a,b)=>typeof v==='number'&&isFinite(v)?clamp(v,a,b):0,arr=v=>Array.isArray(v)?v:[];
-const netSay=(t,wait,note)=>{$('netT').textContent=t;$('netT').classList.toggle('wait',!!wait);$('netN').textContent=note||''};
 const netMsg=t=>{$('netMsg').hidden=!t;if(t)$('netMsg').textContent=t};
-async function netOpen(){
-  if(!SITE||/^#sala-/.test(location.hash))goFull();$('netGo').hidden=true;$('netL').hidden=false;if(net)netLeave();const n=net={foe:null,sid:random().toString(36).slice(2,10),m:0,rd:0,go:0,sh:[],shN:0,hs:[],hN:0,nd:[],nN:0,foeN:0,buf:[],sent:0,seen:0,foeSh:0,foeH:0,off:null};
-  netSay('Conectando',1);
-  if(SITE){roomP=siteRoom().catch(()=>null)}
+const CODE=/^#sala-(\d{4})$/;let digitos='',avisoT=0;
+const netToast=t=>{clearTimeout(avisoT);netMsg(t);avisoT=setTimeout(()=>{if(state==='menu')netMsg('')},3500)};
+/* a janela mostra uma de três telas: criar ou digitar o código, a sala, ou só um recado */
+function netTela(rec){
+  const n=net,sala=!!n,$h=(id,v)=>{$(id).hidden=!v},txt=(id,v)=>{const e=$(id);if(e.textContent!==v)e.textContent=v};$('stage').classList.toggle('sala',sala);
+  const cod=!sala&&SITE&&(location.hash.match(CODE)||[])[1];$('stage').classList.toggle('chamado',!!cod);txt('online',sala?'Voltar à sala':cod?'Entrar na sala '+cod:'Online');
+  $h('netIn',!sala&&SITE&&!rec);$h('netSala',sala&&(!SITE||n.dono||n.on||n.foi));$h('netSai',sala);const H=$('netH');H.classList.toggle('cod',sala&&SITE);
+  if(!sala||!SITE)txt('netH',sala?'Sala':'Jogar online');else{const v='<small>Sala</small><b>'+(n.code||'····')+'</b>';if(H.innerHTML!==v)H.innerHTML=v}
+  [...$('netCod').children].forEach((e,i)=>{e.textContent=digitos[i]||'';e.classList.toggle('a',i===digitos.length)});
+  let a='',b='',w=0;
+  if(rec)[a,b]=rec;
+  else if(sala&&!n.on){w=1;
+    if(n.aviso==='rede'){a='Sem conexão';b='Tentando de novo. Confira a internet.'}
+    else if(!SITE){a='Procurando a outra pessoa';b='Ela precisa abrir este mesmo link e tocar em Online.'}
+    else if(n.aviso==='cheia'){a='Essa sala já tem duas pessoas';b='Confira o código ou peça para criarem outra sala.'}
+    else if(n.aviso==='nao'){a='Ainda não achei essa sala';b='Confira o código. Quem criou a sala precisa estar com o jogo aberto. Vou continuar tentando.'}
+    else if(n.foi){a='A outra pessoa saiu';b='O código continua valendo se ela quiser voltar.'}
+    else if(n.dono){a=n.code?'Passe este código':'Criando a sala';b=n.code?'Ela toca em Online e digita. Enquanto isso, você pode se arrumar.':''}
+    else a='Entrando na sala'}
+  txt('netT',a);$('netT').hidden=!a;$('netT').classList.toggle('wait',!!w);txt('netN',b);$('netN').hidden=!b;
+  txt('netSai',sala&&SITE&&!n.dono&&!n.on&&!n.foi?'Trocar código':'Sair da sala');if(!sala)return;
+  $h('netShare',SITE&&!n.on&&!!n.code);const f=n.foe,g1=$('g1'),pr=n.on&&f&&(f.pr||f.jg&&f.m>n.m);
+  $('g0').classList.toggle('ok',!!n.pr);txt2('g0',n.pr?'Tudo pronto':'Se arrumando');g1.classList.toggle('ok',!!pr);g1.classList.toggle('vazio',!n.on);
+  txt2('g1',!n.on?'Ainda não entrou':n.fraca?'Saiu do jogo um instante':pr?'Tudo pronto':['Na sala','Escolhendo a roupa','Escolhendo a arma','Vendo os mapas'][num(f&&f.v,0,3)|0]);
+  $('g0').parentNode.hidden=!n.on;const P=$('netPr');P.hidden=!n.on;P.classList.toggle('ok',!!n.pr);txt('netPr',n.pr?'Pronto, esperando':'Bora jogar');
+  $('nArma').lastElementChild.textContent=GUNS[opt.weapon].name;$('nMapa').lastElementChild.textContent=['Arena de dia','Arena de noite','Casa de noite','Casa de dia'][mapaJa()]}
+const txt2=(id,v)=>{const e=$(id).lastElementChild;if(e.textContent!==v)e.textContent=v};
+function netAbre(){if(!net){if(!SITE)return void netOpen();const c=(location.hash.match(CODE)||[])[1];if(c){let meu='';try{meu=sessionStorage.sala}catch(e){}return void netOpen(c,meu===c)}digitos=''}netTela()}
+async function netOpen(code,dono){
+  if(net)netLeave();goFull();const n=net={foe:null,code:dono&&!code?'':code||'',dono:!!dono,mapa:+opt.night||0,mv:dono?1:0,pr:0,sid:random().toString(36).slice(2,10),m:0,rd:0,go:0,sh:[],shN:0,hs:[],hN:0,nd:[],nN:0,foeN:0,buf:[],sent:0,seen:0,foeSh:0,foeH:0,off:null};
+  netTela();lab();poster();
+  if(SITE)roomP=siteRoom(n).catch(()=>null);
   else if(!roomP)roomP=window.claude&&window.claude.use?window.claude.use('room').catch(()=>null):Promise.resolve(null);
-  const r=await roomP;if(net!==n)return;
-  if(!r&&SITE){roomP=null;netSay('Não consegui conectar',0,'Confira a internet e toque em Online de novo.');net=null;return}
-  if(!r){roomP=null;netSay('O online não abriu aqui',0,'Abra o jogo pelo link do Claude, com a sua conta conectada. Quem é de fora precisa ter sido convidado pelo dono do jogo.');net=null;return}
-  if(!room){room=r;r.onPeers(()=>{},()=>{room=null;roomP=null;if(net){menu();openNote('A conexão caiu','Toque em Online para tentar de novo.')}})}
-  n.t0=performance.now();netSay(SITE?'Esperando a outra pessoa entrar':'Procurando a outra pessoa',1)}
-function openNote(t,note){openWin('wNet');if(net){net=null}netSay(t,0,note)}
-function netLeave(){const n=net;net=null;netMsg('');if(room&&n)room.presence({g:null}).catch(()=>{});lampOn[1]=true;if(lugar!==opt.night)setPlace(opt.night);if(SITE&&room){const q=room;room=roomP=null;setTimeout(()=>q.close(),250)}$('netShare').hidden=true}
-/* fora do Claude (site): sala por código no link, ligação direta entre os dois aparelhos com PeerJS.
+  const r=await roomP;if(net!==n){if(r&&r.close)r.close();return}
+  if(!r){roomP=null;net=null;return SITE?netFim('Não consegui conectar','Confira a internet e tente de novo.'):netFim('O online não abriu aqui','Abra o jogo pelo link do Claude, com a sua conta conectada. Quem é de fora precisa ter sido convidado pelo dono do jogo.')}
+  if(!room){room=r;r.onPeers(()=>{},()=>{room=null;roomP=null;if(net)netFim('A conexão caiu','Feche e toque em Online para tentar de novo.')})}
+  netTela()}
+function netFim(t,note){net=null;netMsg('');if(state!=='menu')menu();else{if(lugar!==mapaJa())setPlace(mapaJa());poster()}lab();if(win!=='wNet'){if(win)$(win).hidden=true;win='wNet';$('wNet').hidden=false}vista();netTela([t,note])}
+function netLeave(){const n=net;net=null;netMsg('');if(room&&n)room.presence({g:null}).catch(()=>{});if(SITE&&room){const q=room;room=roomP=null;setTimeout(()=>q.close(),250)}lampOn[1]=true;if(lugar!==mapaJa())setPlace(mapaJa());lab()}
+$('netCria').onclick=()=>{audio();netOpen('',true)};
+$('netSai').onclick=()=>{netLeave();if(SITE)history.replaceState(null,'',location.pathname+location.search);digitos='';poster();if(SITE)netTela();else{netTela();closeWin()}};
+$('netPr').onclick=()=>{if(!net||!net.on)return;audio();goFull();net.pr=net.pr?0:1;sample('troca',.7,null);netTela()};
+$('nRoupa').onclick=()=>openWin('wChar');$('nArma').onclick=()=>openWin('wGun');$('nMapa').onclick=()=>openWin('wMatch');
+function netDig(k){if(net)return;digitos=k==='<'?digitos.slice(0,-1):(digitos+k).slice(0,4);netTela();if(digitos.length===4){const c=digitos;setTimeout(()=>{if(!net&&digitos===c&&win==='wNet'){history.replaceState(null,'','#sala-'+c);netOpen(c,false)}},180)}}
+$('netKeys').onclick=e=>{const b=e.target.closest('button');if(b){audio();netDig(b.textContent.trim()||'<')}};
+addEventListener('keydown',e=>{if(win==='wNet'&&!net&&SITE&&!e.ctrlKey&&!e.metaKey){if(/^\d$/.test(e.key))netDig(e.key);else if(e.key==='Backspace')netDig('<')}});
+/* fora do Claude (site): sala por código de 4 números, ligação direta entre os dois aparelhos com PeerJS.
    Quem chega primeiro vira o dono da sala; o outro liga pra ele. Se cair, os dois tentam de novo sozinhos. */
 const SITE=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
-async function siteRoom(){
+async function siteRoom(n){
   if(!window.Peer)await new Promise((ok,no)=>{const e=document.createElement('script');e.src='peerjs.min.js';e.onload=ok;e.onerror=()=>{e.remove();no(Error('peerjs'))};document.head.append(e)});
-  let code=(location.hash.match(/^#sala-([a-z0-9]{4,12})$/)||[])[1];
-  if(!code){const a=crypto.getRandomValues(new Uint8Array(6));code=[...a].map(v=>'abcdefghjkmnpqrstuvwxyz23456789'[v%31]).join('');history.replaceState(null,'','#sala-'+code)}
-  const link=location.href;$('netWa').href='https://wa.me/?text='+encodeURIComponent('Bora um x1 no Duelo Palito? Toca aqui: '+link);$('netShare').hidden=false;
-  $('netCopy').onclick=()=>{const b=$('netCopy');Promise.resolve().then(()=>navigator.clipboard.writeText(link)).then(()=>b.textContent='Link copiado',()=>{b.textContent=link}).then(()=>setTimeout(()=>b.textContent='Copiar link',4000))};
-  const HOST='duelo-palito-'+code,id=random().toString(36).slice(2,12);let peer=null,conn=null,foe=null,mine={},seq=0,last=0,shut=false,timer=0,heard=0,tried=performance.now();
+  let code=n.code,HOST='',aberta=!!n.code,estive=false,nega=0;const dono=n.dono,id=random().toString(36).slice(2,12);let peer=null,conn=null,foe=null,mine={},seq=0,last=0,shut=false,timer=0,heard=0,tried=performance.now();
+  const nomeia=c=>{code=c;HOST='duelo-palito-'+c},sorte=()=>nomeia(String(crypto.getRandomValues(new Uint32Array(1))[0]%1e4).padStart(4,'0'));if(code)nomeia(code);else sorte();
+  const conta=a=>{if(net!==n||shut)return;n.aviso=a;netTela()};
+  const mostra=()=>{if(net!==n||shut)return;n.code=code;history.replaceState(null,'','#sala-'+code);if(dono)try{sessionStorage.sala=code}catch(e){}
+    const link=location.origin+location.pathname+'#sala-'+code,fala='Bora um x1 no Duelo Palito? Código da sala: '+code;$('netWa').href='https://wa.me/?text='+encodeURIComponent(fala+'\n'+link);
+    $('netCopy').onclick=()=>{const b=$('netCopy');Promise.resolve().then(()=>navigator.clipboard.writeText(fala+'\n'+link)).then(()=>b.textContent='Convite copiado',()=>b.textContent='Não deu para copiar').then(()=>setTimeout(()=>b.textContent='Copiar convite',4000))}};
+  if(aberta)mostra();
   const self=()=>({peer:id,sameTab:true,kind:'viewer',presence:mine});let me0=self();
-  const again=(ms=1500)=>{if(shut||timer)return;timer=setTimeout(()=>{timer=0;if(peer){peer.destroy();peer=null}conn=null;claim()},ms)};
-  const wire=c=>{c.on('open',()=>{if(conn&&conn!==c&&conn.open&&performance.now()-heard<4000)return c.close();conn=c;heard=performance.now();last=0;send()});
-    c.on('data',m=>{if(c!==conn||!m||typeof m!=='object'||typeof m.i!=='string')return;heard=performance.now();if(foe&&foe.peer===m.i&&!(m.q>last))return;last=num(m.q,0,1e12);foe={peer:m.i.slice(0,20),sameTab:false,kind:'viewer',presence:m.p&&typeof m.p==='object'?m.p:{}}});
-    c.on('close',()=>{if(c===conn){conn=null;if(!peer||peer.id!==HOST)again()}});c.on('error',()=>{if(c===conn||!conn)again()})};
+  const again=(ms=1500)=>{if(shut||timer)return;timer=setTimeout(()=>{timer=0;if(peer){peer.destroy();peer=null}conn=null;(dono||estive?claim:join)()},ms)};
+  const wire=c=>{let veio=false;c.on('open',()=>{if(conn&&conn!==c&&conn.open&&performance.now()-heard<4000)return c.close();conn=c;heard=performance.now();last=0;send()});
+    c.on('data',m=>{if(c!==conn||!m||typeof m!=='object'||typeof m.i!=='string')return;heard=performance.now();veio=estive=true;nega=0;if(n.aviso)conta('');if(foe&&foe.peer===m.i&&!(m.q>last))return;last=num(m.q,0,1e12);foe={peer:m.i.slice(0,20),sameTab:false,kind:'viewer',presence:m.p&&typeof m.p==='object'?m.p:{}}});
+    c.on('close',()=>{if(!veio&&c===conn&&!estive&&++nega>1)conta('cheia');if(c===conn){conn=null;if(!peer||peer.id!==HOST)again()}});c.on('error',()=>{if(c===conn||!conn)again()})};
   const send=()=>{if(conn&&conn.open)try{conn.send({i:id,q:++seq,p:mine})}catch(e){}};
   const setup=(p,guest)=>{peer=p;
-    p.on('open',()=>{if(guest)wire(p.connect(HOST,{serialization:'json',reliable:false}))});p.on('connection',wire);
+    p.on('open',()=>{if(guest)wire(p.connect(HOST,{serialization:'json',reliable:false}));else{aberta=true;mostra();conta('')}});p.on('connection',wire);
     p.on('disconnected',()=>{if(!shut&&p===peer&&!p.destroyed)setTimeout(()=>{if(!shut&&p===peer&&!p.destroyed&&p.disconnected)try{p.reconnect()}catch(e){again()}},1500)});
-    p.on('error',e=>{if(shut||p!==peer)return;if(e.type==='unavailable-id'&&!guest){p.destroy();join()}else if(!(conn&&conn.open))again()})};
-  const claim=()=>{if(!shut)setup(new Peer(HOST),false)},join=()=>{if(!shut)setup(new Peer(),true)};claim();
-  const watch=setInterval(()=>{if(peer&&peer.id!==HOST&&!timer&&performance.now()-max(heard,tried)>9000){tried=performance.now();if(conn){conn=null}again(10)}},1000);
-  return{peers:()=>foe?[me0,foe]:[me0],onPeers:()=>()=>{},presence:async q=>{mine={...mine,...q};for(const k in mine)if(mine[k]===null)delete mine[k];me0=self();send()},close(){shut=true;clearInterval(watch);clearTimeout(timer);if(peer)peer.destroy()}}}
+    p.on('error',e=>{if(shut||p!==peer)return;if(e.type==='unavailable-id'&&!guest){p.destroy();if(dono&&!aberta){sorte();claim()}else join()}else if(!(conn&&conn.open)){if(e.type==='peer-unavailable'){if(!estive&&!dono)conta('nao')}else if(/network|server|socket/.test(e.type))conta('rede');again(2000)}})};
+  const claim=()=>{if(!shut)setup(new Peer(HOST),false)},join=()=>{if(!shut)setup(new Peer(),true)};(dono?claim:join)();
+  const volta=()=>{if(document.hidden||shut||!peer)return;if(peer.destroyed)again(10);else if(peer.disconnected)try{peer.reconnect()}catch(e){again(10)}};document.addEventListener('visibilitychange',volta); // foi ao WhatsApp e voltou
+  const watch=setInterval(()=>{if(peer&&peer.id!==HOST&&!timer&&performance.now()-max(heard,tried)>9000){tried=performance.now();if(conn){conn=null}if(!estive&&!dono&&!n.aviso)conta('nao');again(10)}},1000);
+  return{peers:()=>foe?[me0,foe]:[me0],onPeers:()=>()=>{},presence:async q=>{mine={...mine,...q};for(const k in mine)if(mine[k]===null)delete mine[k];me0=self();send()},close(){shut=true;document.removeEventListener('visibilitychange',volta);clearInterval(watch);clearTimeout(timer);if(peer)peer.destroy()}}}
 addEventListener('pointerup',()=>{if(SITE&&net&&net.on&&!net.full){net.full=true;audio();goFull()}});
 const good=p=>p&&p.kind!=='agent'&&!p.sameTab&&p.presence&&p.presence.g&&typeof p.presence.g==='object'?p.presence.g:null;
 function netTick(){
@@ -1501,27 +1560,30 @@ function netTick(){
   if(!n.on){ // fila: acha alguém livre ou que já me escolheu
     const free=all.filter(p=>{const g=good(p);return g&&(!g.w||g.w===mine.peer)}).sort((a,b)=>(good(b).w===mine.peer)-(good(a).w===mine.peer)||(a.peer<b.peer?-1:1));
     const c=free[0];n.w=c?c.peer:null;n.os=c?good(c).sid:null;
-    if(c&&good(c).w===mine.peer&&good(c).os===n.sid){n.on=true;n.host=mine.peer<c.peer;n.seen=now;netRead(good(c));netMatch()}
-    else if(now-n.t0>25000)$('netN').textContent=SITE?'Ainda ninguém. A outra pessoa precisa abrir o link da sala e tocar em Entrar na sala.':'Ainda ninguém. Confira se a outra pessoa abriu o mesmo link e tocou em Online.'}
-  else{const p=all.find(q=>q.peer===n.w),g=good(p);
-    if(g&&g.sid===n.os&&g.os===n.sid){if(p!==n.obj){n.obj=p;n.seen=now;netRead(g)}}
-    else if(p&&now-n.seen>600)return netGone(); // saiu da partida
-    const q=now-n.seen;if(q>12000)return netGone();if(state!=='over')netMsg(q>2500?'Conexão fraca, esperando a outra pessoa':'')}
+    if(c&&good(c).w===mine.peer&&good(c).os===n.sid){n.on=true;n.foi=true;n.aviso='';n.host=mine.peer<c.peer;n.seen=now;n.obj=c;netRead(good(c));if(state==='menu')poster();sample('troca',1,null);netTela();if(win!=='wNet')netToast('A outra pessoa entrou na sala')}}
+  else{const p=all.find(q=>q.peer===n.w),g=good(p),sala=state==='menu',viva=g&&g.sid===n.os&&g.os===n.sid;
+    if(viva){if(p!==n.obj){n.obj=p;n.seen=now;netRead(g);if(net!==n)return}}
+    else if(p?now-n.seen>600:SITE&&all.length>1)return netGone(); // saiu, ou voltou em outra aba
+    const q=now-n.seen;if(q>(sala?45000:12000))return netGone();
+    if(sala){if(n.fraca!==q>4000){n.fraca=q>4000;netTela()}
+      const f=n.foe;if(n.pr&&q<3000&&f.mv===n.mv&&(f.jg?f.m>n.m:f.pr))netMatch()}
+    else if(state!=='over'){if(n.foe.jg===0&&n.foe.m===n.m){menu();netToast('A outra pessoa voltou para a sala');return}netMsg(q>2500?'Conexão fraca, esperando a outra pessoa':'')}}
   if(now-n.sent>45){n.sent=now;room.presence({g:netState(now)}).catch(()=>{})}}
-function netGone(){menu();openNote('A outra pessoa saiu','Toque em Online para chamar de novo.')}
-function netState(now){const n=net,o={sid:n.sid,w:n.w||null,os:n.os||null,f:opt.who,n:opt.night,l:lookKeys.map(k=>opt.look[k]),s:opt.sk};
-  if(n.on)Object.assign(o,{m:n.m,rd:n.rd,go:state==='count'&&timer>0?0:n.rd,d:score[1],sh:n.sh,hs:n.hs,nd:n.nd,x:[Math.round(now),rd3(me.pos.x),rd3(me.pos.y),rd3(me.pos.z),rd3(me.yaw%(2*PI)),rd3(me.pitch),rd3(me.vel.x),rd3(me.vel.z),rd3(me.duck),(me.ground?1:0)|(me.slide>0?2:0)|(lampOn[0]?4:0)|(me.reload>0?8:0)|(me.dead?16:0)|(me.prep>0?32:0),me.gun]});return o}
-function netMatch(){maos(99);closeWinQuiet();netNight();net.m++;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;net.foeN=arr(net.foe&&net.foe.nd).reduce((m,q)=>max(m,num(arr(q)[0],0,1e9)),0);start();dressUp()}
-const backWin=()=>win==='wMira'||win==='wGraf'?openWin('wOpt'):win==='wPaint'?openWin('wGun'):closeWin(); // da mira volta para Opções
+function netGone(){const n=net;Object.assign(n,{on:false,w:null,os:null,foe:null,obj:null,off:null,pr:0,fraca:false,sid:random().toString(36).slice(2,10),t0:performance.now()});netMsg('');if(state!=='menu')menu();else{poster();netTela();if(win!=='wNet')netToast('A outra pessoa saiu da sala')}}
+function netState(now){const n=net,o={sid:n.sid,w:n.w||null,os:n.os||null,f:opt.who,n:n.mapa,mv:n.mv,pr:n.pr,jg:state==='menu'?0:1,v:win==='wChar'||win==='wPaint'?1:win==='wGun'?2:win==='wMatch'?3:0,m:n.m,wp:opt.weapon,l:lookKeys.map(k=>opt.look[k]),s:opt.sk};
+  if(n.on)Object.assign(o,{rd:n.rd,go:state==='count'&&timer>0?0:n.rd,d:score[1],sh:n.sh,hs:n.hs,nd:n.nd,x:[Math.round(now),rd3(me.pos.x),rd3(me.pos.y),rd3(me.pos.z),rd3(me.yaw%(2*PI)),rd3(me.pitch),rd3(me.vel.x),rd3(me.vel.z),rd3(me.duck),(me.ground?1:0)|(me.slide>0?2:0)|(lampOn[0]?4:0)|(me.reload>0?8:0)|(me.dead?16:0)|(me.prep>0?32:0),me.gun]});return o}
+function netMatch(){const f=net.foe;maos(99);closeWinQuiet();netMsg('');if(lugar!==net.mapa)setPlace(net.mapa);net.m=f.jg&&f.m>net.m?num(f.m,0,1e6):max(net.m,num(f.m,0,1e6))+1;net.pr=0;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;net.foeN=arr(net.foe&&net.foe.nd).reduce((m,q)=>max(m,num(arr(q)[0],0,1e9)),0);start();dressUp()}
+const backWin=()=>win==='wMira'||win==='wGraf'?openWin('wOpt'):win==='wPaint'?openWin('wGun'):net&&state==='menu'&&win!=='wNet'?openWin('wNet'):closeWin(); // da mira volta para Opções
 function closeWinQuiet(){if(win){const pv=provando();$(win).hidden=true;win=null;vista();if(pv)saiProva()}}
-function netNight(){const v=max(opt.night,num(net.foe.n,0,3)|0);if(v!==lugar)setPlace(v)} // se um dos dois escolher a casa (ou a noite), vale para os dois
 function netAgain(){netMatch();netMsg('')}
 function netRound(){const n=net;n.rd++;n.go=0;n.buf=[];n.hs=[];n.sh=[];n.nd=[];n.last=null;bot.pos.set(0,0,-MAP.sz);bot.yaw=PI}
 const netSame=()=>{const g=net.foe;return g&&g.m===net.m&&g.rd===net.rd};
 const netReady=()=>netSame()&&g0(net.foe.go)>=net.rd,g0=v=>num(v,0,1e9);
 function netRead(g){
-  const n=net,old=n.foe;n.foe=g;if(!n.on||!n.m)return;if(old&&JSON.stringify([old.f,old.l,old.s])!==JSON.stringify([g.f,g.l,g.s]))dressUp();
-  if(state==='over'){netMsg(g.m>n.m?'A outra pessoa quer jogar de novo':'');return}
+  const n=net,old=n.foe;n.foe=g;if(!n.on)return;if(old&&JSON.stringify([old.f,old.l,old.s])!==JSON.stringify([g.f,g.l,g.s]))dressUp();
+  const mv=num(g.mv,0,1e6);if(mv>n.mv||mv===n.mv&&!n.host&&num(g.n,0,3)!==n.mapa){n.mapa=num(g.n,0,3)|0;n.mv=mv;n.pr=0;lab();if(state==='menu'){setPlace(n.mapa);poster()}} // vale o último mapa escolhido na sala
+  if(state==='menu'){bot.gun=num(g.wp,0,4)|0;netTela();return}
+  if(state==='over'){netMsg(g.jg===0&&!g.pr?'A outra pessoa voltou para a sala':g.pr||g.m>n.m?'A outra pessoa quer jogar de novo':'');return}
   if(g.m!==n.m)return;
   const sh=arr(g.sh),hs=arr(g.hs),top=a=>a.length?num(arr(a[a.length-1])[0],0,1e9):0;
   if(g.rd===n.rd){
@@ -1547,7 +1609,7 @@ function netMove(dt){ // mostra o outro uns 100 ms atrás, ligando os pontos rec
 const ST={},st=(id,p,v)=>{if(ST[id+p]!==v){ST[id+p]=v;$(id).style[p]=v}}; // só mexe na tela quando muda
 function update(rdt){
   clock+=rdt;let dt=rdt;
-  raios.children[1].visible=!vit();if(vit()){const A=estrela?bot:me,B=estrela?me:bot;A.yaw=PI+.06+sin(clock*.5)*.1;A.cartaz=true;A.stick.pose(A,clock);A.cartaz=false;B.stick.pose(B,clock+1);me.stick.flash.visible=bot.stick.flash.visible=false;fx(dt);const a=sin(clock*.25);cam.fov=44;cam.updateProjectionMatrix();cam.position.set(-.02+a*.18,1.16,lugar>1?14.75:16.3);cam.rotation.set(-.075,a*.04,0);lamps(rdt);return}
+  raios.children[1].visible=!vit();if(vit()){const A=estrela?bot:me,B=estrela?me:bot;A.yaw=PI+.06+sin(clock*.5)*.1;A.cartaz=true;A.stick.pose(A,clock);A.cartaz=false;{const j=juntos();if(j){B.yaw=PI-.12+sin(clock*.5+1)*.1;B.cartaz=true}B.stick.pose(B,clock+1);B.cartaz=false}me.stick.flash.visible=bot.stick.flash.visible=false;fx(dt);const a=sin(clock*.25);cam.fov=44;cam.updateProjectionMatrix();cam.position.set(-.02+a*.18,1.16,lugar>1?14.75:16.3);cam.rotation.set(-.075,a*.04,0);lamps(rdt);return}
   if(state==='down'){slow+=(1-slow)*min(1,rdt*1.1);dt*=slow}
   if(state==='count'&&win==='wGun'){hold-=rdt;$('left').firstElementChild.style.width=max(0,hold/8*100)+'%';if(hold<=0)closeWin()}else timer-=rdt; // a contagem espera (até 8 s) enquanto escolhe a arma
   const live=!paused&&(state==='live'||(state==='down'&&!me.dead));
@@ -1598,8 +1660,7 @@ const FT=window.FOTOS||{};PIC0=FT.g&&FT.g.length===GUNS.length?FT.g:gunPics();PI
 $('slots').innerHTML=PIC.slice(0,5).map((u,i)=>{const g=GUNS[i],bar=(n,v)=>`<span class="st">${n}<i style="--v:${v}%"></i></span>`;return`<button data-i="${i}"><img src="${u}" alt=""><b>${g.name}</b><small>${g.hint}</small>${bar('Dano',[34,24,85,100,42][i])}${bar('Ritmo',[70,100,18,10,45][i])}${bar('Mira',[80,55,25,100,72][i])}</button>`}).join('');
 setTimeout(fotosArmas,600);
 addEventListener('resize',resize);resize();opt.night=+opt.night||0;gfx();resize();setPlace(opt.night);menu();
-if(SITE){$('netL').innerHTML='<li>Mande o link da sala para a outra pessoa.</li><li>Ela toca no link e em <b>Entrar na sala</b>.</li><li>Volte para cá: a partida começa sozinha.</li>';$('netGo').onclick=()=>openWin('wNet');
-  if(/^#sala-/.test(location.hash)){win='wNet';$('wNet').hidden=false;netSay('Te chamaram para um x1',0,'Gire o celular de lado para jogar melhor.');$('netGo').hidden=false;$('netL').hidden=true}}
+netTela();
 document.fonts&&document.fonts.ready.then(layout);$('stage').classList.add('ok');requestAnimationFrame(frame);
 window.duelo={fotos:()=>({g:gunPics()}),AT,gunPic,dressUp,sorteia,mk,openWin,provador:()=>({modelo,cabine,pcam,fila}),get robo(){return robo},set robo(v){robo=v},get quality(){return quality},gfx,POS,po,get nivel(){return gA},me,bot,brain,update,shoot,think,path,boxes,grid,opt,get state(){return state},set state(v){state=v},get score(){return score},setGun,start,pad,cam,edit,props,spots,vguns,openWin,closeWin,R,lampOn,setNight,setPlace,hurt,throwNade,equip,holdNade,swapNade,dots,ring,addN:addNade,toggleKnife,nades,clouds,spook(){boltT=0},get map(){return MAP},get net(){return net},BUF,key,control,startSlide,look,hold(v){aimHold=v}};
 }
