@@ -59,7 +59,8 @@ h1,h2,.big{font-family:"Saira Stencil One",Impact,sans-serif;font-weight:400;lin
 .cores{display:flex;flex-wrap:wrap;gap:6px}.cores button{width:40px;height:40px;border-radius:50%;background:var(--k);box-shadow:inset 0 0 0 2px rgba(0,0,0,.18)}.cores button[aria-pressed=true]{box-shadow:0 0 0 3px var(--paper),0 0 0 6px var(--ink)}
 .pecas{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}.pecas button{padding:4px 4px 6px;background:#ece2cc;font-size:13px;line-height:1.15;font-weight:600;text-align:center}.pecas canvas{display:block;width:100%;aspect-ratio:var(--r,1)}
 .pecas.larg{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.pecas button[aria-pressed=true]{background:#ffc93c;box-shadow:inset 0 0 0 3px var(--ink)}
-.girar{position:absolute;left:0;width:40%;bottom:8px;text-align:center;font-weight:700;font-size:14px;color:var(--ink);pointer-events:none}
+.pronto{position:absolute;left:20%;transform:translateX(-50%);bottom:12px;min-height:48px;touch-action:none}.x{touch-action:none}
+.girar{position:absolute;left:0;width:40%;top:10px;text-align:center;font-weight:700;font-size:14px;color:var(--ink);pointer-events:none}
 #left{height:7px;background:#e6c25a}#left div{height:100%;background:var(--hot);width:100%}
 @media(prefers-reduced-motion:reduce){.nav .go,.box{animation:none}}
 .seg button{min-height:44px;padding:0 16px;background:var(--paper);font-weight:700}
@@ -196,10 +197,10 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px
   </section>
   <section id="pause" class="panel" hidden><h2>Pausado</h2>
     <div class="row"><button class="go" id="resume">Continuar</button><button class="alt" data-w="wOpt">Opções</button><button class="alt" id="quit">Sair</button></div></section>
-  <div class="win dock" id="wChar" hidden><p class="girar">Arraste para girar</p><div class="box"><div class="topo"><header><h2>Seu boneco</h2><button class="mini" id="sorte">Sortear</button><button class="x" aria-label="Fechar">×</button></header>
+  <div class="win dock" id="wChar" hidden><p class="girar">Arraste para girar</p><button class="go pronto">Pronto</button><div class="box"><div class="topo"><header><h2>Seu boneco</h2><button class="mini" id="sorte">Sortear</button><button class="x" aria-label="Fechar">×</button></header>
     <div class="tabs" id="chTab"><button data-v="t">Roupa</button><button data-v="h">Cabelo</button><button data-v="a">Chapéu</button><button data-v="g">Rosto</button><button data-v="b">Corpo</button></div></div>
     <div class="in"><div class="two" id="who" hidden><button class="opt" data-v="0"><b>Homem</b></button><button class="opt" data-v="1"><b>Mulher</b></button></div><div class="cores" id="chCor"></div><div class="pecas" id="chG"></div></div></div></div>
-  <div class="win dock" id="wPaint" hidden><p class="girar">Arraste para girar</p><div class="box"><div class="topo"><header><h2>Pinturas</h2><button class="mini" id="todas">Usar em todas</button><button class="x" aria-label="Fechar">×</button></header>
+  <div class="win dock" id="wPaint" hidden><p class="girar">Arraste para girar</p><button class="go pronto">Pronto</button><div class="box"><div class="topo"><header><h2>Pinturas</h2><button class="mini" id="todas">Usar em todas</button><button class="x" aria-label="Fechar">×</button></header>
     <div class="tabs" id="paTab"></div></div><div class="in"><div class="pecas larg" id="paG"></div></div></div></div>
   <div class="win" id="wGun" hidden><div class="box"><header><h2>Escolha sua arma</h2><button class="mini" id="bPaint" style="margin-left:auto">Mudar pintura</button><button class="x" aria-label="Fechar">×</button></header><div id="left" hidden><div></div></div>
     <div class="in"><div id="slots"></div></div></div></div>
@@ -1194,7 +1195,11 @@ function openWin(id){if(win)$(win).hidden=true;win=id;if(id==='wNet')netOpen();$
 const saiProva=()=>{fila=[];$('stage').classList.remove('prova');dressUp();fotosArmas()};
 function closeWin(){if(!win)return;const pv=provando();if(win==='wNet'&&net&&!net.foe)netLeave();$(win).hidden=true;win=null;if(pv)saiProva();if(state==='count'&&!paused)lock()}
 for(const b of document.querySelectorAll('[data-w]'))b.onclick=()=>{audio();openWin(b.dataset.w)};
-for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w&&!w.matches('.dock')||e.target.closest('.x'))backWin()});
+for(const w of document.querySelectorAll('.win'))w.addEventListener('click',e=>{if(e.target===w&&!w.matches('.dock')||e.target.closest('.x,.pronto'))backWin()});
+/* fechar responde ao dedo, sem esperar o clique: depois de arrastar, ou se o dedo escorrega, o navegador não manda o clique */
+{let f=null,ate=0;addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.x,.pronto');f=b?{id:e.pointerId,b}:null},true);
+addEventListener('pointerup',e=>{if(!f||f.id!==e.pointerId)return;const r=f.b.getBoundingClientRect();f=null;if(e.clientX<r.left-24||e.clientX>r.right+24||e.clientY<r.top-24||e.clientY>r.bottom+24)return;ate=performance.now()+400;backWin()},true);
+addEventListener('click',e=>{if(performance.now()<ate&&e.detail){ate=0;e.stopPropagation();e.preventDefault()}},true)} // o clique que vem depois não pode acertar o botão de baixo
 $('pickB').onclick=()=>openWin('wGun');
 function hudGun(){$('pickI').src=PIC[me.gun]||'';$('pickN').textContent=GUNS[me.gun].name;[...$('slots').children].forEach((b,i)=>b.classList.toggle('on',i===me.gun));hudAmmo()}
 function hudSlot(v=-1){const w=base(),f=w===KNIFE,m=$('gImg'),u=PIC[w]||'';if(m.getAttribute('src')!==u)m.src=u;$('gTip').textContent=f?'↓ arma':'← faca';
@@ -1257,8 +1262,8 @@ $('todas').onclick=()=>{opt.sk=opt.sk.map(()=>opt.sk[armaV]);save();lab();const 
 $('bPaint').onclick=()=>{armaV=opt.weapon;openWin('wPaint')};
 for(const id of['wChar','wPaint']){let g=null;const w=$(id);w.addEventListener('pointerdown',e=>{if(e.target===w){g={id:e.pointerId,x:pt(e).x};w.setPointerCapture(e.pointerId)}});w.addEventListener('pointermove',e=>{if(g&&g.id===e.pointerId){const x=pt(e).x;giro+=(x-g.x)*.011;giroV=(x-g.x)*.12;g.x=x}});for(const k of['pointerup','pointercancel'])w.addEventListener(k,()=>g=null)}
 function drawProva(dt){giro+=giroV*dt;giroV*=exp(-dt*3);for(const[u,b]of BRI)u.value=b;const ch=win==='wChar';chao.visible=ch;modelo.stick.show(ch);for(const k in vitrine)vitrine[k].visible=!ch&&+k===armaV;
-  pcam.aspect=SW/SH;pcam.setViewOffset(SW,SH,SW*.3,0,SW,SH);
-  if(ch){modelo.stick.wear(opt.look);modelo.yaw=PI-giro;modelo.stick.pose(modelo,clock);modelo.stick.sync();const perto=aba==='h'||aba==='a'||aba==='g'?1:0;foco+=(perto-foco)*min(1,dt*7);const y=.98+foco*.74;pcam.position.set(0,y+.06,4.5-foco*2.4);pcam.lookAt(0,y,0)}
+  pcam.aspect=SW/SH;pcam.setViewOffset(SW,SH,SW*.3,SH*.07,SW,SH);
+  if(ch){modelo.stick.wear(opt.look);modelo.yaw=PI-giro;modelo.stick.pose(modelo,clock);modelo.stick.sync();const perto=aba==='h'||aba==='a'||aba==='g'?1:0;foco+=(perto-foco)*min(1,dt*7);const y=.98+foco*.74;pcam.position.set(0,y+.06,4.9-foco*2.6);pcam.lookAt(0,y,0)}
   else{let v=vitrine[armaV];if(!v){v=vitrine[armaV]=new T.Group();const g=buildGun(armaV);LAMPS.pop();if(armaV>=5)g.remove(g.userData.lens.parent);const b=new T.Box3().setFromObject(g),c=b.getCenter(V());g.position.copy(c).negate();v.g=g;v.L=b.getSize(V());v.add(g);cabine.add(v)}
     pintar(v.g,armaV,opt.sk[armaV]);v.rotation.set(.12,giro-.5+sin(clock*.6)*.25,0);const d=max(v.L.z*.56/(Math.tan(pcam.fov*PI/360)*pcam.aspect*.4),v.L.y/Math.tan(pcam.fov*PI/360)*.8);pcam.position.set(d,0,0);pcam.lookAt(0,0,0)}
   const e=[];for(const k in G)if(G[k].isMeshStandardMaterial){e.push([G[k],G[k].envMapIntensity]);G[k].envMapIntensity=.95}
