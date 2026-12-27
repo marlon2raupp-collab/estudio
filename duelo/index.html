@@ -316,7 +316,7 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 <script src="mapas.js"></script>
 <script src="tex.js"></script>
 <script src="ceu.js"></script>
-<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=33':'')+'"><\/script>')</script>
+<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=34':'')+'"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -1250,8 +1250,8 @@ function vivo(m,onda){const f=m.onBeforeCompile;m.onBeforeCompile=(s,...a)=>{f(s
 {float k=1.-clamp(abs(dot(normal,normalize(vViewPosition))),0.,1.);totalEmissiveRadiance+=diffuseColor.rgb*k*k*uBri*2.2;}`)};return m}
 /* furo de bala: até 6 por boneco, guardados no molde parado; a mancha acompanha o corpo e escorre para baixo */
 function ferida(m,u,n){const f=m.onBeforeCompile,k=m.customProgramCacheKey;m.onBeforeCompile=(s,...a)=>{f.call(m,s,...a);s.uniforms.uFer=u;s.uniforms.uFn=n;s.vertexShader='varying vec3 vFp;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvFp=position;').replace('vec3 transformed=vec3(position);','vec3 transformed=vec3(position);vFp=position;');
-  s.fragmentShader='varying vec3 vFp;uniform vec4 uFer[6];uniform int uFn;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-if(uFn>0)for(int i=0;i<6;i++){if(i>=uFn)break;float r=abs(uFer[i].w);vec3 d=(vFp-uFer[i].xyz)/r;float q=length(d),a=sin(d.x*5.+float(i)*2.)*sin(d.y*6.+d.z*5.);if(d.y<0.)d.y*=mix(.95,.36,smoothstep(-.1,.7,sin(d.x*9.+d.z*8.+float(i))));float b=1.-smoothstep(.72,1.,length(d)+a*.2);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.2,.006,.004),vec3(.09,.002,.002),1.-smoothstep(.1,.75,q)),b*.95);if(uFer[i].w>0.)diffuseColor.rgb*=smoothstep(.13,.2,q);}`)};m.customProgramCacheKey=()=>'fer'+(k?k.call(m):'')+(m.skinning?1:0);return m}
+  s.fragmentShader='varying vec3 vFp;uniform vec4 uFer[12];uniform int uFn;\n'+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+float furo=1.;if(uFn>0)for(int i=0;i<12;i++){if(i>=uFn)break;float r=abs(uFer[i].w);vec3 d=(vFp-uFer[i].xyz)/r;float q=length(d),a=sin(d.x*5.+float(i)*2.)*sin(d.y*6.+d.z*5.);if(d.y<0.)d.y*=mix(.95,.36,smoothstep(-.1,.7,sin(d.x*9.+d.z*8.+float(i))));float b=1.-smoothstep(.72,1.,length(d)+a*.2);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.2,.006,.004),vec3(.09,.002,.002),1.-smoothstep(.1,.75,q)),b*.95);if(uFer[i].w>0.)furo=min(furo,smoothstep(.14,.21,q));}diffuseColor.rgb*=furo;`)};m.customProgramCacheKey=()=>'fer'+(k?k.call(m):'')+(m.skinning?1:0);return m}
 const PINT=tecido({vertexColors:true,side:T.DoubleSide}),VAZIO=new T.BufferGeometry();VAZIO.setAttribute('position',new T.BufferAttribute(new Float32Array(9),3));
 const _bm2=new T.Matrix4(),HS=.19; // meia cabeça em metros
 const cyl=new T.CylinderGeometry(1,1,1,8),ball=new T.SphereGeometry(1,16,12),UP=V(0,1,0),_d=V();
@@ -1282,10 +1282,10 @@ class Stick{
     const ossos=n=>new T.Skeleton(Array.from({length:n},()=>new T.Bone()),Array.from({length:n},()=>new T.Matrix4())),pele=(m,e,par=this.g)=>{const o=new T.SkinnedMesh(VAZIO,m);o.castShadow=m.type!=='MeshBasicMaterial';o.frustumCulled=false;o.bind(e,new T.Matrix4());par.add(o);return o};
     this.tela=document.createElement('canvas');this.tela.width=this.tela.height=1024;const rt=new T.CanvasTexture(this.tela);rt.encoding=T.sRGBEncoding;rt.anisotropy=4;
     this.esq=ossos(24);this.onda={value:new T.Vector2()};this.corpo=pele(vivo(tecido({vertexColors:true,side:T.DoubleSide,skinning:true,map:rt}),this.onda),this.esq); // corpo inteiro, vestido
-    this.fe={b:[{value:Array.from({length:6},()=>new T.Vector4())},{value:0}],c:[{value:Array.from({length:6},()=>new T.Vector4())},{value:0}]};ferida(this.corpo.material,...this.fe.b);this.head=add(AT.CABECA,ferida(vivo(tecido({vertexColors:true},.1)),...this.fe.c));this.head.scale.setScalar(HS);
+    this.fe={b:[{value:Array.from({length:12},()=>new T.Vector4())},{value:0}],c:[{value:Array.from({length:12},()=>new T.Vector4())},{value:0}]};ferida(this.corpo.material,...this.fe.b);this.head=add(AT.CABECA,ferida(vivo(tecido({vertexColors:true},.1)),...this.fe.c));this.head.scale.setScalar(HS);
     this.rosto=document.createElement('canvas');this.rosto.width=1152;this.rosto.height=768;const ft=new T.CanvasTexture(this.rosto);ft.encoding=T.sRGBEncoding;ft.anisotropy=4;ft.repeat.set(1/3,.5);
     this.face=add(AT.ROSTO,tecido({transparent:true,polygonOffset:true,polygonOffsetFactor:-1,map:ft,side:T.DoubleSide},.15),this.head);ferida(this.face.material,...this.fe.c);this.face.castShadow=false;this.pisca=random()*5;
-    this.esqC=ossos(4);this.M={};this.cab=pele(vivo(fios(tecido({side:T.DoubleSide,vertexColors:true,skinning:true,specular:col('#33271f'),shininess:16},.08)),{value:new T.Vector2()}),this.esqC);ferida(this.cab.material,...this.fe.c);this.adorno=add(VAZIO,PINT,this.head);
+    this.esqC=ossos(4);this.M={};this.cab=pele(vivo(fios(tecido({side:T.DoubleSide,vertexColors:true,skinning:true,specular:col('#33271f'),shininess:16},.08)),{value:new T.Vector2()}),this.esqC);ferida(this.cab.material,...this.fe.c);this.adorno=add(VAZIO,ferida(tecido({vertexColors:true,side:T.DoubleSide}),...this.fe.c),this.head);
     this.maoM=vivo(tecido({vertexColors:true}));this.maos={};for(const n of'RL'){const o=this.maos[n]=add(VAZIO,this.maoM);o.matrixAutoUpdate=false;o.visible=false}this.lan={};
     this.guns=GUNS.map((_,i)=>{const g=buildGun(i,false,0,true);if(i<4)curta(g,i);g.scale.setScalar(i<2?1.32:i<4?1.25:1.5);g.visible=false;this.g.add(g);return g}); // arma maior, no tamanho da mão do boneco
 
@@ -1416,17 +1416,21 @@ class Stick{
   draw(){if(!this.g.visible)return;const P=this.P;this.head.position.copy(P.head);this.quadro();}
   sara(){this.fe.b[1].value=this.fe.c[1].value=0;this.fu=null}
   /* marca o furo: leva o tiro para o molde do osso atingido e acha a superfície exata da roupa ou da cabeça. Devolve o ponto do furo */
-  fere(o,d,h,r,sai){const cab=h.head,F=cab?this.fe.c:this.fe.b;if(cab)this.head.updateMatrixWorld();const X=cab?this.head.matrixWorld:this.esq.bones[h.b||0].matrixWorld,I=_bm2.copy(X).invert();if(!isFinite(I.elements[0]))return null;
+  fere(o,d,h,r,sai){let q=this.fura(o,d,h,r,sai);const p=o.clone().addScaledVector(d,h.t),P=this.P;let c=P.head;if(!h.head&&h.a){const e=h.z.clone().sub(h.a);c=h.a.clone().addScaledVector(e,clamp(p.clone().sub(h.a).dot(e)/(e.lengthSq()||1),0,1))}
+    for(const k of[.45,.9]){if(q)break;const v=p.clone().lerp(c,k).sub(o),L=v.length();q=this.fura(o,v.divideScalar(L),{...h,t:L},r,sai)}return q}
+  /* corpo caído: o golpe empurra as partes perto de onde pegou, e o resto vem junto */
+  tranca(p,d,f){if(!this.rag)return;for(const n in this.rag.pts){const o=this.rag.pts[n],k=f*Math.exp(-o.p.distanceToSquared(p)/.07);if(k<.001)continue;o.q.addScaledVector(d,-k);o.q.y-=k*.55}}
+  fura(o,d,h,r,sai){const cab=h.head,F=cab?this.fe.c:this.fe.b;if(cab)this.head.updateMatrixWorld();const X=cab?this.head.matrixWorld:this.esq.bones[h.b||0].matrixWorld,I=_bm2.copy(X).invert();if(!isFinite(I.elements[0]))return null;
     const O=o.clone().applyMatrix4(I),D=d.clone().transformDirection(I),p=o.clone().addScaledVector(d,h.t).applyMatrix4(I),lim=cab?1.7:.3;let ta=1e9,tb=-1e9;
-    for(const g of cab?[this.head.geometry,this.cab.geometry]:[this.corpo.geometry]){if(g===VAZIO)continue;const P=g.attributes.position.array,I0=g.userData.i0||g.index,J=I0&&I0.array,n=J?J.length:P.length/3;
+    for(const g of cab?[this.head.geometry,this.cab.geometry,this.adorno.geometry]:[this.corpo.geometry]){if(g===VAZIO)continue;const P=g.attributes.position.array,I0=g.userData.i0||g.index,J=I0&&I0.array,n=J?J.length:P.length/3;
       for(let i=0;i<n;i+=3){const a=(J?J[i]:i)*3,x=P[a],y=P[a+1],z=P[a+2];if(abs(x-p.x)>lim||abs(y-p.y)>lim||abs(z-p.z)>lim)continue;const b=(J?J[i+1]:i+1)*3,c=(J?J[i+2]:i+2)*3,e1x=P[b]-x,e1y=P[b+1]-y,e1z=P[b+2]-z,e2x=P[c]-x,e2y=P[c+1]-y,e2z=P[c+2]-z,hx=D.y*e2z-D.z*e2y,hy=D.z*e2x-D.x*e2z,hz=D.x*e2y-D.y*e2x,q=e1x*hx+e1y*hy+e1z*hz;if(abs(q)<1e-9)continue;
         const f=1/q,sx=O.x-x,sy=O.y-y,sz=O.z-z,u=f*(sx*hx+sy*hy+sz*hz);if(u<0||u>1)continue;const qx=sy*e1z-sz*e1y,qy=sz*e1x-sx*e1z,qz=sx*e1y-sy*e1x,v=f*(D.x*qx+D.y*qy+D.z*qz);if(v<0||u+v>1)continue;const t=f*(e2x*qx+e2y*qy+e2z*qz);if(t<ta)ta=t;if(t>tb)tb=t}}
-    if(ta>1e8)return null;const poe=(t,r)=>{const k=F[1].value<6?F[1].value++:random()*6|0,w=F[0].value[k];w.set(O.x+D.x*t,O.y+D.y*t,O.z+D.z*t,r*.35);(this.cres=this.cres||[]).push({w,r,t:0})};
+    if(ta>1e8)return null;const poe=(t,r)=>{const k=F[1].value<12?F[1].value++:(F.g=((F.g??-1)+1)%12),w=F[0].value[k];w.set(O.x+D.x*t,O.y+D.y*t,O.z+D.z*t,r*.35);(this.cres=this.cres||[]).push({w,r,t:0})};
     const e=cab?1/HS:1;poe(ta,r*e);if(sai&&tb-ta>.03*e)poe(tb,-r*1.35*e);const q=O.addScaledVector(D,ta);if(cab)this.fu=q.clone();return q.clone().applyMatrix4(X)}
   cresce(dt){const C=this.cres;if(!C)return;for(let i=C.length;i--;){const c=C[i];c.t+=dt;const k=1-.65*exp(-c.t*(this.rag?1.6:1));c.w.w=c.r*k;if(c.t>4)C.splice(i,1)}}
   hitTest(o,d,fg=0){ // cabeça, tronco, pernas. fg: folga para o tiro de raspão de quem joga no dedo
     const P=this.P;if(!P)return null;let t=raySeg(o,d,P.head.clone().addScaledVector(UP,-.03),P.head.clone().addScaledVector(UP,.04),.215+fg*.4);if(t!=null)return{t,head:true};
-    let best=null;const chk=(a,b,r,m,i)=>{const q=raySeg(o,d,a,b,r+fg);if(q!=null&&(!best||q<best.t))best={t:q,mul:m,b:i}};
+    let best=null;const chk=(a,b,r,m,i)=>{const q=raySeg(o,d,a,b,r+fg);if(q!=null&&(!best||q<best.t))best={t:q,mul:m,b:i,a,z:b}};
     chk(P.hip,P.neck,.2,1,0);if(best&&o.y+d.y*best.t>(P.hip.y+P.neck.y)/2)best.b=1;for(const s of'RL'){const j=s==='R'?0:6;chk(P['q'+s],P['k'+s],.11,.8,5+j);chk(P['k'+s],P['f'+s],.1,.8,6+j);chk(P['s'+s],P['e'+s],.075,.8,2+j);chk(P['e'+s],P['h'+s],.06,.8,3+j)}return best}
   die(imp,head,e,fo=1){ // vira boneco de pano (verlet), com o embalo de quem corria e a força do golpe
     imp=imp.clone().multiplyScalar(fo);const emb=e?V(clamp(e.vel.x,-7,7),0,clamp(e.vel.z,-7,7)).multiplyScalar(-1/75):V();
@@ -1496,6 +1500,7 @@ function slash(e,o,yaw,pitch){
   if(e===me&&net)net.sh=[...net.sh.slice(-7),[++net.shN,rd3(yaw),rd3(pitch),e.gun]];if(e===me)grava('sh',[yaw,pitch,e.gun]);
   const w0=rayWorld(o,dirOf(yaw,pitch),2.1);let hit=null,D=null;
   if(!foe.dead)for(const a of[0,-.16,.16,-.34,.34]){for(const b of[0,-.28,.2]){const d=dirOf(yaw+a,pitch+b),h=foe.stick.hitTest(o,d),w=h&&rayWorld(o,d,2.2);if(h&&h.t<2.15&&!(w&&w.t<h.t)){hit=h;D=d;break}}if(hit)break}
+  if(foe.dead&&foe.stick.rag){for(const a of[0,-.18,.18,-.36,.36]){for(const b of[0,-.3,-.6,.2]){const d=dirOf(yaw+a,pitch+b),h=foe.stick.hitTest(o,d),w=h&&rayWorld(o,d,2.4);if(h&&h.t<2.3&&!(w&&w.t<h.t)){const f=foe.stick.fere(o,d,h,.09)||o.clone().addScaledVector(d,h.t);noCorpo(foe,f,d,.9,h.head,true);if(e===me)shake=.4;return true}}}}
   if(w0&&!hit)e.alvo={t:BATE/RITMO,p:o.clone().addScaledVector(dirOf(yaw,pitch),w0.t),n:w0.n.clone(),mat:w0.mat,tab:w0.tab,d:dirOf(yaw,pitch),o:o.clone()};if(e===bot&&net)return true;
   if(hit){const back=dirOf(foe.yaw,0).dot(dirOf(yaw,0))>.45,at=o.clone().addScaledVector(D,hit.t);if(!treino()){const f=foe.stick.fere(o,D,hit,.09);if(foe===bot)sangra(f||at,D,back?1.8:1.1)}
     burst(500,.12,.8,p0);tone(190,60,.12,.5,p0);if(e===me)shake=.5;
@@ -1564,7 +1569,7 @@ function blast(p,by){const D=cam.position.distanceTo(p);boom.position.copy(p).se
   for(let i=0;i<46;i++){const a=random()*7,q=rnd(1,8);part(p.clone().setY(p.y+.1),V(cos(a)*q,rnd(1,8),sin(a)*q),rnd(.03,.12),rnd(.4,1.1),pick([PC.hot,PC.steel,PC.ink,PC.dirt]))}
   for(let i=0;i<8;i++){const a=i/8*2*PI;tracer(p.clone().setY(p.y+.15),p.clone().add(V(cos(a)*4,rnd(.5,2.5),sin(a)*4)))}
   for(const o of props){const d=o.g.position.clone().sub(p),L=d.length();if(o.morto)continue;if(o.fr&&L<4.5){estilhaca(o,d.divideScalar(L||1));continue}if(L<6)knock(o,d.divideScalar(L||1),9*(1-L/6)+1)}fisBomba(p);
-  const o=p.clone().setY(p.y+.2);for(const e of[me,bot]){if(e.dead)continue;const c=V(e.pos.x,e.pos.y+1-.35*e.duck,e.pos.z),L=c.distanceTo(o);if(L>6.5||!(clear(o,c)||clear(o,eye(e))))continue;
+  const o=p.clone().setY(p.y+.2);for(const e of[me,bot]){if(e.dead){const g=e.stick.rag;if(g){const q=e.stick.P.hip,v=q.clone().sub(o),L=v.length();if(L<5&&clear(o,q.clone().setY(q.y+.15))){v.divideScalar(L||1);v.y=max(v.y,.55);v.normalize();const k=.2*(1-L/5);for(const n in g.pts)g.pts[n].q.addScaledVector(v,-k*rnd(.75,1.25));const s=bot.sang;sangra(q.clone(),v,1.6);bot.sang=s}}continue}const c=V(e.pos.x,e.pos.y+1-.35*e.duck,e.pos.z),L=c.distanceTo(o);if(L>6.5||!(clear(o,c)||clear(o,eye(e))))continue;
     const d=c.sub(o).normalize().setY(.5).normalize(),dm=145*(1-L/6.5);if(e===bot&&net){if(by===me){net.last=[d,false,'bomba'];hitMark(false);sangra(V(e.pos.x,e.pos.y+1,e.pos.z),d,1.5)}continue}why='bomba';hurt(e,e===me?bot:me,dm>=99?999:dm,false,d)}why=''}
 const kit=()=>{hudNade();$('kit').innerHTML=[['G granada',me.nade[0]],['H fumaça',me.nade[1]],['V faca',1]].map(([a,b])=>b?a:`<s>${a}</s>`).join(' · ')};
 function hudNade(v=0){const k=me.sel,m=$('nImg'),u=PIC[NADE+k]||'',b=$('bNade');b.classList.toggle('used',!me.nade[0]&&!me.nade[1]);b.classList.toggle('on',me.gun>=NADE);$('bGun').classList.toggle('on',me.gun<NADE);$('bAim').classList.toggle('fa',me.gun>=KNIFE);{const j=me.gun>=NADE;$('bFire').classList.toggle('jg',j);$('bFire').setAttribute('aria-label',j?'Jogar':'Fogo')}
@@ -1584,20 +1589,24 @@ function restos(dt){let n=0;for(let i=0;i<NCAP;i++){const o=CAPS[i];if(o.t>0){o.
     _co.position.copy(o.p);_co.rotation.set(o.r.x,o.r.y,o.r.z,'YXZ');_co.scale.setScalar(o.t>0?o.k*min(1,o.t*3):0);_co.updateMatrix();capsM.setMatrixAt(i,_co.matrix)}
   capsM.count=n;capsM.visible=n>0;if(n)capsM.instanceMatrix.needsUpdate=true;
   for(const o of PENTES){if(o.t<=0)continue;o.t-=dt;if(o.t<=0){o.g.visible=false;continue}if(o.n>2)continue;const p=o.g.position;o.v.y-=9.8*dt;p.addScaledVector(o.v,dt);o.g.rotation.z+=o.w*dt;if(p.y<o.y&&o.v.y<0){p.y=o.y;o.n++;if(o.n<3){tinido(p,o.eu,.16/o.n,rnd(620,760));const d=p.distanceTo(cam.position);if(d<7)burst(900,.05,.22*(1-d/7)/o.n)}o.v.y*=-.28;o.v.x*=.4;o.v.z*=.4;o.w*=.4;if(o.n>2)o.g.rotation.set(0,o.g.rotation.y,PI/2,'YXZ')}}}
+/* acertou quem já caiu: espirra, mancha o chão embaixo e o corpo sacode */
+function noCorpo(e,p,d,f,cab,som){const s=bot.sang;sangra(p,d,f*(cab?1.25:1));bot.sang=s;e.stick.tranca(p,d.clone().setY(max(d.y,-.15)),.095*min(1.6,.4+f*.6)*(cab?1.25:1));
+  const w=rayWorld(p.clone().setY(p.y+.05),V(0,-1,0),1.4);if(w&&w.n.y>.5)mancha3('spl',V(p.x+d.x*rnd(.1,.45)+rnd(-.12,.12),p.y+.05-w.t,p.z+d.z*rnd(.1,.45)+rnd(-.12,.12)),w.n,rnd(.26,.46)*min(1.3,.6+f*.4));if(som)sample('carne'+(takeN++%3),.75,p.clone(),rnd(.82,.98))}
 function shoot(e,o,yaw,pitch,spread){
   const g=GUNS[e.gun],foe=e===me?bot:me;if(g.melee)return slash(e,o,yaw,pitch);
   if(e.ammo[e.gun]<=0){if(e.reload<=0){sample('vazio',.8,e===me?null:e.pos);startReload(e)}return false}
   e.ammo[e.gun]--;e.cool=60/g.rpm+clamp(e.cool,-.017,0);e.flash=.045;e.kickV=1;gunSound(g,e===me?null:e.pos);if(g.cyc)sample('c_'+g.id,.75,e===me?null:e.pos,1,.3);
   let muz;if(e===me)muz=vmMuzzle();else{const m=e.stick.guns[e.gun];muz=m.userData.muzzle.clone().applyMatrix4(m.matrix)}
   boom.position.copy(muz);boom.intensity=3.6;let perto=9,ladoP=null;if(e!==me)fumo(1,muz,.16,.6,.3);
-  let dmg=0,head=false,any=false,at=null,D=V();
+  let dmg=0,head=false,any=false,at=null,D=V(),marcas=0;const caido=foe.dead&&!!foe.stick.rag;
   for(let i=0;i<(g.pel||1);i++){
-    const a=random()*2*PI,q=Math.sqrt(random())*spread,d=dirOf(yaw+cos(a)*q,pitch+sin(a)*q);let w=rayWorld(o,d);if(g.scope&&donoTab(e))for(let k=0;k<5&&w&&w.tab;k++){quebra(w.tab,d);w=rayWorld(o,d)}const h=foe.dead?null:foe.stick.hitTest(o,d,e===me&&isTouch&&!g.scope?.07:0),fora=[];let vara=1;
+    const a=random()*2*PI,q=Math.sqrt(random())*spread,d=dirOf(yaw+cos(a)*q,pitch+sin(a)*q);let w=rayWorld(o,d);if(g.scope&&donoTab(e))for(let k=0;k<5&&w&&w.tab;k++){quebra(w.tab,d);w=rayWorld(o,d)}const h=foe.dead&&!caido?null:foe.stick.hitTest(o,d,e===me&&isTouch&&!g.scope?.07:0),fora=[];let vara=1;
     while(w&&w.tab&&!w.tab.g&&!(h&&h.t<w.t)&&fora.length<3){const p=o.clone().addScaledVector(d,w.t),b=w.tab.b;for(let k=0;k<4;k++)part(p.clone().addScaledVector(d,.08),d.clone().multiplyScalar(rnd(1.5,5)).add(V(rnd(-1,1),rnd(0,1.4),rnd(-1,1))),rnd(.012,.04),rnd(.3,.6),PC.crate);lasca(w.tab,p,w.n,d,donoTab(e)?g.dmg*(g.pel?1.7:1):0);fora.push(b);vara*=.97;w=rayWorld(o,d,200,fora)} // tábua fina não segura bala: atravessa, perde um pouco de força e segue
     const far=w?w.t:80;
     for(const q of props){const t=raySeg(o,d,q.g.position,q.g.position.clone().addScaledVector(UP,.01),q.r+.07);if(t!=null&&t<far&&!q.morto){if(q.fr)estilhaca(q,d);else{knock(q,d,g.pel?3:g.scope?9:5);part(o.clone().addScaledVector(d,t),V(0,1.5,0),.04,.3,PC.steel)}}}fisTiro(o,d,h&&h.t<far?h.t:far,g.pel?.35:g.scope?1.6:1);
     
-    if(h&&h.t<far){any=true;D=d;at=o.clone().addScaledVector(d,h.t);if(h.head)head=true;dmg+=vara*g.dmg*(h.mul||1)*(g.pel?clamp(1.25-h.t/18,.25,1):1);tracer(muz,at);if(!treino()){if(i<3){const f=foe.stick.fere(o,d,h,h.head?.075:g.pel?.045:g.scope?.085:.062,h.head||g.scope);if(f)at=f}if(foe===bot&&(i<3||h.head))sangra(at,d,g.pel?.5:g.scope||h.head?1.6:1,0,h.head)}}
+    if(h&&h.t<far){at=o.clone().addScaledVector(d,h.t);tracer(muz,at);if(!caido){any=true;D=d;if(h.head)head=true;dmg+=vara*g.dmg*(h.mul||1)*(g.pel?clamp(1.25-h.t/18,.25,1):1)}
+      if(!treino()&&marcas<7){marcas++;const f=foe.stick.fere(o,d,h,h.head?(g.pel?.05:.075):g.pel?.045:g.scope?.085:.062,g.pel?false:h.head||g.scope);if(f)at=f;if(caido)noCorpo(foe,at,d,g.pel?.45:g.scope?1.7:1,h.head,marcas===1);else if(foe===bot&&(marcas<4||h.head&&marcas<6))sangra(at,d,g.pel?.5:g.scope||h.head?1.6:1,0,h.head&&(!g.pel||marcas===1))}}
     else{const p=o.clone().addScaledVector(d,far);tracer(muz,p);if(e===bot&&!me.dead){const E=eye(me),s=E.clone().sub(o).dot(d);if(s>1.5&&s<far+1){const q=o.clone().addScaledVector(d,s),L=q.distanceTo(E);if(L<perto){perto=L;ladoP=q}}}if(w)w.tab?lasca(w.tab,p,w.n,d,donoTab(e)?g.dmg*(g.pel?1.7:1):0):impact(p,w.n,w.mat)}
   }
   if(!any&&perto<1.8)raspou(ladoP,1-perto/1.8);assusta();if(e===me){stat.shots++;if(any)stat.hits++}
@@ -1639,7 +1648,7 @@ const SG={ // n: quantas cabem; as mais velhas dão lugar às novas
   fio:[50,sangM(32,256,g=>{const q=g.createLinearGradient(0,0,0,256);q.addColorStop(0,'rgba(110,10,8,.75)');q.addColorStop(1,'#7a0c0a');g.fillStyle=q;g.beginPath();g.moveTo(11,0);g.bezierCurveTo(14,80,11,160,9,232);g.arc(16,238,8,PI,0,true);g.bezierCurveTo(21,160,19,80,21,0);g.fill()})],
   poc:[6,sangM(256,256,g=>{g.fillStyle='#5e0705';g.beginPath();for(let i=0;i<=60;i++){const a=i/60*2*PI,q=100+9*sin(a*3+1)+7*sin(a*5+2)+4*sin(a*9);g.lineTo(128+cos(a)*q,128+sin(a)*q)}g.fill()})]};
 for(const k in SG){const[n,m]=SG[k],g=new T.PlaneGeometry(1,1);if(k==='fio')g.translate(0,-.5,0);const o=new T.InstancedMesh(g,m,n);o.count=0;o.visible=false;o.frustumCulled=false;o.receiveShadow=true;o.renderOrder=k==='poc'?1:2;scene.add(o);SG[k]={n,o,i:0}}
-const _sq=new T.Quaternion(),_sz=V(0,0,1),fiosS=[],GOT=[],gotM=new T.InstancedMesh(new T.SphereGeometry(1,5,4),new T.MeshBasicMaterial({color:0xffffff}),90);gotM.frustumCulled=false;gotM.count=0;gotM.visible=false;for(let i=0;i<90;i++)gotM.setColorAt(i,SNG[i%3]);scene.add(gotM);
+const _sq=new T.Quaternion(),_sz=V(0,0,1),fiosS=[],GOT=[],gotM=new T.InstancedMesh(new T.SphereGeometry(1,5,4),new T.MeshBasicMaterial({color:0xffffff}),90);gotM.frustumCulled=false;for(let i=0;i<90;i++)gotM.setColorAt(i,SNG[i%3]);gotM.count=0;gotM.visible=false;scene.add(gotM);
 function mancha3(k,p,n,w,h=w,giro=random()*6){const S=SG[k],i=S.i++%S.n;O3.position.copy(p).addScaledVector(n,.006+(i%9)*.0011);if(k==='fio'){O3.rotation.set(0,Math.atan2(n.x,n.z),0)}else{O3.quaternion.setFromUnitVectors(_sz,n);O3.quaternion.multiply(_sq.setFromAxisAngle(_sz,giro))}O3.scale.set(w,h,1);O3.updateMatrix();S.o.setMatrixAt(i,O3.matrix);S.o.instanceMatrix.needsUpdate=true;S.o.count=min(S.n,S.i);S.o.visible=true;return i}
 /* respingo no ar: três desenhos, cada um abre rápido, escorrega na direção do tiro e some caindo */
 const SPLT=[0,1,2].map(n=>canvasTex(256,256,g=>{const c=128,cor=()=>pick(['#8a0f0c','#74090a','#a01511','#5f0706']);
