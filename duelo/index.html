@@ -5,8 +5,7 @@
 <title>Duelo Palito</title>
 <meta name="claude:search" content="Jogo de tiro 3D em primeira pessoa, 1 contra 1, entre bonecos palito, homem e mulher, numa arena de treino, numa casa abandonada ou numa vila com praça, de dia ou no escuro. O jogador enfrenta um robô ou outra pessoa online, escolhe entre cinco armas, leva faca e granadas, e vence quem fizer 5 pontos. Joga no computador ou no celular na horizontal, de dia ou de noite com lanterna. FPS, shooter, x1, multiplayer, stickman.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<link rel="preconnect" href="https://cdnjs.cloudflare.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Stencil+One&family=Saira+Semi+Condensed:wght@500;700&display=swap">
+<link rel="stylesheet" href="lib/fontes.css">
 <style>
 :root{color-scheme:light;--ink:#16181c;--paper:#fff8ea;--hot:#ff4b1f;--blue:#1677d2;--ply:#e2b571}
 *{box-sizing:border-box;margin:0}
@@ -233,6 +232,7 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 #wNet .box{width:min(620px,59%)}
 @container (max-height:345px){#wNet .in{gap:7px}#netSala,#netIn{gap:8px}#wNet .go{min-height:46px}.gente div{padding:5px 12px}#wNet .opt{min-height:42px;padding:5px 10px}#netT{font-size:18px}#netShare .nb,#netKeys button,#netCod i{min-height:42px;height:42px}#netKeys .ap{height:auto}}
 #netVai{background:linear-gradient(#ffd75e,#ffc93c);box-shadow:0 6px 0 #b98412;color:#16181c;text-shadow:none}#netVai[hidden]{display:none}#netN{overflow-wrap:anywhere}.par{display:flex;gap:10px}#wNet .par .go{flex:1;padding:0 8px;white-space:nowrap}.chamado #wNet .par .go{font-size:clamp(16px,2.9cqw,22px)}.chamado #netVai{flex:1.7}
+#bApp{display:inline-grid;place-items:center;min-height:46px;margin-top:12px;padding:0 18px}#bApp[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -290,7 +290,7 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
   <div class="win" id="wOpt" hidden><div class="box sm"><header><h2>Opções</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><label class="sens">Sensibilidade da mira <input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label><label class="sens" id="obL">Opacidade dos botões <input type="range" id="ob" min="0.15" max="1" step="0.05"><i class="tb" aria-hidden="true"><svg viewBox="0 0 32 32"><g transform="rotate(45 16 16)"><path class="ch" d="M16 2.500c2.600 2.700 3.900 5.600 3.900 9.200v1.300h-7.800v-1.300c0-3.600 1.300-6.500 3.900-9.200zM12.100 14.800h7.800v10.400h-7.800zM11.200 26.700h9.600v2.500h-9.600z"/></g></svg></i></label>
     <div class="four"><button class="opt" id="bGraf"><b>Gráficos</b><span id="tGraf"></span></button><button class="opt" id="bMira"><b>Mira</b><span>Tamanho e cor</span></button><button class="opt" id="hudEd"><b>Botões</b><span>Lugar e tamanho</span></button><button class="opt" id="mute"><b>Som</b><span></span></button></div>
-    <div><h3>Como jogar</h3><p id="help"></p></div></div></div></div>
+    <div><h3>Como jogar</h3><p id="help"></p><a class="nb" id="bApp" href="DueloPalito.apk" hidden>Baixar o app para Android</a></div></div></div></div>
   <div class="win lado" id="wGraf" hidden><div class="box"><header><h2>Gráficos</h2><button class="x" aria-label="Fechar">×</button></header>
     <div class="in"><div class="cinco" id="gP"><button class="opt" data-v="a"><b>Auto</b><span>O jogo decide</span></button><button class="opt" data-v="0"><b>Leve</b><span>Mais fluido</span></button><button class="opt" data-v="1"><b>Médio</b><span>Equilibrado</span></button><button class="opt" data-v="2"><b>Alto</b><span>Luz e brilho</span></button><button class="opt" data-v="3"><b>Máximo</b><span>Aparelho forte</span></button></div>
     <label class="sens">Resolução <input type="range" id="gR" min="0.3" max="1" step="0.05"><span id="gRt"></span></label>
@@ -316,8 +316,8 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 <script src="mapas.js"></script>
 <script src="tex.js"></script>
 <script src="ceu.js"></script>
-<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=34':'')+'"><\/script>')</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=35':'')+'"><\/script>')</script>
+<script src="lib/three.min.js"></script>
 <script>
 {
 'use strict';
@@ -2353,7 +2353,8 @@ const say=(a,b='')=>{if($('msg').textContent!==a)$('msg').textContent=a;if($('su
 /* ---------- partida ---------- */
 let state='menu',paused=false,timer=0,clock=0,score=[0,0],stat={},slow=1,dcam=null;const WIN=5,playing=()=>state!=='menu'&&state!=='over',vit=()=>state==='menu'||state==='over';let estrela=0;
 function round(){clearNades();quente=susto=tranco=0;for(const F of FUM)for(const o of F)o.s.visible=false;tabReset();state='count';timer=2.7;hold=8;$('picker').hidden=false;slow=1;resetProps();recB=0;spawn(me);spawn(bot);me.stick.show(false);bot.stick.show(true);resetBrain();if(net)netRound();else bot.gun=pick([0,0,1,2,3,4]);if(surpresa()){sorteiaArma();if(!net)bot.gun=sorte;$('picker').hidden=true;if(win==='wGun')closeWin()}me.gun=me.prev=armaR();me.vivo=0;if(DIN!==(gA.s>1))sombras();kit();lampOn[0]=true;adsK=0;raise=1;recP=recY=0;pad.aim=false;$('bAim').classList.remove('on');dcam=null;hudGun();hudLife()}
-function goFull(){if(isTouch){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
+const APP=window.AppDuelo;
+function goFull(){if(isTouch&&!APP){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
 function start(){if(EU){repFecha();EU.pos=false;EU.buf=[];EU.sh=[];EU.nd=[]}maos(99);audio();if(!net){novoRobo();dressUp()}score=[0,0];limpaSangue();saco=random()*1e9|0;streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();goFull()}
 function endRound(by,head){state='down';timer=6.1;slow=.16;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;why=''}
 function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('end').classList.toggle('ganhou',w);$('home').textContent=net?'Voltar à sala':'Menu';if(w){opt.vit=(opt.vit|0)+1;save()}$('scope').hidden=true;poster(w?0:1);$('endT').innerHTML=w?'Você <em>venceu!</em>':'Você <em>perdeu</em>';
@@ -2496,7 +2497,7 @@ async function siteRoom(n){
   const conta=a=>{if(net!==n||shut)return;n.aviso=a;netTela()};
   const mostra=()=>{if(net!==n||shut)return;n.code=code;history.replaceState(null,'','#sala-'+code);if(dono)try{sessionStorage.sala=code}catch(e){}
     const link=location.origin+location.pathname+'#sala-'+code,fala='Bora um x1 no Duelo Palito? Código da sala: '+code;$('netWa').href='https://wa.me/?text='+encodeURIComponent(fala+'\n'+link);
-    $('netCopy').onclick=()=>{const b=$('netCopy');Promise.resolve().then(()=>navigator.clipboard.writeText(fala+'\n'+link)).then(()=>b.textContent='Convite copiado',()=>b.textContent='Não deu para copiar').then(()=>setTimeout(()=>b.textContent='Copiar convite',4000))}};
+    $('netCopy').onclick=()=>{const b=$('netCopy');Promise.resolve().then(()=>APP&&APP.copia(fala+'\n'+link)||navigator.clipboard.writeText(fala+'\n'+link)).then(()=>b.textContent='Convite copiado',()=>b.textContent='Não deu para copiar').then(()=>setTimeout(()=>b.textContent='Copiar convite',4000))}};
   if(aberta)mostra();
   const self=()=>({peer:id,sameTab:true,kind:'viewer',presence:mine});let me0=self();
   const again=(ms=1500)=>{if(shut||timer)return;timer=setTimeout(()=>{timer=0;if(peer){peer.destroy();peer=null}conn=null;(dono||estive?claim:join)()},ms)};
@@ -2534,6 +2535,8 @@ function netState(now){const n=net,o={sid:n.sid,c:n.code,w:n.w||null,os:n.os||nu
   if(n.on)Object.assign(o,{rd:n.rd,go:state==='count'&&timer>0?0:n.rd,q:tabLe(),d:score[1],sh:n.sh,hs:n.hs,nd:n.nd,x:[Math.round(now),rd3(me.pos.x),rd3(me.pos.y),rd3(me.pos.z),rd3(me.yaw%(2*PI)),rd3(me.pitch),rd3(me.vel.x),rd3(me.vel.z),rd3(me.duck),(me.ground?1:0)|(me.slide>0?2:0)|(lampOn[0]?4:0)|(me.reload>0?8|(me.vaz?64:0):0)|(me.fA==='gira'?128:0)|(me.dead?16:0)|(me.prep>0?32:0),me.gun]});return o}
 function netMatch(){const f=net.foe;maos(99);closeWinQuiet();netMsg('');if(mudou())setPlace(net.mapa);net.m=f.jg&&f.m>net.m?num(f.m,0,1e6):max(net.m,num(f.m,0,1e6))+1;net.pr=0;net.rd=0;net.sh=[];net.hs=[];net.foeSh=net.foeH=null;net.foeN=arr(net.foe&&net.foe.nd).reduce((m,q)=>max(m,num(arr(q)[0],0,1e9)),0);start();dressUp()}
 const backWin=()=>win==='wMira'||win==='wGraf'?openWin('wOpt'):win==='wPaint'?openWin('wGun'):net&&state==='menu'&&win!=='wNet'?openWin('wNet'):closeWin(); // da mira volta para Opções
+$('bApp').hidden=!SITE||!!APP||!/Android/.test(navigator.userAgent);
+window.voltar=()=>{if(EU&&!$('ver').hidden&&$('verX').offsetParent)$('verX').click();else if(editing)edit(false);else if(win)closeWin();else if(playing())pause(!paused);else if(state==='over')menu();else return 0;return 1}; // botão voltar do Android
 function closeWinQuiet(){if(win){const pv=provando();$(win).hidden=true;win=null;vista();if(pv)saiProva()}}
 function netAgain(){netMatch();netMsg('')}
 function netRound(){const n=net;n.rd++;n.go=0;n.buf=[];n.hs=[];n.sh=[];n.nd=[];n.last=null;bot.pos.set(0,0,-MAP.sz);bot.yaw=PI}
