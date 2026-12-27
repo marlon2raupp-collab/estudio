@@ -316,7 +316,7 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 <script src="mapas.js"></script>
 <script src="tex.js"></script>
 <script src="ceu.js"></script>
-<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=32':'')+'"><\/script>')</script>
+<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=33':'')+'"><\/script>')</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -2346,7 +2346,7 @@ let state='menu',paused=false,timer=0,clock=0,score=[0,0],stat={},slow=1,dcam=nu
 function round(){clearNades();quente=susto=tranco=0;for(const F of FUM)for(const o of F)o.s.visible=false;tabReset();state='count';timer=2.7;hold=8;$('picker').hidden=false;slow=1;resetProps();recB=0;spawn(me);spawn(bot);me.stick.show(false);bot.stick.show(true);resetBrain();if(net)netRound();else bot.gun=pick([0,0,1,2,3,4]);if(surpresa()){sorteiaArma();if(!net)bot.gun=sorte;$('picker').hidden=true;if(win==='wGun')closeWin()}me.gun=me.prev=armaR();me.vivo=0;if(DIN!==(gA.s>1))sombras();kit();lampOn[0]=true;adsK=0;raise=1;recP=recY=0;pad.aim=false;$('bAim').classList.remove('on');dcam=null;hudGun();hudLife()}
 function goFull(){if(isTouch){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
 function start(){if(EU){repFecha();EU.pos=false;EU.buf=[];EU.sh=[];EU.nd=[]}maos(99);audio();if(!net){novoRobo();dressUp()}score=[0,0];limpaSangue();saco=random()*1e9|0;streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();goFull()}
-function endRound(by,head){state='down';timer=2.1;slow=.16;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;why=''}
+function endRound(by,head){state='down';timer=6.1;slow=.16;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;why=''}
 function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('end').classList.toggle('ganhou',w);$('home').textContent=net?'Voltar à sala':'Menu';if(w){opt.vit=(opt.vit|0)+1;save()}$('scope').hidden=true;poster(w?0:1);$('endT').innerHTML=w?'Você <em>venceu!</em>':'Você <em>perdeu</em>';
   $('stats').innerHTML=[[score.join(' x '),'placar'],[stat.shots?Math.round(stat.hits/stat.shots*100)+'%':'0%','de acerto'],[stat.heads,'tiros na cabeça'],[opt.vit|0,'vitórias no total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   [523,659,784].forEach((f,i)=>tone(w?f:f*.6,w?f:f*.5,.3,.3,null,'triangle',i*.13))}
