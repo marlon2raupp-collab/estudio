@@ -18,6 +18,7 @@ public class Jogo extends Activity {
   @Override protected void onCreate(Bundle b) {
     super.onCreate(b);
     getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); setVolumeControlStream(AudioManager.STREAM_MUSIC);
+    ritmo();
     sala=sala(getIntent());
     web=new WebView(this); web.setBackgroundColor(0); web.setVisibility(View.INVISIBLE); web.setOverScrollMode(View.OVER_SCROLL_NEVER);
     web.setHapticFeedbackEnabled(false); web.setLongClickable(true);
@@ -68,6 +69,19 @@ public class Jogo extends Activity {
 
   private static String sala(Intent i) { String f=i==null||i.getData()==null?null:i.getData().getFragment(); return f!=null&&f.matches("sala-\\d{4}")?"#"+f:""; }
   @Override protected void onNewIntent(Intent i) { super.onNewIntent(i); String s=sala(i); if(s.length()==0)return; sala=s; if(aberto)web.evaluateJavascript("location.hash='"+s+"';location.reload()",null); }
+
+  /** o jogo mira 60 quadros por segundo: pede a maior taxa da tela que seja múltipla de 60 (120, senão 60), para nenhum quadro cair fora do compasso */
+  private void ritmo() {
+    try {
+      Display d=getWindowManager().getDefaultDisplay(); Display.Mode a=d.getMode(),m=null;
+      for(Display.Mode x:d.getSupportedModes()) {
+        if(x.getPhysicalWidth()!=a.getPhysicalWidth()||x.getPhysicalHeight()!=a.getPhysicalHeight())continue;
+        float r=x.getRefreshRate(),resto=Math.abs(r/60f-Math.round(r/60f)); if(r<55||r>125||resto>.03f)continue;
+        if(m==null||r>m.getRefreshRate())m=x;
+      }
+      if(m!=null){WindowManager.LayoutParams l=getWindow().getAttributes(); l.preferredDisplayModeId=m.getModeId(); getWindow().setAttributes(l);}
+    } catch(RuntimeException e) { }
+  }
 
   private void cheia() { getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE|View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN|View.SYSTEM_UI_FLAG_HIDE_NAVIGATION|View.SYSTEM_UI_FLAG_FULLSCREEN|View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY); }
   @Override public void onWindowFocusChanged(boolean f) { super.onWindowFocusChanged(f); if(f)cheia(); }

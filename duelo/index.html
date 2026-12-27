@@ -316,7 +316,7 @@ input[type=range]::-webkit-slider-thumb{border:0;box-shadow:0 2px 6px rgba(6,9,1
 <script src="mapas.js"></script>
 <script src="tex.js"></script>
 <script src="ceu.js"></script>
-<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=36':'')+'"><\/script>')</script>
+<script>document.write('<script src="roupas.js'+(/github\.io$/.test(location.hostname)?'?v=37':'')+'"><\/script>')</script>
 <script src="lib/three.min.js"></script>
 <script>
 {
@@ -631,12 +631,14 @@ const LONGE=new T.Group();scene.add(LONGE);
   const mm=lam('#ffffff');mm.vertexColors=true;mm.side=T.DoubleSide;const O=new T.Object3D(),poe=(L,n,f)=>{const o=new T.InstancedMesh(fuse(L,A3),mm,n);for(let i=0;i<n;i++){f(i);O.updateMatrix();o.setMatrixAt(i,O.matrix);o.setColorAt(i,col('#ffffff').lerp(col(pick(['#d8e08a','#8fc0a0','#ffffff'])),random()*.4).multiplyScalar(rnd(.82,1.08)))}o.frustumCulled=false;LONGE.add(o)};
   const lugarA=(i,n,r0,r1)=>{const a=(i+rnd(-.35,.35))/n*2*PI,r=rnd(r0,r1),x=sin(a)*27*r,z=cos(a)*35*r;O.position.set(x,alt(x,z)-.15,z);O.rotation.set(rnd(-.03,.03),random()*6,rnd(-.03,.03))};
   poe(pin,64,i=>{lugarA(i,64,i%3?1.0:1.25,i%3?1.2:1.75);O.scale.setScalar(rnd(.8,1.45))});{const F=[],q0=lam('#ffffff',folhaT);q0.vertexColors=true;q0.side=T.DoubleSide;q0.alphaTest=.42;cartas(BL,115,1.3,(g,c)=>{pinta(g,()=>c);F.push(g)},['#6d9c48','#7fb052','#5c8c40','#94bb5a'],0,4.1);const M4=[];poe(ara,22,i=>{lugarA(i,22,1.06,1.5);const k=rnd(1.15,1.75);O.scale.set(k,k*rnd(.95,1.15),k);O.updateMatrix();M4.push(O.matrix.clone())});const o=new T.InstancedMesh(fuse(F,[...A3,['uv',2]]),q0,22);M4.forEach((m,i)=>o.setMatrixAt(i,m));o.frustumCulled=false;LONGE.add(o)}}
-function paint(txt,x,y,z,ry,w,color,to=arena){const t=canvasTex(256,128,(g)=>{g.fillStyle=color;g.font='400 104px "Saira Stencil One",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(txt,128,68,244)},false);
-  const p=new T.Mesh(new T.PlaneGeometry(w,w/2),new T.MeshPhongMaterial({specular:0,map:t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false}));p.position.set(x,y,z);p.rotation.y=ry;p.receiveShadow=true;to.add(p)}
+const MUROS=new Map();function paint(txt,x,y,z,ry,w,color,to=arena){let L=MUROS.get(to);if(!L)MUROS.set(to,L=[]);L.push([txt,x,y,z,ry,w,color])}
+function pintaTudo(){for(const[to,L]of MUROS){const l=2**Math.ceil(Math.log2(Math.ceil(L.length/4))),G=[],t=canvasTex(1024,l*128,g=>{g.font='400 104px "Saira Stencil One",Impact,sans-serif';g.textAlign='center';g.textBaseline='middle';L.forEach(([txt,,,,,,c],i)=>{g.fillStyle=c;g.fillText(txt,i%4*256+128,(i>>2)*128+68,240)})},false);
+  L.forEach(([,x,y,z,ry,w],i)=>{const g=new T.PlaneGeometry(w,w/2),u=g.attributes.uv;for(let k=0;k<4;k++)u.setXY(k,(i%4+u.getX(k))/4,1-((i>>2)+1-u.getY(k))/l);g.rotateY(ry);g.translate(x,y,z);G.push(g)});
+  const p=new T.Mesh(fuse(G,[['position',3],['normal',3],['uv',2]]),new T.MeshPhongMaterial({specular:0,map:t,transparent:true,polygonOffset:true,polygonOffsetFactor:-2,depthWrite:false}));p.matrixAutoUpdate=false;p.receiveShadow=true;to.add(p)}MUROS.clear()}
 function paints(){paint('SAIA',-7.45,2.28,-2.86,0,1.7,'#8e1c14',casa);paint('SAIA',7.45,2.28,2.86,PI,1.7,'#8e1c14',casa);paint('CORRE',2.4,1.8,14.96,PI,2,'#8e1c14',casa);paint('CORRE',-2.4,1.8,-14.96,0,2,'#8e1c14',casa);
   paint('AZUL',0,1.6,16.67,0,3,'#1677d2');paint('AZUL',0,2.6,22.99,PI,5,'#1677d2');paint('VERMELHO',0,1.6,-16.67,PI,3.4,'#e23a12');paint('VERMELHO',0,2.6,-22.99,0,6,'#e23a12');
   paint('PERIGO',-8.18,1.45,11,PI/2,3,'#fff8ea');paint('PERIGO',8.18,1.45,-11,-PI/2,3,'#fff8ea');paint('CUIDADO',0,1.5,1.28,0,3,'#fff8ea');paint('CUIDADO',0,1.5,-1.28,PI,3,'#fff8ea');
-  paint('A1',9.4,1.6,8.97,0,2,'#fff8ea');paint('B1',-9.4,1.6,-8.97,PI,2,'#fff8ea');paint('A2',-10.8,1.6,3.57,0,2,'#16181c');paint('B2',10.8,1.6,-3.57,PI,2,'#16181c')}
+  paint('A1',9.4,1.6,8.97,0,2,'#fff8ea');paint('B1',-9.4,1.6,-8.97,PI,2,'#fff8ea');paint('A2',-10.8,1.6,3.57,0,2,'#16181c');paint('B2',10.8,1.6,-3.57,PI,2,'#16181c');pintaTudo()}
 (document.fonts&&document.fonts.load?Promise.race([document.fonts.load('104px "Saira Stencil One"'),new Promise(r=>setTimeout(r,2500))]):Promise.resolve()).then(paints,paints);
 
 /* ---------- casa abandonada: metade definida, a outra girada ---------- */
@@ -1844,6 +1846,8 @@ const PELES={},FALTA=[],maos=n=>{while(n-->0&&FALTA.length){const f=FALTA.shift(
 const foreG=new T.CylinderGeometry(.7,1,1,14),vArm={},armM=lam('#24262b'),handM=lam('#4a505c');handM.vertexColors=true;{const m=armM;for(const s of'RL'){vArm[s]={u:new T.Mesh(cyl,m),f:new T.Mesh(foreG,m),e:new T.Mesh(ball,m),c:new T.Mesh(ball,m),H:[...HOLD.map(h=>h[s]),...(s==='L'?HOLD.filter(h=>h.M).map(h=>h.M):[...DEDOS,...ABRE].map(h=>h.R))].map(h=>{const o=new T.Mesh(VAZIO,handM),c=JSON.stringify(h);o.h=h;o.matrixAutoUpdate=false;o.visible=false;o.faz=()=>{if(!o.faz)return;o.faz=null;const m=PELES[c]=PELES[c]||handGeo(h);if(!m.pu){m.pu=1;punho(m.G,m.W,m.D)}o.geometry=m.G;o.W=m.W;o.D=m.D};FALTA.push(o,{faz:()=>maoDe(o)});return o})};for(const k in vArm[s])[].concat(vArm[s][k]).forEach(o=>{o.frustumCulled=false;vroot.add(o)})}}
 const vflash=clarao(.36);
 /* mão esquerda solta, relaxada, que aparece junto da faca */
+const LOTE=[[cyl,'u'],[foreG,'f'],[ball,'ec']].map(([g,k])=>{const P=[];for(const s of'RL')for(const c of k){vArm[s][c].oculto=true;P.push(vArm[s][c])}const o=new T.InstancedMesh(g,armM,P.length);o.frustumCulled=false;o.P=P;vroot.add(o);return o});
+function lote(){for(const o of LOTE){let n=0;for(const p of o.P)if(p.visible){p.updateMatrix();o.setMatrixAt(n++,p.matrix)}o.count=n;if(n)o.instanceMatrix.needsUpdate=true}}
 vArm.L.mole=[0].map(()=>{const o=new T.Mesh(VAZIO,handM);o.matrixAutoUpdate=false;o.visible=false;o.frustumCulled=false;o.faz=()=>{if(!o.faz)return;o.faz=null;const G=maoMole(),I=G.index.array;G.scale(-1,1,1);for(let i=0;i<I.length;i+=3){const a=I[i];I[i]=I[i+1];I[i+1]=a}o.W=V(0,.066,0);o.D=V(0,0,0);o.geometry=punho(G,o.W,o.D)};FALTA.push(o);vArm.L.H.push(o);vroot.add(o);return o});
 vflash.visible=false;vm.add(vflash);
 /* fumaça: do cano (na frente da câmera) e a poeira que a bala levanta */
@@ -1936,7 +1940,7 @@ function setNight(v){night=v;$('stage').classList.toggle('noite',v);scene.fog.co
   trocaMat();sun.visible=!v;for(const[m,e]of GLOW)m.emissive.copy(e).multiplyScalar(v?0:1);for(const[u,b]of BRI)u.value=v?0:b;for(const[m,s]of LEVES)m.specular.setScalar(s*(v?.22:1));for(const l of LAMPS)l.visible=v;for(const l of spots)l.visible=v;sun.shadow.needsUpdate=true}
 let tempo=0,chuvaM=null,balanco=0;
 let lugar=-1,flashK=0,boltT=12,boltN=0;const BLACK=new T.Color(0);
-function setPlace(v){ensaio=1; // 0 arena de dia, 1 arena de noite, 2 casa de noite, 3 casa de dia, 4 vila de dia, 5 vila de noite
+function setPlace(v){ensaio=1;inutil=0;prova=0; // 0 arena de dia, 1 arena de noite, 2 casa de noite, 3 casa de dia, 4 vila de dia, 5 vila de noite
   v=clamp(v|0,0,5);const k=mapaDe(v),dia=v===3;if(MAP!==MAPS[k]||lugar<0){MAP=MAPS[k];if(lugar>=0)limpaSangue();boxes.length=0;boxes.push(...MAP.b);grid.set(MAP.grid);arena.visible=!k;casa.visible=k===1;vila.visible=k===2;ceu.visible=k!==1;assentaAves();props.length=0;for(const o of PROPS){if(o.map===k)props.push(o)}resetProps();noHoles();clearNades();tabReset()}
   lugar=v;tempo=tempoJa();flashK=0;setNight(ehNoite(v));if(v===2){scene.fog.near=9;scene.fog.far=38}
   POSTE.value=v===5?1:0;TETO.value=k===2?1:0;vilaN.visible=v===5;FONTE.bulbos.material.color.set(v===5?'#ffdf9a':'#d9cdb0');FONTE.cor.value.set(v===5?'#7d93b8':'#cfeaf2');FONTE.b.value.set(v===5?'#152a44':'#3a8296');if(v===5){for(const X of[G,GV])for(const k in X)if(X[k].isMeshStandardMaterial)X[k].envMapIntensity=.42;acendeVila();scene.fog.color.copy(col('#131c36'));scene.fog.near=26;scene.fog.far=95;hemi.groundColor.copy(col('#4a4660'))}else if(v===4)hemi.groundColor.copy(col('#a89a80'));
@@ -2376,7 +2380,7 @@ function round(){clearNades();quente=susto=tranco=0;for(const F of FUM)for(const
 const APP=window.AppDuelo;
 function goFull(){if(isTouch&&!APP){try{const p=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(p)p.then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>{})}catch(e){}}}
 function start(){if(EU){repFecha();EU.pos=false;EU.buf=[];EU.sh=[];EU.nd=[]}maos(99);audio();if(!net){novoRobo();dressUp()}score=[0,0];limpaSangue();saco=random()*1e9|0;streak=0;stat={shots:0,hits:0,heads:0};paused=false;release();for(const p of['menu','pause','end'])$(p).hidden=true;$('hud').hidden=false;touch.hidden=!isTouch;layout();round();lock();goFull()}
-function endRound(by,head){state='down';timer=6.1;slow=.16;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;why=''}
+function endRound(by,head){state='down';timer=2.1;slow=.16;$('scope').hidden=true;const w=by===me;streak=w?streak+1:0;why=''}
 function finish(){state='over';release();if(document.exitPointerLock&&locked()){hadLock=false;document.exitPointerLock()}$('hud').hidden=touch.hidden=true;$('end').hidden=false;const w=score[0]>score[1];$('end').classList.toggle('ganhou',w);$('home').textContent=net?'Voltar à sala':'Menu';if(w){opt.vit=(opt.vit|0)+1;save()}$('scope').hidden=true;poster(w?0:1);$('endT').innerHTML=w?'Você <em>venceu!</em>':'Você <em>perdeu</em>';
   $('stats').innerHTML=[[score.join(' x '),'placar'],[stat.shots?Math.round(stat.hits/stat.shots*100)+'%':'0%','de acerto'],[stat.heads,'tiros na cabeça'],[opt.vit|0,'vitórias no total']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
   [523,659,784].forEach((f,i)=>tone(w?f:f*.6,w?f:f*.5,.3,.3,null,'triangle',i*.13))}
@@ -2677,7 +2681,7 @@ function draw(){syncProps();for(const e of[me,bot])if(e.stick.g.visible)e.stick.
   poeira();corta();const pos=POS.on;if(pos)POS.abre();if(ensaio&&state==='count'&&timer<2.5)ensaia();
   /* a arma é desenhada antes, numa faixa de profundidade só dela: o que fica escondido atrás não gasta conta nenhuma. Clarão e fumaça vêm por último */
   const mao=playing()&&!me.dead&&!(EU&&EU.r)&&$('scope').hidden,fundo=scene.background;R.setClearColor(fundo,1);R.clear();scene.background=null; /* com cor de fundo na cena o three.js limparia a tela de novo e apagaria a arma */
-  if(mao){faixa(0,.04);vcam.layers.set(0);R.render(vm,vcam)}
+  if(mao){lote();faixa(0,.04);vcam.layers.set(0);R.render(vm,vcam)}
   faixa(mao?.04:0,1);R.render(scene,cam);scene.background=fundo;if(mao&&(vflash.visible||rasM.visible||FUM[0].some(o=>o.s.visible))){faixa(0,.04);vcam.layers.set(1);R.render(vm,vcam);vcam.layers.set(0)}faixa(0,1);if(pos)POS.fecha();espelho()}
 /* triângulos do corpo guardados por andar e lado (quadradinhos de 5 cm): achar o ponto do tiro não passa mais pelo corpo todo */
 const CX=.05;function andares(g,P,J,n){const u=g.userData;if(u.anP===P&&u.anN===n)return u.an;const M=new Map();for(let i=0;i<n;i+=3){const a=(J?J[i]:i)*3,k=Math.floor(P[a]/CX)*1000+Math.floor(P[a+1]/CX);let L=M.get(k);if(!L)M.set(k,L=[]);L.push(i)}u.anP=P;u.anN=n;return u.an=M}
@@ -2687,32 +2691,41 @@ function enxuga(g,c){const P=g.attributes.position,N=g.attributes.normal,S=g.att
   const o=[],f=i=>rep[J?J.getX(i):i];for(let i=0;i<n;i+=3){const a=f(i),b=f(i+1),d=f(i+2);if(a!==b&&b!==d&&a!==d)o.push(a,b,d)}return new T.BufferAttribute(P.count>65535?new Uint32Array(o):new Uint16Array(o),1)}
 const pecasLOD=s=>{const o=[[s.corpo,1],[s.cab,HS],[s.head,HS],[s.adorno,HS]];for(const g of s.guns)g.traverse(m=>{if(m.isMesh)o.push([m,g.scale.x*.72])});return o.filter(([m])=>m.geometry!==VAZIO&&m.geometry.attributes.position&&m.geometry.attributes.position.count>150)};
 const fazLOD=(g,e)=>{const u=g.userData;if(u.lod)return false;if(g.groups.length>1){u.lod=0;return false}u.i0=g.index;u.lod=[u.i0,enxuga(g,.027/e),enxuga(g,.05/e)];return true};
-function preparaLOD(){{const g=bot.stick.corpo.geometry,P=g.attributes.position;if(P&&P.count>150&&g.userData.lod!==undefined){const J=g.userData.i0||g.index;andares(g,P.array,J&&J.array,J?J.array.length:P.count)}}for(const[m,e]of pecasLOD(bot.stick))if(fazLOD(m.geometry,e))return} // uma peça por quadro
+function preparaLOD(){{const g=bot.stick.corpo.geometry,P=g.attributes.position;if(P&&P.count>150&&g.userData.lod!==undefined){const J=g.userData.i0||g.index;andares(g,P.array,J&&J.array,J?J.array.length:P.count)}}for(const[m,e]of pecasLOD(bot.stick)){const g=m.geometry,u=g.userData;if(m.userData.B&&!u.so){let c=u.copia;if(!c){c=u.copia=new T.BufferGeometry();for(const k in g.attributes)c.setAttribute(k,g.attributes[k]);c.setIndex(g.index);c.groups=g.groups;c.boundingSphere=g.boundingSphere;c.userData={so:1}}m.geometry=c}if(fazLOD(m.geometry,e))return}} // uma peça por quadro
 /* a sombra que se mexe é a do oponente: se ela está longe da vista, não precisa refazer o mapa de sombra */
 function sombraVe(){_d.copy(bot.pos).sub(cam.position);const L=_d.length();return L<7||_d.dot(dirOf(me.yaw,me.pitch))>L*.3}
-let nivL=0,lodN=0;function usaLOD(){const s=bot.stick,d=bot.pos.distanceTo(cam.position)*cam.fov/78,L=vit()||state==='menu'||!s.g.visible?0:d>(nivL>1?14.5:16)?2:d>(nivL?6.3:7.2)?1:0;if(L===nivL&&(!L||++lodN%15))return;nivL=L;
+function miudas(s,d){if(!s.miu){s.miu=[];for(const g of s.guns)g.traverse(m=>{if(!m.isMesh||m.geometry===VAZIO)return;const e=m.geometry;if(!e.boundingSphere)e.computeBoundingSphere();const r=e.boundingSphere.radius*g.scale.x;if(r<.075)s.miu.push([m,r])})}const k=R.domElement.height/(2*Math.tan(cam.fov*PI/360));for(const[m,r]of s.miu)m.oculto=nivL>0&&r*k/d<2.6}
+let nivL=0,lodN=0;function usaLOD(){const s=bot.stick,d=bot.pos.distanceTo(cam.position)*cam.fov/78,L=vit()||state==='menu'||!s.g.visible?0:d>(nivL>1?14.5:16)?2:d>(nivL?6.3:7.2)?1:0;if(L===nivL&&(!L||++lodN%15))return;nivL=L;miudas(s,d);
   for(const[m]of pecasLOD(s)){const g=m.geometry,l=g.userData.lod;if(l&&g.index!==l[L])g.index=l[L]}}
+const VE=(()=>{const gl=R.getContext();if(!R.capabilities.isWebGL2||!gl.createQuery)return{antes(){}};const Q=[0,1,2,3].map(()=>({q:gl.createQuery(),on:false})),o=new T.Mesh(new T.BoxGeometry(3,2.7,3),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T.DoubleSide,fog:false}));let a=null,some=0,foi=false;const pb=V(),pc=V();o.renderOrder=6;o.visible=false;scene.add(o);
+  o.onBeforeRender=()=>{a=Q.find(q=>!q.on)||null;foi=true;if(a)gl.beginQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE,a.q)};o.onAfterRender=()=>{if(a){gl.endQuery(gl.ANY_SAMPLES_PASSED_CONSERVATIVE);a.on=true;a.n=clock;a=null}};
+  return{o,get some(){return some},antes(){const s=bot.stick;let ult=null;for(const q of Q)if(q.on&&gl.getQueryParameter(q.q,gl.QUERY_RESULT_AVAILABLE)){q.on=false;const v=!!gl.getQueryParameter(q.q,gl.QUERY_RESULT);if(!ult||q.n>=ult.n)ult={n:q.n,v}}
+    const vale=state==='live'&&!bot.dead&&!s.rag&&s.g.visible&&!EU&&bot.pos.distanceTo(cam.position)>4;
+    const pulou=pb.distanceToSquared(bot.pos)>.6||pc.distanceToSquared(cam.position)>.6;pb.copy(bot.pos);pc.copy(cam.position);if(pulou)for(const q of Q)q.n=-1;
+    if(!vale||!foi||pulou||ult&&ult.n<0)some=0;else if(ult)some=ult.v?0:some+1;foi=false;o.visible=vale;if(vale)o.position.set(bot.pos.x,bot.pos.y+1.05,bot.pos.z);s.g.oculto=some>1}}})();
 /* o adversário fora da tela não é desenhado, e de longe perde só o contorno, que ali já não aparece */
-function corta(){usaLOD();const s=bot.stick,jogo=!vit();
+function corta(){usaLOD();VE.antes();const s=bot.stick,jogo=!vit();
   for(const o of[s.corpo,s.cab]){const g=o.geometry,e=g.boundingSphere;if(g===VAZIO||!e)continue;o.frustumCulled=jogo&&!s.rag;e.center.set(bot.pos.x,bot.pos.y+.9,bot.pos.z);e.radius=1.6}}
 let last=0,sdt=.016,fN=0,acc=0;
-let quieto=0,pula=0,nitPend=0,calmaT=0;
+let quieto=0,pula=0,nitPend=0,calmaT=0,custo=0,prova=0,inutil=0;
 let fpsN=0,fpsT=0,ant=0,TELA=60,dl=[],feito=0;
 function frame(t){requestAnimationFrame(frame);
   {const d=t-ant;ant=t;if(d>2&&d<60){dl.push(d);if(dl.length>=50){dl.sort((a,b)=>a-b);TELA=1000/dl[12];dl=[]}}}
-  if(opt.gfx.fps){const q=1000/TELA;if(t-feito<(max(1,TELA/opt.gfx.fps+.3|0)-.5)*q)return}feito=t; // o limite sempre cai num número inteiro de quadros da tela: 60 em 120 Hz, livre em 90 Hz
+  if(opt.gfx.fps){const q=1000/TELA,p=q*max(1,TELA/(opt.gfx.fps*.95)|0);if(t-feito<p-q*.5)return;feito=t-feito<p*2.5?feito+p:t}else feito=t;const c0=performance.now(); // o limite sempre cai num número inteiro de quadros da tela: 60 em 120 Hz, livre em 90 Hz
   if((state==='menu'&&!net||state==='over')&&(pula^=1))return; // no menu, metade dos quadros basta e poupa bateria
-  const raw=min(.05,(t-last)/1000||.016),dt=sdt+=(raw-sdt)*(abs(raw-sdt)>.012?1:.35);last=t;if(net)netTick();if(opt.gfx.ver&&(fpsN++,t-fpsT>500)){$('fps').textContent=Math.round(fpsN*1000/(t-fpsT))+' FPS';fpsN=0;fpsT=t}
+  const raw=min(.05,(t-last)/1000||.016),dt=sdt+=(raw-sdt)*(abs(raw-sdt)>.012?1:.35);last=t;if(net)netTick();if(opt.gfx.ver&&(fpsN++,t-fpsT>500)){$('fps').textContent=Math.round(fpsN*1000/(t-fpsT))+' FPS · tela '+Math.round(TELA)+' Hz · '+custo.toFixed(1)+' ms';fpsN=0;fpsT=t}
   if(paused&&!net&&state!=='over'){if((quieto-=raw)<=0){quieto=.25;draw()}return} // parado: redesenha só de vez em quando
   if(state==='menu'&&provando()){clock+=dt;drawProva(dt);return}
   quieto=0;update(dt);
   if(state==='live'&&!document.hidden){acc+=raw;if(++fN===60){const m=acc/60;fN=acc=0; // ajusta a nitidez ao aparelho: desce se engasga, volta se sobra
       const L=opt.gfx.fps===30?.0333:.0167;const A=opt.gfx.p==='a',lim=A?.6:.68;if(!A&&!(opt.gfx.p>=0))bons=0;
-      else if(m>L*1.26){bons=0;if(quality>lim+.02){topo=quality>topo-.01?quality*.9:topo;quality=max(lim,quality*.86);opt.q=quality;save();nitPend=1}else if(A&&opt.gfx.nv>0){opt.gfx.nv--;opt.q=quality=topo=1;save();if(POS.on){POS.on=false;POS.solta();if(gA)gA.e=0}if(gA&&gA.s>1){gA.s=1;sombras()}gPend=true}} // no limite: corta o brilho já e troca o nível no fim da partida
+      else if(prova&&!nitPend&&(prova.n=(prova.n||0)+1)>1){const p=prova;prova=0;if(m>p.m*.96&&quality<p.q){inutil=clock+90;quality=p.q;opt.q=quality;save();nitPend=1}} // a imagem mais simples não rendeu nada: volta a boa
+      else if(prova);
+      else if(m>L*(clock<inutil?1.26:1.06)&&(clock>=inutil||A&&opt.gfx.nv>0)){bons=0;if(quality>lim+.02&&clock>=inutil){prova={m,q:quality};topo=quality>topo-.01?quality*.9:topo;quality=max(lim,quality*.86);opt.q=quality;save();nitPend=1}else if(A&&opt.gfx.nv>0&&m>L*1.15){opt.gfx.nv--;opt.q=quality=topo=1;save();if(POS.on){POS.on=false;POS.solta();if(gA)gA.e=0}if(gA&&gA.s>1){gA.s=1;sombras()}gPend=true}} // no limite: corta o brilho já e troca o nível no fim da partida
       else if(m<L*1.05&&quality<min(1,topo)-.02&&++bons>=10){bons=0;quality=min(topo,1,quality*1.12);opt.q=quality;save();nitPend=1}}}
   else fN=acc=0;
   if(nitPend&&(state!=='live'||clock-calmaT>1.5||(nitPend+=raw)>7)){nitPend=0;nitida()}
-  draw()}
+  draw();custo+=(performance.now()-c0-custo)*.08}
 /* retratos já fotografados em fotos.js; se mudar uma arma ou o boneco, gere de novo com duelo.fotos() */
 const FT=window.FOTOS||{};PIC0=FT.g&&FT.g.length===GUNS.length?FT.g:gunPics();PIC=[...PIC0];$('pImg').src=PIC[NADE];
 $('slots').innerHTML=PIC.slice(0,5).map((u,i)=>{const g=GUNS[i],bar=(n,v)=>`<span class="st">${n}<i style="--v:${v}%"></i></span>`;return`<button data-i="${i}"><img src="${u}" alt=""><b>${g.name}</b><small>${g.hint}</small>${bar('Dano',[44,34,85,100,41][i])}${bar('Ritmo',[66,88,18,10,50][i])}${bar('Mira',[68,80,25,100,72][i])}</button>`}).join('');
